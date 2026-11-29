@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+workers/collector/node_modules/
+
+# Next.js
+.next/
+out/
+build/
+
+# Local runtime persistence & caches
+.data/
+
+# Environment variables & secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+workers/collector/.dev.vars
+
+# Misc
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
