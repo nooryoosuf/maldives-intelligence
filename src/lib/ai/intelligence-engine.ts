@@ -264,8 +264,13 @@ export function analyzeDeterministically(
 ): AnalyzedIntelligence {
   const fullText = `${rawTitle}\n${rawContent}`.trim();
   const lower = fullText.toLowerCase();
-  const isDv = detectDhivehi(fullText);
-  const translatedContent = isDv ? approximateDhivehiGloss(rawTitle, rawContent) : null;
+  // Thaana script, or a Dhivehi-language source (e.g. romanized Dhivehi feeds)
+  const isDv = detectDhivehi(fullText) || source.language === "dv";
+  const translatedContent = isDv
+    ? detectDhivehi(fullText)
+      ? approximateDhivehiGloss(rawTitle, rawContent)
+      : "Romanized Dhivehi report — not machine-translated (set OPENAI_API_KEY for English translation). Original text preserved."
+    : null;
 
   const matchedLoc = matchMaldivesLocation(fullText);
   const relevance = computeMaldivesRelevance(source, fullText);
@@ -312,13 +317,14 @@ export function analyzeDeterministically(
 
   const { topicIds, keywords } = matchTopics(fullText, topics);
 
-  const cleanHeadline = isDv
+  const hasThaana = detectDhivehi(fullText);
+  const cleanHeadline = hasThaana
     ? `${source.name}: ${translatedContent?.replace(/\(Configure[\s\S]*$/, "").trim() || rawTitle.slice(0, 110)}`
     : rawTitle.length > 130
     ? `${rawTitle.slice(0, 127)}...`
     : rawTitle;
 
-  const summarySource = isDv && translatedContent ? translatedContent : rawContent || rawTitle;
+  const summarySource = hasThaana && translatedContent ? translatedContent : rawContent || rawTitle;
   const sentences = summarySource
     .split(/(?<=[.!?])\s+/)
     .map((s) => s.trim())
@@ -345,11 +351,12 @@ export function analyzeDeterministically(
     verificationStatus,
     priority,
     maldivesRelevanceScore: relevance,
-    locationId: matchedLoc?.id ?? (scope === "national" ? "loc-male" : "loc-indian-ocean"),
-    locationName: matchedLoc?.name ?? (scope === "national" ? "Maldives (National)" : "Indian Ocean Region"),
+    // Never fabricate coordinates: unmatched items stay un-geolocated (excluded from the map)
+    locationId: matchedLoc?.id ?? null,
+    locationName: matchedLoc?.name ?? (scope === "national" ? "Maldives (National)" : "International"),
     atollName: matchedLoc?.atoll_name ?? null,
-    latitude: matchedLoc?.latitude ?? (scope === "national" ? 4.1755 : 2.5),
-    longitude: matchedLoc?.longitude ?? (scope === "national" ? 73.5093 : 75.2),
+    latitude: matchedLoc?.latitude ?? null,
+    longitude: matchedLoc?.longitude ?? null,
     organizations,
     people: [],
     topicIds,

@@ -349,13 +349,10 @@ export function matchMaldivesLocation(text: string): MaldivesLocation | null {
   candidates.sort((a, b) => b.alias.length - a.alias.length);
 
   for (const { loc, alias } of candidates) {
-    if (alias.length <= 3) {
-      const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const re = new RegExp(`(?:^|\\s|[.,;:(])${escaped}(?:$|\\s|[.,;:)])`, "i");
-      if (re.test(normalized)) return loc;
-    } else if (normalized.includes(alias)) {
-      return loc;
-    }
+    const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    // Unicode-aware word boundaries so "male" never matches inside "female"
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "iu");
+    if (re.test(normalized)) return loc;
   }
   return null;
 }
