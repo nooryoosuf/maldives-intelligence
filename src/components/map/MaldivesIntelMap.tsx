@@ -277,7 +277,7 @@ export default function MaldivesIntelMap({
           .setLngLat(coords)
           .setHTML(
             `<div style="font-family: sans-serif;">
-              <div style="font-size:10px;text-transform:uppercase;color:#22d3ee;margin-bottom:4px;">${props.location_name} • ${props.category}</div>
+              <div style="font-size:10px;text-transform:;color:#22d3ee;margin-bottom:4px;">${props.location_name} • ${props.category}</div>
               <div style="font-size:12px;font-weight:600;line-height:1.35;margin-bottom:6px;">${props.headline}</div>
               <div style="font-size:10px;color:#94a3b8;">${props.source_count} linked source(s) — Dossier opened</div>
             </div>`
@@ -331,7 +331,7 @@ export default function MaldivesIntelMap({
   return (
     <div
       ref={containerRef}
-      className="h-[560px] w-full rounded border border-[#1c273d] bg-[#060911]"
+      className="h-[560px] w-full rounded-lg border border-line bg-sunken"
     />
   );
 }

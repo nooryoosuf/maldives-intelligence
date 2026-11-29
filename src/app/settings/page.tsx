@@ -200,19 +200,19 @@ export default function SettingsAndTelegramPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-2 border-b border-[#1c273d] pb-3 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-2 border-b border-line pb-3 sm:flex-row sm:items-end">
         <div>
-          <div className="font-mono text-[11px] uppercase tracking-widest text-cyan-400">
+          <div className="text-xs text-cyan-700 dark:text-cyan-300">
             Transparent Integration Diagnostics & Bot Operations
           </div>
-          <h1 className="mt-0.5 text-xl font-semibold text-slate-100">
+          <h1 className="mt-0.5 text-xl font-medium text-ink">
             Telegram Bot Console & System Connections
           </h1>
         </div>
 
         <button
           onClick={() => void handleClearDemo()}
-          className="inline-flex items-center gap-1.5 rounded border border-amber-700/60 bg-amber-950/30 px-3 py-1.5 text-xs font-medium text-amber-200 hover:bg-amber-900/40"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/30 px-3 py-1.5 text-[13px] font-medium text-amber-700 dark:text-amber-300 hover:bg-amber-900/40"
         >
           <Trash2 className="h-3.5 w-3.5" />
           Purge Baseline Demo Seed Data
@@ -220,7 +220,7 @@ export default function SettingsAndTelegramPage() {
       </div>
 
       {actionBanner && (
-        <div className="rounded border border-cyan-800/60 bg-cyan-950/40 px-4 py-2.5 text-xs text-cyan-200">
+        <div className="rounded-lg border border-cyan-200 dark:border-cyan-800/60 bg-cyan-50 dark:bg-cyan-950/40 px-4 py-2.5 text-[13px] text-cyan-700 dark:text-cyan-300">
           {actionBanner}
         </div>
       )}
@@ -305,29 +305,29 @@ export default function SettingsAndTelegramPage() {
           return (
             <div
               key={card.title}
-              className="rounded border border-[#1c273d] bg-[#0d1320] p-4 space-y-2"
+              className="rounded-lg border border-line bg-surface p-4 space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-100">
+                <div className="flex items-center gap-2 text-[13px] font-medium text-ink">
                   <Icon
                     className={`h-4 w-4 ${
-                      card.connected ? "text-emerald-400" : "text-amber-400"
+                      card.connected ? "text-emerald-700 dark:text-emerald-300" : "text-amber-700 dark:text-amber-300"
                     }`}
                   />
                   {card.title}
                 </div>
                 <span
-                  className={`rounded border px-1.5 py-0.5 font-mono text-[9px] uppercase ${
+                  className={`rounded-lg border px-1.5 py-0.5 text-xs ${
                     card.connected
-                      ? "border-emerald-700/60 bg-emerald-950/50 text-emerald-300"
-                      : "border-amber-700/60 bg-amber-950/40 text-amber-300"
+                      ? "border-emerald-200 dark:border-emerald-700/60 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300"
+                      : "border-amber-200 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300"
                   }`}
                 >
                   {card.badge}
                 </span>
               </div>
-              <p className="text-xs leading-relaxed text-slate-300">{card.detail}</p>
-              <div className="font-mono text-[10px] text-slate-500">
+              <p className="text-[13px] leading-relaxed text-ink-2">{card.detail}</p>
+              <div className="text-xs text-ink-3">
                 Env: {card.envHint}
               </div>
             </div>
@@ -338,21 +338,21 @@ export default function SettingsAndTelegramPage() {
       {/* Two-Column Split: Interactive Telegram Bot Console + Notification Thresholds */}
       <section className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         {/* Interactive Telegram Bot Command & NL Q&A Console */}
-        <div className="flex flex-col rounded border border-[#1c273d] bg-[#0d1320]">
-          <div className="flex items-center justify-between border-b border-[#1c273d] px-4 py-3">
+        <div className="flex flex-col rounded-lg border border-line bg-surface">
+          <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <div className="flex items-center gap-2">
-              <Bot className="h-4 w-4 text-cyan-400" />
-              <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-100">
+              <Bot className="h-4 w-4 text-cyan-700 dark:text-cyan-300" />
+              <h2 className="text-[13px] font-medium text-ink">
                 Telegram Bot Command & Natural-Language Q&A Console
               </h2>
             </div>
-            <span className="font-mono text-[10px] text-slate-400">
+            <span className="text-xs text-ink-2">
               {subscribers.length} active subscriber(s)
             </span>
           </div>
 
           {/* Quick Command & Question Chips */}
-          <div className="flex flex-wrap gap-1.5 border-b border-[#162033] bg-[#090e19] p-3">
+          <div className="flex flex-wrap gap-1.5 border-b border-line bg-sunken p-3">
             {QUICK_BOT_TESTS.map((q) => (
               <button
                 key={q}
@@ -361,7 +361,7 @@ export default function SettingsAndTelegramPage() {
                   setBotInput(q);
                   void runBotQuery(q);
                 }}
-                className="rounded border border-[#22304d] bg-[#101829] px-2 py-1 font-mono text-[10px] text-cyan-300 hover:border-cyan-500/60"
+                className="rounded-lg border border-line bg-raised px-2 py-1 text-xs text-cyan-700 dark:text-cyan-300 hover:border-cyan-200 dark:border-cyan-500/60"
               >
                 {q}
               </button>
@@ -369,7 +369,7 @@ export default function SettingsAndTelegramPage() {
           </div>
 
           {/* Chat Transcript */}
-          <div className="h-80 overflow-y-auto p-4 space-y-3 bg-[#080c14]">
+          <div className="h-80 overflow-y-auto p-4 space-y-3 bg-sunken">
             {botMessages.map((msg, i) => (
               <div
                 key={i}
@@ -378,18 +378,18 @@ export default function SettingsAndTelegramPage() {
                 }`}
               >
                 <div
-                  className={`max-w-[90%] rounded border px-3.5 py-2.5 text-xs leading-relaxed ${
+                  className={`max-w-[90%] rounded-lg border px-3.5 py-2.5 text-[13px] leading-relaxed ${
                     msg.role === "user"
-                      ? "border-blue-600/50 bg-blue-950/40 text-blue-100"
-                      : "border-[#22304d] bg-[#0e1525] text-slate-200"
+                      ? "border-blue-200 dark:border-blue-600/50 bg-blue-50 dark:bg-blue-950/40 text-blue-100"
+                      : "border-line bg-surface text-ink"
                   }`}
                 >
                   <div
-                    className="whitespace-pre-line [&_a]:text-cyan-400 [&_a]:underline [&_b]:text-white"
+                    className="whitespace-pre-line [&_a]:text-cyan-700 dark:text-cyan-300 [&_a]:underline [&_b]:text-white"
                     dangerouslySetInnerHTML={{ __html: msg.html }}
                   />
                 </div>
-                <span className="mt-0.5 font-mono text-[9px] text-slate-500">
+                <span className="mt-0.5 text-xs text-ink-3">
                   {msg.role === "user" ? "Journalist" : "Maldives Intel Bot"} •{" "}
                   {msg.time}
                 </span>
@@ -404,19 +404,19 @@ export default function SettingsAndTelegramPage() {
               void runBotQuery(botInput);
               setBotInput("");
             }}
-            className="flex gap-2 border-t border-[#1c273d] p-3"
+            className="flex gap-2 border-t border-line p-3"
           >
             <input
               type="text"
               value={botInput}
               onChange={(e) => setBotInput(e.target.value)}
               placeholder='Type /today, /incidents, or "What is happening in Addu?"'
-              className="flex-1 rounded border border-[#22304d] bg-[#080c14] px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+              className="flex-1 rounded-lg border border-line bg-sunken px-3 py-1.5 text-[13px] text-ink placeholder:text-ink-3 focus:border-blue-200 dark:border-blue-500 focus:outline-none"
             />
             <button
               type="submit"
               disabled={simulating}
-              className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-blue-500 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-[13px] font-medium text-white hover:bg-blue-500 disabled:opacity-50"
             >
               <Send className="h-3.5 w-3.5" />
               {simulating ? "Running..." : "Send"}
@@ -424,8 +424,8 @@ export default function SettingsAndTelegramPage() {
           </form>
 
           {/* Live Webhook & Direct Telegram Dispatch */}
-          <div className="border-t border-[#1c273d] bg-[#0a0f1a] p-3.5 space-y-2.5 text-xs">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+          <div className="border-t border-line bg-surface p-3.5 space-y-2.5 text-[13px]">
+            <div className="text-xs text-ink-2">
               Live Telegram Bot API Delivery & Webhook Setup
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
@@ -434,12 +434,12 @@ export default function SettingsAndTelegramPage() {
                 value={testChatId}
                 onChange={(e) => setTestChatId(e.target.value)}
                 placeholder="Target Telegram chat_id (optional if TELEGRAM_DEFAULT_CHAT_ID set)"
-                className="flex-1 rounded border border-[#22304d] bg-[#080c14] px-2.5 py-1.5 text-xs text-slate-200"
+                className="flex-1 rounded-lg border border-line bg-sunken px-2.5 py-1.5 text-[13px] text-ink"
               />
               <button
                 type="button"
                 onClick={() => void handleSendRealTelegramTest()}
-                className="rounded border border-cyan-700/60 bg-cyan-950/40 px-3 py-1.5 text-xs text-cyan-200 hover:bg-cyan-900/50"
+                className="rounded-lg border border-cyan-200 dark:border-cyan-700/60 bg-cyan-50 dark:bg-cyan-950/40 px-3 py-1.5 text-[13px] text-cyan-700 dark:text-cyan-300 hover:bg-cyan-900/50"
               >
                 Send Live Test via Bot API
               </button>
@@ -450,12 +450,12 @@ export default function SettingsAndTelegramPage() {
                 value={webhookUrl}
                 onChange={(e) => setWebhookUrl(e.target.value)}
                 placeholder="Public HTTPS App Base URL (e.g. https://intel.yourdomain.mv)"
-                className="flex-1 rounded border border-[#22304d] bg-[#080c14] px-2.5 py-1.5 text-xs text-slate-200"
+                className="flex-1 rounded-lg border border-line bg-sunken px-2.5 py-1.5 text-[13px] text-ink"
               />
               <button
                 type="button"
                 onClick={() => void handleRegisterWebhook()}
-                className="rounded border border-[#283756] bg-[#121a2b] px-3 py-1.5 text-xs text-slate-200 hover:bg-[#172136]"
+                className="rounded-lg border border-line bg-raised px-3 py-1.5 text-[13px] text-ink hover:bg-raised"
               >
                 Register Webhook
               </button>
@@ -466,22 +466,22 @@ export default function SettingsAndTelegramPage() {
         {/* Notification Priorities & Category Thresholds */}
         <form
           onSubmit={(e) => void handleSavePrefs(e)}
-          className="rounded border border-[#1c273d] bg-[#0d1320] p-4 space-y-4"
+          className="rounded-lg border border-line bg-surface p-4 space-y-4"
         >
-          <div className="flex items-center gap-2 border-b border-[#1c273d] pb-3">
-            <Sliders className="h-4 w-4 text-blue-400" />
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-100">
+          <div className="flex items-center gap-2 border-b border-line pb-3">
+            <Sliders className="h-4 w-4 text-blue-700 dark:text-blue-300" />
+            <h2 className="text-[13px] font-medium text-ink">
               Telegram Notification Priority & Threshold Rules
             </h2>
           </div>
 
-          <div className="space-y-2.5 text-xs">
-            <label className="flex items-center justify-between rounded border border-[#1a2640] bg-[#0a0f1a] p-3">
+          <div className="space-y-2.5 text-[13px]">
+            <label className="flex items-center justify-between rounded-lg border border-line bg-surface p-3">
               <div>
-                <div className="font-semibold text-slate-100">
+                <div className="font-medium text-ink">
                   Master Telegram Alert Dispatch
                 </div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-xs text-ink-2">
                   Enable automated push delivery to subscribed Telegram chats
                 </div>
               </div>
@@ -493,12 +493,12 @@ export default function SettingsAndTelegramPage() {
               />
             </label>
 
-            <label className="flex items-center justify-between rounded border border-[#1a2640] bg-[#0a0f1a] p-3">
+            <label className="flex items-center justify-between rounded-lg border border-line bg-surface p-3">
               <div>
-                <div className="font-semibold text-orange-300">
+                <div className="font-medium text-orange-700 dark:text-orange-300">
                   CRITICAL Priority — Immediate Notification
                 </div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-xs text-ink-2">
                   Fires, marine rescues, weather emergencies, major breaking alerts
                 </div>
               </div>
@@ -510,12 +510,12 @@ export default function SettingsAndTelegramPage() {
               />
             </label>
 
-            <label className="flex items-center justify-between rounded border border-[#1a2640] bg-[#0a0f1a] p-3">
+            <label className="flex items-center justify-between rounded-lg border border-line bg-surface p-3">
               <div>
-                <div className="font-semibold text-blue-300">
+                <div className="font-medium text-blue-700 dark:text-blue-300">
                   IMPORTANT Priority — Immediate Developments & Official Statements
                 </div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-xs text-ink-2">
                   Cabinet/Majlis actions, MMA fiscal policy, official advisories
                 </div>
               </div>
@@ -527,12 +527,12 @@ export default function SettingsAndTelegramPage() {
               />
             </label>
 
-            <label className="flex items-center justify-between rounded border border-[#1a2640] bg-[#0a0f1a] p-3">
+            <label className="flex items-center justify-between rounded-lg border border-line bg-surface p-3">
               <div>
-                <div className="font-semibold text-slate-200">
+                <div className="font-medium text-ink">
                   GENERAL Priority — Include in Scheduled Briefings Only
                 </div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-xs text-ink-2">
                   Hold routine coverage for Morning (07:00 MVT) & Evening (19:00 MVT) digests
                 </div>
               </div>
@@ -544,12 +544,12 @@ export default function SettingsAndTelegramPage() {
               />
             </label>
 
-            <label className="flex items-center justify-between rounded border border-[#1a2640] bg-[#0a0f1a] p-3">
+            <label className="flex items-center justify-between rounded-lg border border-line bg-surface p-3">
               <div>
-                <div className="font-semibold text-emerald-300">
+                <div className="font-medium text-emerald-700 dark:text-emerald-300">
                   Suppress Duplicate Developing Story Notifications
                 </div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-xs text-ink-2">
                   Only re-alert an active story cluster if priority escalates or official confirmation arrives
                 </div>
               </div>
@@ -564,7 +564,7 @@ export default function SettingsAndTelegramPage() {
 
           {/* Subscribed Categories */}
           <div className="space-y-2 pt-1">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+            <div className="text-xs text-ink-2">
               Subscribed Alert Categories
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -579,10 +579,10 @@ export default function SettingsAndTelegramPage() {
                         active ? prev.filter((c) => c !== cat) : [...prev, cat]
                       )
                     }
-                    className={`rounded border px-2.5 py-1 text-xs transition ${
+                    className={`rounded-lg border px-2.5 py-1 text-[13px] transition ${
                       active
-                        ? "border-blue-500/70 bg-blue-600/20 text-blue-200"
-                        : "border-[#22304d] bg-[#080c14] text-slate-400"
+                        ? "border-blue-200 dark:border-blue-500/70 bg-accent/10 text-blue-700 dark:text-blue-300"
+                        : "border-line bg-sunken text-ink-2"
                     }`}
                   >
                     {cat}
@@ -592,15 +592,15 @@ export default function SettingsAndTelegramPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-t border-[#1c273d] pt-3">
-            <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
-              <AlertCircle className="h-3.5 w-3.5 text-slate-500" />
+          <div className="flex items-center justify-between border-t border-line pt-3">
+            <span className="inline-flex items-center gap-1 text-xs text-ink-2">
+              <AlertCircle className="h-3.5 w-3.5 text-ink-3" />
               All API keys remain strictly server-side
             </span>
             <button
               type="submit"
               disabled={savingPrefs}
-              className="rounded bg-blue-600 px-4 py-1.5 text-xs font-medium text-white hover:bg-blue-500 disabled:opacity-50"
+              className="rounded-lg bg-blue-600 px-4 py-1.5 text-[13px] font-medium text-white hover:bg-blue-500 disabled:opacity-50"
             >
               {savingPrefs ? "Saving..." : "Save Notification Rules"}
             </button>

@@ -1,44 +1,35 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Activity,
-  AlertOctagon,
-  Bookmark,
-  Compass,
-  Database,
-  FileSpreadsheet,
-  GitBranch,
-  Globe2,
-  KeyRound,
-  LayoutDashboard,
-  Map as MapIcon,
+  ChevronDown,
   Menu,
-  Newspaper,
-  Radar,
+  Moon,
   RefreshCw,
-  Rss,
   Search,
-  Send,
-  Settings,
+  Sun,
   X,
 } from "lucide-react";
 import { useIntelligence } from "@/context/IntelligenceContext";
 import { StoryInvestigationDrawer } from "@/components/story/StoryInvestigationDrawer";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Overview Desk", icon: LayoutDashboard, section: "COMMAND" },
-  { href: "/feed", label: "Live Intelligence Feed", icon: Newspaper, section: "COMMAND" },
-  { href: "/incidents", label: "Incident Monitor", icon: AlertOctagon, section: "COMMAND" },
-  { href: "/map", label: "Maldives Intel Map", icon: MapIcon, section: "COMMAND" },
-  { href: "/developing", label: "Developing Stories", icon: GitBranch, section: "ANALYSIS" },
-  { href: "/briefings", label: "Daily Briefings", icon: FileSpreadsheet, section: "ANALYSIS" },
-  { href: "/saved", label: "Saved & Research", icon: Bookmark, section: "ANALYSIS" },
-  { href: "/topics", label: "Topics & Monitoring", icon: Radar, section: "COLLECTION" },
-  { href: "/sources", label: "Sources Management", icon: Rss, section: "COLLECTION" },
-  { href: "/settings", label: "Telegram & API Status", icon: Settings, section: "SYSTEM" },
+const PRIMARY = [
+  { href: "/", label: "Today" },
+  { href: "/feed", label: "Feed" },
+  { href: "/developing", label: "Developing" },
+  { href: "/incidents", label: "Incidents" },
+  { href: "/map", label: "Map" },
+  { href: "/briefings", label: "Briefings" },
+  { href: "/saved", label: "Saved" },
+];
+
+const MORE = [
+  { href: "/topics", label: "Topics" },
+  { href: "/sources", label: "Sources" },
+  { href: "/settings", label: "Telegram & settings" },
+  { href: "/login", label: "Account" },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -49,314 +40,214 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     triggerLiveCollection,
     originFilter,
     setOriginFilter,
-    stories,
-    incidents,
-    savedStories,
-    systemStatus,
     notice,
     clearNotice,
   } = useIntelligence();
 
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mvtClock, setMvtClock] = useState("");
-  const [quickSearch, setQuickSearch] = useState("");
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [dark, setDark] = useState(false);
+  const [query, setQuery] = useState("");
+  const moreRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const updateClock = () => {
-      setMvtClock(
-        new Date().toLocaleTimeString("en-GB", {
-          timeZone: "Indian/Maldives",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false,
-        })
-      );
-    };
-    updateClock();
-    const timer = setInterval(updateClock, 1000);
-    return () => clearInterval(timer);
+    setDark(document.documentElement.classList.contains("dark"));
   }, []);
 
-  const handleQuickSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!quickSearch.trim()) return;
-    router.push(`/feed?q=${encodeURIComponent(quickSearch.trim())}`);
+  useEffect(() => {
+    const close = (e: MouseEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setMoreOpen(false);
+  }, [pathname]);
+
+  // Auto-dismiss notices
+  useEffect(() => {
+    if (!notice || notice.tone === "info") return;
+    const t = setTimeout(clearNotice, 6000);
+    return () => clearTimeout(t);
+  }, [notice, clearNotice]);
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {
+      /* ignore */
+    }
   };
 
-  const breakingCount = stories.filter((s) => s.is_breaking || s.priority === "CRITICAL").length;
-  const developingCount = stories.filter((s) => s.is_developing).length;
-  const liveStoryCount = stories.filter((s) => s.origin === "live").length;
+  const submitSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (query.trim()) router.push(`/feed?q=${encodeURIComponent(query.trim())}`);
+  };
 
-  const sections = ["COMMAND", "ANALYSIS", "COLLECTION", "SYSTEM"] as const;
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const moreActive = MORE.some((m) => isActive(m.href));
 
   return (
-    <div className="flex min-h-screen bg-[#080c14] text-[#e6edf7]">
-      {/* Mobile Sidebar Backdrop */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/60 lg:hidden"
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
-
-      {/* Left Newsroom Navigation Rail */}
-      <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-[#1c273d] bg-[#0b101c] transition-transform lg:static lg:translate-x-0 ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        {/* Brand Masthead */}
-        <div className="flex h-14 items-center justify-between border-b border-[#1c273d] px-4">
-          <Link href="/" className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
-            <div className="flex h-7 w-7 items-center justify-center rounded border border-cyan-500/40 bg-cyan-950/50 text-cyan-400">
-              <Compass className="h-4 w-4" />
-            </div>
-            <div className="leading-tight">
-              <div className="text-xs font-bold tracking-wide text-slate-100 uppercase">
-                Maldives Intel
-              </div>
-              <div className="font-mono text-[10px] text-slate-400">
-                OSINT & News Desk
-              </div>
-            </div>
+    <div className="min-h-screen bg-canvas text-ink">
+      <header className="sticky top-0 z-30 border-b border-line/70 bg-canvas/85 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-5xl items-center gap-4 px-4 sm:px-6">
+          <Link href="/" className="shrink-0 text-[15px] font-semibold tracking-tight">
+            Maldives <span className="text-ink-3">Intelligence</span>
           </Link>
-          <button
-            onClick={() => setMobileOpen(false)}
-            className="rounded p-1 text-slate-400 hover:text-white lg:hidden"
-            aria-label="Close navigation"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
 
-        {/* Navigation Links */}
-        <nav className="flex-1 overflow-y-auto px-2.5 py-3 space-y-4">
-          {sections.map((section) => (
-            <div key={section}>
-              <div className="px-2 pb-1.5 font-mono text-[10px] font-semibold tracking-widest text-slate-500">
-                {section}
-              </div>
-              <ul className="space-y-0.5">
-                {NAV_ITEMS.filter((item) => item.section === section).map((item) => {
-                  const Icon = item.icon;
-                  const active =
-                    item.href === "/"
-                      ? pathname === "/"
-                      : pathname.startsWith(item.href);
-
-                  let countBadge: number | null = null;
-                  if (item.href === "/incidents") countBadge = incidents.length;
-                  if (item.href === "/developing") countBadge = developingCount;
-                  if (item.href === "/saved") countBadge = savedStories.length;
-
-                  return (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        className={`flex items-center justify-between rounded px-2.5 py-1.5 text-xs font-medium transition ${
-                          active
-                            ? "bg-[#15223a] text-white border border-[#2a3f66]"
-                            : "text-slate-400 hover:bg-[#11192a] hover:text-slate-200 border border-transparent"
-                        }`}
-                      >
-                        <span className="flex items-center gap-2.5">
-                          <Icon
-                            className={`h-3.5 w-3.5 ${
-                              active ? "text-cyan-400" : "text-slate-500"
-                            }`}
-                          />
-                          {item.label}
-                        </span>
-                        {countBadge !== null && countBadge > 0 && (
-                          <span className="rounded bg-[#1a2640] px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
-                            {countBadge}
-                          </span>
-                        )}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </nav>
-
-        {/* Bottom Honest Connection Telemetry Box */}
-        <div className="border-t border-[#1c273d] bg-[#090e19] p-3 space-y-2">
-          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-slate-400">
-            <span>System Telemetry</span>
-            <Link href="/settings" className="text-blue-400 hover:underline">
-              Configure
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 gap-1.5 font-mono text-[10px]">
-            <div
-              title={systemStatus?.supabase.detail}
-              className="flex items-center gap-1.5 rounded border border-[#1c273d] bg-[#0d1320] px-2 py-1"
-            >
-              <Database
-                className={`h-3 w-3 ${
-                  systemStatus?.supabase.connected ? "text-emerald-400" : "text-amber-400"
-                }`}
-              />
-              <span className="truncate text-slate-300">
-                {systemStatus?.supabase.connected ? "Supabase" : "Local DB"}
-              </span>
-            </div>
-
-            <div
-              title={systemStatus?.openai.detail}
-              className="flex items-center gap-1.5 rounded border border-[#1c273d] bg-[#0d1320] px-2 py-1"
-            >
-              <Activity
-                className={`h-3 w-3 ${
-                  systemStatus?.openai.connected ? "text-emerald-400" : "text-cyan-400"
-                }`}
-              />
-              <span className="truncate text-slate-300">
-                {systemStatus?.openai.connected ? "OpenAI" : "NLP Local"}
-              </span>
-            </div>
-
-            <div
-              title={systemStatus?.telegram.detail}
-              className="flex items-center gap-1.5 rounded border border-[#1c273d] bg-[#0d1320] px-2 py-1"
-            >
-              <Send
-                className={`h-3 w-3 ${
-                  systemStatus?.telegram.connected ? "text-emerald-400" : "text-slate-500"
-                }`}
-              />
-              <span className="truncate text-slate-300">
-                {systemStatus?.telegram.connected ? "TG Live" : "TG Sim"}
-              </span>
-            </div>
-
-            <Link
-              href="/login"
-              className="flex items-center gap-1.5 rounded border border-[#1c273d] bg-[#0d1320] px-2 py-1 hover:border-blue-500/50"
-            >
-              <KeyRound className="h-3 w-3 text-blue-400" />
-              <span className="truncate text-slate-300">Auth Desk</span>
-            </Link>
-          </div>
-        </div>
-      </aside>
-
-      {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top Command Header */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-[#1c273d] bg-[#0b101c]/95 px-4 backdrop-blur">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setMobileOpen(true)}
-              className="rounded border border-[#22304d] p-1.5 text-slate-300 lg:hidden"
-              aria-label="Open navigation"
-            >
-              <Menu className="h-4 w-4" />
-            </button>
-
-            {/* Breaking Ticker Pill */}
-            {breakingCount > 0 && (
+          <nav className="ml-2 hidden items-center gap-0.5 lg:flex">
+            {PRIMARY.map((item) => (
               <Link
-                href="/incidents"
-                className="hidden items-center gap-1.5 rounded border border-orange-500/50 bg-orange-950/40 px-2.5 py-1 font-mono text-[11px] text-orange-300 sm:inline-flex"
+                key={item.href}
+                href={item.href}
+                className={`rounded-full px-3 py-1.5 text-[13px] ${
+                  isActive(item.href)
+                    ? "bg-raised font-medium text-ink"
+                    : "text-ink-2 hover:text-ink"
+                }`}
               >
-                <span className="h-2 w-2 rounded-full bg-orange-500 animate-pulse" />
-                {breakingCount} ACTIVE BREAKING
+                {item.label}
               </Link>
-            )}
+            ))}
+            <div className="relative" ref={moreRef}>
+              <button
+                onClick={() => setMoreOpen((v) => !v)}
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[13px] ${
+                  moreActive ? "bg-raised font-medium text-ink" : "text-ink-2 hover:text-ink"
+                }`}
+              >
+                More <ChevronDown className="h-3 w-3" />
+              </button>
+              {moreOpen && (
+                <div className="rise absolute left-0 top-full mt-2 w-52 rounded-2xl border border-line bg-surface p-1.5 shadow-lg">
+                  {MORE.map((m) => (
+                    <Link
+                      key={m.href}
+                      href={m.href}
+                      className="block rounded-xl px-3 py-2 text-[13px] text-ink-2 hover:bg-raised hover:text-ink"
+                    >
+                      {m.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </nav>
 
-            {/* Quick Global Search */}
-            <form onSubmit={handleQuickSearch} className="relative hidden md:block">
-              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-500" />
+          <div className="ml-auto flex items-center gap-1.5">
+            <form onSubmit={submitSearch} className="relative hidden md:block">
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-ink-3" />
               <input
-                type="text"
-                value={quickSearch}
-                onChange={(e) => setQuickSearch(e.target.value)}
-                placeholder="Search Malé, Addu, Majlis, MNDF, tourism..."
-                className="w-64 rounded border border-[#1f2d47] bg-[#080c14] py-1 pl-8 pr-3 text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 focus:outline-none xl:w-80"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search"
+                className="w-36 rounded-full border border-line py-1.5 pl-9 pr-3 text-[13px] placeholder:text-ink-3 focus:w-56"
+                style={{ transition: "width 0.2s ease, border-color 0.15s, box-shadow 0.15s" }}
               />
             </form>
-          </div>
 
-          {/* Right Controls: Origin Switcher, MVT Clock, Live RSS Trigger */}
-          <div className="flex items-center gap-2.5">
-            {/* Live vs Demo Origin Filter */}
-            <div
-              className="hidden items-center rounded border border-[#1f2d47] bg-[#080c14] p-0.5 font-mono text-[10px] sm:flex"
-              title="Filter between live RSS-collected data and baseline demo examples"
+            <select
+              value={originFilter}
+              onChange={(e) => setOriginFilter(e.target.value as "all" | "live" | "demo")}
+              aria-label="Data origin"
+              className="hidden rounded-full border border-line py-1.5 pl-3 pr-2 text-[13px] text-ink-2 sm:block"
             >
-              {(["all", "live", "demo"] as const).map((mode) => (
-                <button
-                  key={mode}
-                  onClick={() => setOriginFilter(mode)}
-                  className={`rounded px-2 py-0.5 uppercase transition ${
-                    originFilter === mode
-                      ? "bg-[#192845] text-cyan-300 font-semibold"
-                      : "text-slate-400 hover:text-slate-200"
-                  }`}
-                >
-                  {mode === "all"
-                    ? "All"
-                    : mode === "live"
-                    ? `Live (${liveStoryCount})`
-                    : "Demo"}
-                </button>
-              ))}
-            </div>
+              <option value="all">All data</option>
+              <option value="live">Live only</option>
+              <option value="demo">Demo only</option>
+            </select>
 
-            {/* Maldives Local Clock */}
-            <div className="hidden items-center gap-1.5 rounded border border-[#1c273d] bg-[#0d1320] px-2.5 py-1 font-mono text-[11px] text-slate-300 xl:flex">
-              <Globe2 className="h-3 w-3 text-cyan-400" />
-              <span>{mvtClock || "--:--:--"}</span>
-              <span className="text-slate-500">MVT</span>
-            </div>
-
-            {/* Live Collection Trigger */}
             <button
               onClick={() => void triggerLiveCollection()}
               disabled={collecting}
-              className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-blue-500 disabled:opacity-60"
+              title="Fetch the latest from all enabled sources"
+              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-medium text-canvas hover:opacity-85 disabled:opacity-50"
             >
-              <RefreshCw
-                className={`h-3.5 w-3.5 ${collecting ? "animate-spin" : ""}`}
-              />
-              <span>{collecting ? "Collecting..." : "Collect Live Feeds"}</span>
+              <RefreshCw className={`h-3.5 w-3.5 ${collecting ? "animate-spin" : ""}`} />
+              <span className="hidden sm:inline">{collecting ? "Fetching…" : "Refresh"}</span>
+            </button>
+
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle dark mode"
+              className="rounded-full p-2 text-ink-2 hover:bg-raised hover:text-ink"
+            >
+              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+
+            <button
+              onClick={() => setMobileOpen(true)}
+              aria-label="Menu"
+              className="rounded-full p-2 text-ink-2 hover:bg-raised lg:hidden"
+            >
+              <Menu className="h-4 w-4" />
             </button>
           </div>
-        </header>
+        </div>
+      </header>
 
-        {/* Live Collection Toast Banner */}
-        {notice && (
+      {/* Mobile menu */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-40 lg:hidden">
+          <div className="absolute inset-0 bg-black/30" onClick={() => setMobileOpen(false)} />
+          <div className="rise absolute right-0 top-0 h-full w-72 overflow-y-auto bg-surface p-5 shadow-xl">
+            <div className="mb-4 flex items-center justify-between">
+              <span className="text-[15px] font-semibold">Menu</span>
+              <button onClick={() => setMobileOpen(false)} aria-label="Close" className="rounded-full p-2 hover:bg-raised">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <form onSubmit={submitSearch} className="mb-4">
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search stories"
+                className="w-full rounded-full border border-line px-4 py-2 text-[13px]"
+              />
+            </form>
+            <div className="space-y-0.5">
+              {[...PRIMARY, ...MORE].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`block rounded-xl px-3 py-2.5 text-[15px] ${
+                    isActive(item.href) ? "bg-raised font-medium" : "text-ink-2"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">{children}</main>
+
+      {/* Floating status toast */}
+      {notice && (
+        <div className="rise fixed bottom-5 left-1/2 z-40 -translate-x-1/2 px-4">
           <div
-            className={`flex items-center justify-between border-b px-4 py-2 text-xs ${
-              notice.tone === "success"
-                ? "border-emerald-800/60 bg-emerald-950/40 text-emerald-200"
-                : notice.tone === "error"
-                ? "border-rose-800/60 bg-rose-950/40 text-rose-200"
-                : "border-blue-800/60 bg-blue-950/40 text-blue-200"
+            className={`flex max-w-md items-center gap-3 rounded-full border bg-surface py-2 pl-4 pr-2 text-[13px] shadow-lg ${
+              notice.tone === "error" ? "border-rose-300 dark:border-rose-800" : "border-line"
             }`}
           >
-            <span className="font-mono text-[11px]">{notice.message}</span>
-            <button
-              onClick={clearNotice}
-              className="text-slate-400 hover:text-white"
-              aria-label="Dismiss notification"
-            >
+            <span className={notice.tone === "error" ? "text-rose-700 dark:text-rose-300" : "text-ink-2"}>
+              {notice.message}
+            </span>
+            <button onClick={clearNotice} aria-label="Dismiss" className="rounded-full p-1.5 text-ink-3 hover:bg-raised">
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
-        )}
+        </div>
+      )}
 
-        {/* Workspace Content */}
-        <main className="flex-1 p-4 md:p-6">{children}</main>
-      </div>
-
-      {/* Global Slide-over Multi-Source Story Investigation Drawer */}
       <StoryInvestigationDrawer />
     </div>
   );

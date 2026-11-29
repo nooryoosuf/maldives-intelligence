@@ -117,11 +117,11 @@ export function StoryInvestigationDrawer() {
         onClick={closeStoryInvestigation}
         aria-hidden="true"
       />
-      <aside className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-[#283756] bg-[#0b101c] shadow-2xl">
+      <aside className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-line bg-surface shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#1c273d] bg-[#0e1525] px-5 py-3.5">
+        <div className="flex items-center justify-between border-b border-line bg-surface px-5 py-3.5">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-cyan-400">
+            <span className="text-xs text-cyan-700 dark:text-cyan-300">
               Story Investigation Dossier
             </span>
             {bundle?.story && <OriginBadge origin={bundle.story.origin} />}
@@ -131,14 +131,14 @@ export function StoryInvestigationDrawer() {
               <>
                 <button
                   onClick={() => void toggleBookmark(bundle.story.id)}
-                  className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-medium transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[13px] font-medium transition ${
                     isSaved
-                      ? "border-blue-500/60 bg-blue-600/20 text-blue-200"
-                      : "border-[#283756] bg-[#121a2b] text-slate-300 hover:bg-[#172136]"
+                      ? "border-blue-200 dark:border-blue-500/60 bg-accent/10 text-blue-700 dark:text-blue-300"
+                      : "border-line bg-raised text-ink-2 hover:bg-raised"
                   }`}
                 >
                   {isSaved ? (
-                    <BookmarkCheck className="h-3.5 w-3.5 text-blue-400" />
+                    <BookmarkCheck className="h-3.5 w-3.5 text-blue-700 dark:text-blue-300" />
                   ) : (
                     <Bookmark className="h-3.5 w-3.5" />
                   )}
@@ -146,7 +146,7 @@ export function StoryInvestigationDrawer() {
                 </button>
                 <button
                   onClick={() => void handleDispatchTelegram()}
-                  className="inline-flex items-center gap-1.5 rounded border border-cyan-700/60 bg-cyan-950/40 px-2.5 py-1 text-xs font-medium text-cyan-200 hover:bg-cyan-900/50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-200 dark:border-cyan-700/60 bg-cyan-50 dark:bg-cyan-950/40 px-2.5 py-1 text-[13px] font-medium text-cyan-700 dark:text-cyan-300 hover:bg-cyan-900/50"
                 >
                   <Send className="h-3.5 w-3.5" />
                   Push to Telegram
@@ -155,7 +155,7 @@ export function StoryInvestigationDrawer() {
             )}
             <button
               onClick={closeStoryInvestigation}
-              className="rounded p-1 text-slate-400 hover:bg-[#172136] hover:text-white"
+              className="rounded-lg p-1 text-ink-2 hover:bg-raised hover:text-ink"
               aria-label="Close investigation panel"
             >
               <X className="h-4 w-4" />
@@ -164,7 +164,7 @@ export function StoryInvestigationDrawer() {
         </div>
 
         {tgFeedback && (
-          <div className="border-b border-cyan-800/50 bg-cyan-950/40 px-5 py-2 text-xs text-cyan-200">
+          <div className="border-b border-cyan-200 dark:border-cyan-800/50 bg-cyan-50 dark:bg-cyan-950/40 px-5 py-2 text-[13px] text-cyan-700 dark:text-cyan-300">
             {tgFeedback}
           </div>
         )}
@@ -172,7 +172,7 @@ export function StoryInvestigationDrawer() {
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-5 space-y-6">
           {loading || !bundle ? (
-            <div className="space-y-3 py-12 text-center font-mono text-xs text-slate-400">
+            <div className="space-y-3 py-12 text-center text-[13px] text-ink-2">
               Loading multi-source intelligence dossier...
             </div>
           ) : (
@@ -182,64 +182,64 @@ export function StoryInvestigationDrawer() {
                 <div className="flex flex-wrap items-center gap-2">
                   <PriorityBadge priority={bundle.story.priority} />
                   <VerificationBadge status={bundle.story.verification_status} />
-                  <span className="rounded border border-[#22304d] bg-[#121a2b] px-2 py-0.5 text-[11px] text-slate-300">
+                  <span className="rounded-lg border border-line bg-raised px-2 py-0.5 text-xs text-ink-2">
                     {bundle.story.category}
                   </span>
-                  <span className="rounded border border-[#22304d] bg-[#121a2b] px-2 py-0.5 font-mono text-[10px] uppercase text-slate-400">
+                  <span className="rounded-lg border border-line bg-raised px-2 py-0.5 text-xs text-ink-2">
                     {bundle.story.scope}
                   </span>
                 </div>
 
-                <h2 className="text-lg font-semibold leading-snug text-slate-100">
+                <h2 className="text-xl font-medium leading-snug text-ink">
                   {bundle.story.headline}
                 </h2>
 
                 {bundle.story.verification_status === "unverified" && (
-                  <div className="flex items-start gap-2.5 rounded border border-amber-700/60 bg-amber-950/30 p-3 text-xs text-amber-200">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                  <div className="flex items-start gap-2.5 rounded-lg border border-amber-200 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/30 p-3 text-[13px] text-amber-700 dark:text-amber-300">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" />
                     <div>
-                      <strong className="font-semibold">Editorial Caution — Unverified Social Report:</strong>{" "}
+                      <strong className="font-medium">Editorial Caution — Unverified Social Report:</strong>{" "}
                       This item originates from social/community discussion without independent newsroom or official agency corroboration. Do not cite as established fact.
                     </div>
                   </div>
                 )}
 
-                <p className="text-sm leading-relaxed text-slate-300">
+                <p className="text-[15px] leading-relaxed text-ink-2">
                   {bundle.story.summary}
                 </p>
 
                 {/* Metadata Grid */}
-                <div className="grid grid-cols-2 gap-2.5 rounded border border-[#1c273d] bg-[#0e1422] p-3 text-xs sm:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2.5 rounded-lg border border-line bg-surface p-3 text-[13px] sm:grid-cols-4">
                   <div>
-                    <div className="text-[10px] uppercase tracking-wider text-slate-500">
+                    <div className="text-xs text-ink-3">
                       Location
                     </div>
-                    <div className="mt-0.5 flex items-center gap-1 font-medium text-slate-200">
-                      <MapPin className="h-3 w-3 text-cyan-400" />
+                    <div className="mt-0.5 flex items-center gap-1 font-medium text-ink">
+                      <MapPin className="h-3 w-3 text-cyan-700 dark:text-cyan-300" />
                       {bundle.story.location_name || "Maldives"}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase tracking-wider text-slate-500">
+                    <div className="text-xs text-ink-3">
                       Independent Sources
                     </div>
-                    <div className="mt-0.5 font-mono font-semibold text-slate-200">
+                    <div className="mt-0.5 font-medium text-ink">
                       {bundle.story.independent_source_count} / {bundle.story.source_count} total
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase tracking-wider text-slate-500">
+                    <div className="text-xs text-ink-3">
                       First Discovered
                     </div>
-                    <div className="mt-0.5 font-mono text-[11px] text-slate-300">
+                    <div className="mt-0.5 text-xs text-ink-2">
                       {formatMvtDateTime(bundle.story.first_reported_at)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase tracking-wider text-slate-500">
+                    <div className="text-xs text-ink-3">
                       Last Updated
                     </div>
-                    <div className="mt-0.5 font-mono text-[11px] text-cyan-300">
+                    <div className="mt-0.5 text-xs text-cyan-700 dark:text-cyan-300">
                       {formatMvtDateTime(bundle.story.last_updated_at)}
                     </div>
                   </div>
@@ -247,11 +247,11 @@ export function StoryInvestigationDrawer() {
 
                 {bundle.story.organizations.length > 0 && (
                   <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                    <Building2 className="h-3.5 w-3.5 text-slate-500" />
+                    <Building2 className="h-3.5 w-3.5 text-ink-3" />
                     {bundle.story.organizations.map((org) => (
                       <span
                         key={org}
-                        className="rounded border border-[#1e2b45] bg-[#101829] px-2 py-0.5 text-[11px] text-slate-300"
+                        className="rounded-lg border border-line bg-raised px-2 py-0.5 text-xs text-ink-2"
                       >
                         {org}
                       </span>
@@ -262,34 +262,34 @@ export function StoryInvestigationDrawer() {
 
               {/* Chronological Evolution Timeline */}
               <div className="space-y-2.5">
-                <div className="flex items-center gap-2 border-b border-[#1c273d] pb-1.5">
-                  <GitBranch className="h-3.5 w-3.5 text-cyan-400" />
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-200">
+                <div className="flex items-center gap-2 border-b border-line pb-1.5">
+                  <GitBranch className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-300" />
+                  <h3 className="text-[13px] font-medium text-ink">
                     Developing Story Timeline ({bundle.story.timeline.length} Events)
                   </h3>
                 </div>
-                <ol className="relative ml-2 border-l border-[#283756] space-y-3 pl-4">
+                <ol className="relative ml-2 border-l border-line space-y-3 pl-4">
                   {bundle.story.timeline.map((step, i) => (
                     <li key={`${step.timestamp}-${i}`} className="relative">
-                      <span className="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full border border-cyan-400 bg-[#0b101c]" />
-                      <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                        <span className="font-mono text-cyan-300">
+                      <span className="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full border border-cyan-400 bg-surface" />
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span className="text-cyan-700 dark:text-cyan-300">
                           {formatMvtDateTime(step.timestamp)}
                         </span>
                         <SourceKindBadge kind={step.source_kind} />
-                        <span className="font-medium text-slate-300">
+                        <span className="font-medium text-ink-2">
                           {step.source_name}
                         </span>
                         {step.verification_delta && (
                           <VerificationBadge status={step.verification_delta} compact />
                         )}
                       </div>
-                      <p className="mt-0.5 text-xs text-slate-300">{step.label}</p>
+                      <p className="mt-0.5 text-[13px] text-ink-2">{step.label}</p>
                       <a
                         href={step.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-0.5 inline-flex items-center gap-1 font-mono text-[11px] text-blue-400 hover:underline"
+                        className="mt-0.5 inline-flex items-center gap-1 text-xs text-blue-700 dark:text-blue-300 hover:underline"
                       >
                         Open source <ExternalLink className="h-2.5 w-2.5" />
                       </a>
@@ -300,10 +300,10 @@ export function StoryInvestigationDrawer() {
 
               {/* Multi-Source Comparison Cards */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between border-b border-[#1c273d] pb-1.5">
+                <div className="flex items-center justify-between border-b border-line pb-1.5">
                   <div className="flex items-center gap-2">
-                    <Clock className="h-3.5 w-3.5 text-blue-400" />
-                    <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-200">
+                    <Clock className="h-3.5 w-3.5 text-blue-700 dark:text-blue-300" />
+                    <h3 className="text-[13px] font-medium text-ink">
                       Source Comparison & Original Text ({bundle.articles.length})
                     </h3>
                   </div>
@@ -313,43 +313,43 @@ export function StoryInvestigationDrawer() {
                   {bundle.articles.map((art) => (
                     <div
                       key={art.id}
-                      className="rounded border border-[#1c273d] bg-[#0e1422] p-3.5 space-y-2"
+                      className="rounded-lg border border-line bg-surface p-3.5 space-y-2"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <SourceKindBadge kind={art.source_kind} />
-                          <span className="text-xs font-semibold text-slate-200">
+                          <span className="text-[13px] font-medium text-ink">
                             {art.source_name}
                           </span>
                           <VerificationBadge status={art.verification_status} compact />
                         </div>
-                        <span className="font-mono text-[11px] text-slate-400">
+                        <span className="text-xs text-ink-2">
                           {formatMvtDateTime(art.published_at)}
                         </span>
                       </div>
 
-                      <div className="text-xs font-medium text-slate-100">
+                      <div className="text-[13px] font-medium text-ink">
                         {art.ai_headline}
                       </div>
-                      <p className="text-xs leading-relaxed text-slate-400">
+                      <p className="text-[13px] leading-relaxed text-ink-2">
                         {art.ai_summary}
                       </p>
 
                       {art.language === "dv" && (
-                        <div className="rounded border border-[#22304d] bg-[#0a0f1a] p-2.5 space-y-1.5">
-                          <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-cyan-400">
+                        <div className="rounded-lg border border-line bg-surface p-2.5 space-y-1.5">
+                          <div className="flex items-center gap-1.5 text-xs text-cyan-700 dark:text-cyan-300">
                             <Languages className="h-3 w-3" />
                             Original Dhivehi (Thaana) Preserved
                           </div>
                           <p
                             dir="rtl"
-                            className="text-xs leading-relaxed text-slate-200"
+                            className="text-[13px] leading-relaxed text-ink"
                           >
                             {art.original_title} — {art.original_content}
                           </p>
                           {art.translated_content && (
-                            <p className="border-t border-[#1c273d] pt-1.5 text-[11px] text-slate-300">
-                              <span className="text-slate-500">Translation: </span>
+                            <p className="border-t border-line pt-1.5 text-xs text-ink-2">
+                              <span className="text-ink-3">Translation: </span>
                               {art.translated_content}
                             </p>
                           )}
@@ -357,11 +357,11 @@ export function StoryInvestigationDrawer() {
                       )}
 
                       {art.language !== "dv" && art.original_content && (
-                        <details className="text-[11px] text-slate-400">
-                          <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-wider text-slate-500 hover:text-slate-300">
+                        <details className="text-xs text-ink-2">
+                          <summary className="cursor-pointer text-xs text-ink-3 hover:text-ink-2">
                             View Original Source Excerpt
                           </summary>
-                          <p className="mt-1.5 rounded border border-[#1c273d] bg-[#0a0f1a] p-2.5 text-xs text-slate-300">
+                          <p className="mt-1.5 rounded-lg border border-line bg-surface p-2.5 text-[13px] text-ink-2">
                             {art.original_content}
                           </p>
                         </details>
@@ -372,7 +372,7 @@ export function StoryInvestigationDrawer() {
                           href={art.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-[11px] text-blue-400 hover:text-blue-300 hover:underline"
+                          className="inline-flex items-center gap-1 text-xs text-blue-700 dark:text-blue-300 hover:text-blue-700 dark:hover:text-blue-300 hover:underline"
                         >
                           Original URL: {art.url.slice(0, 62)}
                           {art.url.length > 62 ? "..." : ""}
@@ -385,10 +385,10 @@ export function StoryInvestigationDrawer() {
               </div>
 
               {/* Journalist Research Notes */}
-              <div className="space-y-3 border-t border-[#1c273d] pt-4">
+              <div className="space-y-3 border-t border-line pt-4">
                 <div className="flex items-center gap-2">
-                  <NotebookPen className="h-3.5 w-3.5 text-blue-400" />
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-200">
+                  <NotebookPen className="h-3.5 w-3.5 text-blue-700 dark:text-blue-300" />
+                  <h3 className="text-[13px] font-medium text-ink">
                     Journalist Research Notes
                   </h3>
                 </div>
@@ -398,10 +398,10 @@ export function StoryInvestigationDrawer() {
                     {savedEntry.notes.map((n) => (
                       <div
                         key={n.id}
-                        className="rounded border border-[#22304d] bg-[#101728] p-2.5 text-xs text-slate-200"
+                        className="rounded-lg border border-line bg-raised p-2.5 text-[13px] text-ink"
                       >
                         <p className="whitespace-pre-wrap">{n.content}</p>
-                        <div className="mt-1 font-mono text-[10px] text-slate-500">
+                        <div className="mt-1 text-xs text-ink-3">
                           {n.author_label} • {formatMvtDateTime(n.created_at)}
                         </div>
                       </div>
@@ -415,12 +415,12 @@ export function StoryInvestigationDrawer() {
                     value={noteInput}
                     onChange={(e) => setNoteInput(e.target.value)}
                     placeholder="Add verification questions, contact leads, or background notes..."
-                    className="w-full rounded border border-[#22304d] bg-[#0a0f1a] px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+                    className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-[13px] text-ink placeholder:text-ink-3 focus:border-blue-200 dark:border-blue-500 focus:outline-none"
                   />
                   <button
                     type="submit"
                     disabled={savingNote || !noteInput.trim()}
-                    className="rounded bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-500 disabled:opacity-50"
+                    className="rounded-lg bg-blue-600 px-3 py-1.5 text-[13px] font-medium text-white hover:bg-blue-500 disabled:opacity-50"
                   >
                     {savingNote ? "Saving Note..." : "Save Research Note"}
                   </button>

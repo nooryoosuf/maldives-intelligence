@@ -28,30 +28,30 @@ const INCIDENT_TYPE_META: Record<
   IncidentType,
   { label: string; Icon: React.ElementType; color: string }
 > = {
-  marine_incident: { label: "Marine Incidents", Icon: Anchor, color: "text-cyan-400" },
-  fire: { label: "Fires", Icon: Flame, color: "text-orange-400" },
-  accident: { label: "Accidents", Icon: AlertOctagon, color: "text-rose-400" },
-  missing_person: { label: "Missing Persons", Icon: UserX, color: "text-amber-400" },
+  marine_incident: { label: "Marine Incidents", Icon: Anchor, color: "text-cyan-700 dark:text-cyan-300" },
+  fire: { label: "Fires", Icon: Flame, color: "text-orange-700 dark:text-orange-300" },
+  accident: { label: "Accidents", Icon: AlertOctagon, color: "text-rose-700 dark:text-rose-300" },
+  missing_person: { label: "Missing Persons", Icon: UserX, color: "text-amber-700 dark:text-amber-300" },
   weather_emergency: {
     label: "Weather Emergencies",
     Icon: CloudLightning,
-    color: "text-sky-400",
+    color: "text-sky-700 dark:text-sky-300",
   },
   public_safety_alert: {
     label: "Public Safety Alerts",
     Icon: ShieldAlert,
-    color: "text-orange-300",
+    color: "text-orange-700 dark:text-orange-300",
   },
   transport_disruption: {
     label: "Transport Disruptions",
     Icon: Train,
-    color: "text-blue-400",
+    color: "text-blue-700 dark:text-blue-300",
   },
-  protest: { label: "Protests", Icon: Megaphone, color: "text-purple-300" },
+  protest: { label: "Protests", Icon: Megaphone, color: "text-purple-700 dark:text-purple-300" },
   environmental_incident: {
     label: "Environmental Incidents",
     Icon: Waves,
-    color: "text-emerald-400",
+    color: "text-emerald-700 dark:text-emerald-300",
   },
 };
 
@@ -76,19 +76,19 @@ export default function IncidentMonitorPage() {
   return (
     <div className="space-y-5">
       {/* Masthead */}
-      <div className="flex flex-col justify-between gap-2 border-b border-[#1c273d] pb-3 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-2 border-b border-line pb-3 sm:flex-row sm:items-end">
         <div>
-          <div className="font-mono text-[11px] uppercase tracking-widest text-orange-400">
+          <div className="text-xs text-orange-700 dark:text-orange-300">
             Archipelago Emergency & Safety Watch
           </div>
-          <h1 className="mt-0.5 text-xl font-semibold text-slate-100">
+          <h1 className="mt-0.5 text-xl font-medium text-ink">
             Incident Monitor
           </h1>
         </div>
         <select
           value={verificationFilter}
           onChange={(e) => setVerificationFilter(e.target.value)}
-          className="rounded border border-[#22304d] bg-[#0d1320] px-3 py-1.5 text-xs text-slate-200 focus:border-blue-500 focus:outline-none"
+          className="rounded-lg border border-line bg-surface px-3 py-1.5 text-[13px] text-ink focus:border-blue-200 dark:border-blue-500 focus:outline-none"
         >
           <option value="all">Verification: All Statuses</option>
           <option value="officially_confirmed">Officially Confirmed Only</option>
@@ -99,10 +99,10 @@ export default function IncidentMonitorPage() {
       </div>
 
       {/* Journalistic Verification Rule Notice */}
-      <div className="flex items-start gap-3 rounded border border-[#253655] bg-[#0d1424] p-3.5 text-xs text-slate-300">
-        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+      <div className="flex items-start gap-3 rounded-lg border border-line bg-surface p-3.5 text-[13px] text-ink-2">
+        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" />
         <div>
-          <span className="font-semibold text-slate-100">
+          <span className="font-medium text-ink">
             Newsroom Verification Standard:
           </span>{" "}
           Unverified social media posts are strictly segregated and flagged in amber until corroborated by independent journalists or confirmed by official agencies (MNDF, Maldives Police Service, NDMA, MMS, STELCO).
@@ -113,10 +113,10 @@ export default function IncidentMonitorPage() {
       <div className="flex flex-wrap gap-1.5">
         <button
           onClick={() => setSelectedType("all")}
-          className={`rounded border px-2.5 py-1.5 text-xs font-medium transition ${
+          className={`rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition ${
             selectedType === "all"
-              ? "border-blue-500 bg-blue-600/20 text-white"
-              : "border-[#1c273d] bg-[#0d1320] text-slate-400 hover:text-slate-200"
+              ? "border-blue-200 dark:border-blue-500 bg-accent/10 text-accent"
+              : "border-line bg-surface text-ink-2 hover:text-ink"
           }`}
         >
           All Incidents ({incidents.length})
@@ -129,16 +129,16 @@ export default function IncidentMonitorPage() {
             <button
               key={key}
               onClick={() => setSelectedType(key)}
-              className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition ${
                 selectedType === key
-                  ? "border-blue-500 bg-blue-600/20 text-white"
-                  : "border-[#1c273d] bg-[#0d1320] text-slate-400 hover:text-slate-200"
+                  ? "border-blue-200 dark:border-blue-500 bg-accent/10 text-accent"
+                  : "border-line bg-surface text-ink-2 hover:text-ink"
               }`}
             >
               <Icon className={`h-3.5 w-3.5 ${meta.color}`} />
               {meta.label}
               {count > 0 && (
-                <span className="font-mono text-[10px] text-slate-300">({count})</span>
+                <span className="text-xs text-ink-2">({count})</span>
               )}
             </button>
           );
@@ -147,11 +147,11 @@ export default function IncidentMonitorPage() {
 
       {/* Incident Cards */}
       {loading ? (
-        <div className="py-16 text-center font-mono text-xs text-slate-400">
+        <div className="py-16 text-center text-[13px] text-ink-2">
           Loading active incidents...
         </div>
       ) : filteredIncidents.length === 0 ? (
-        <div className="rounded border border-[#1c273d] bg-[#0d1320] p-10 text-center text-xs text-slate-400">
+        <div className="rounded-lg border border-line bg-surface p-10 text-center text-[13px] text-ink-2">
           No incidents recorded for the selected category and verification filter.
         </div>
       ) : (
@@ -166,32 +166,32 @@ export default function IncidentMonitorPage() {
             return (
               <div
                 key={inc.id}
-                className={`flex flex-col justify-between rounded border bg-[#0d1320] p-4 ${
+                className={`flex flex-col justify-between rounded-lg border bg-surface p-4 ${
                   isUnverified
-                    ? "border-amber-700/50"
+                    ? "border-amber-200 dark:border-amber-700/50"
                     : inc.severity === "critical" || inc.severity === "high"
-                    ? "border-orange-700/50"
-                    : "border-[#1c273d]"
+                    ? "border-orange-200 dark:border-orange-700/50"
+                    : "border-line"
                 }`}
               >
                 <div className="space-y-3">
                   {/* Top Badges */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 rounded border border-[#243454] bg-[#11192b] px-2 py-0.5 text-xs font-medium text-slate-200">
+                      <span className="inline-flex items-center gap-1 rounded-lg border border-line bg-raised px-2 py-0.5 text-[13px] font-medium text-ink">
                         <Icon className={`h-3.5 w-3.5 ${meta.color}`} />
                         {meta.label}
                       </span>
                       <VerificationBadge status={inc.verification_status} />
                       <OriginBadge origin={inc.origin} />
                     </div>
-                    <span className="font-mono text-[11px] uppercase text-slate-400">
+                    <span className="text-xs text-ink-2">
                       Severity:{" "}
                       <strong
                         className={
                           inc.severity === "critical" || inc.severity === "high"
-                            ? "text-orange-400"
-                            : "text-slate-200"
+                            ? "text-orange-700 dark:text-orange-300"
+                            : "text-ink"
                         }
                       >
                         {inc.severity}
@@ -203,36 +203,36 @@ export default function IncidentMonitorPage() {
                   <div>
                     <button
                       onClick={() => openStoryInvestigation(inc.story_id)}
-                      className="text-left text-sm font-semibold text-slate-100 hover:text-blue-300"
+                      className="text-left text-[15px] font-medium text-ink hover:text-blue-700 dark:hover:text-blue-300"
                     >
                       {inc.title}
                     </button>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                    <p className="mt-1 text-[13px] leading-relaxed text-ink-2">
                       {inc.summary}
                     </p>
                   </div>
 
                   {/* Epistemic Verification Note */}
                   <div
-                    className={`rounded border p-2.5 text-[11px] ${
+                    className={`rounded-lg border p-2.5 text-xs ${
                       isUnverified
-                        ? "border-amber-800/60 bg-amber-950/25 text-amber-200"
-                        : "border-[#1e2c47] bg-[#0a0f1a] text-slate-300"
+                        ? "border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/25 text-amber-700 dark:text-amber-300"
+                        : "border-line bg-surface text-ink-2"
                     }`}
                   >
                     {inc.verification_note}
                   </div>
 
                   {/* Location & Timestamps */}
-                  <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] text-slate-400">
-                    <span className="inline-flex items-center gap-1 text-cyan-300">
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-ink-2">
+                    <span className="inline-flex items-center gap-1 text-cyan-700 dark:text-cyan-300">
                       <MapPin className="h-3.5 w-3.5" />
                       {inc.location_name}
                       {inc.atoll_name ? ` • ${inc.atoll_name}` : ""}
                     </span>
                     <span>Reported: {formatMvtDateTime(inc.reported_at)}</span>
                     {inc.official_agency && (
-                      <span className="text-emerald-300">
+                      <span className="text-emerald-700 dark:text-emerald-300">
                         Agency: {inc.official_agency}
                       </span>
                     )}
@@ -240,22 +240,22 @@ export default function IncidentMonitorPage() {
 
                   {/* Compact Timeline */}
                   {inc.timeline.length > 0 && (
-                    <div className="border-t border-[#182236] pt-2.5">
-                      <div className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                    <div className="border-t border-line pt-2.5">
+                      <div className="mb-1.5 text-xs text-ink-3">
                         Incident Chronology
                       </div>
                       <ul className="space-y-1.5">
                         {inc.timeline.slice(-3).map((t, idx) => (
                           <li
                             key={`${t.timestamp}-${idx}`}
-                            className="flex items-start gap-2 text-[11px]"
+                            className="flex items-start gap-2 text-xs"
                           >
-                            <span className="shrink-0 font-mono text-slate-500">
+                            <span className="shrink-0 text-ink-3">
                               {formatMvtDateTime(t.timestamp).split(",")[1]?.trim() ||
                                 formatMvtDateTime(t.timestamp)}
                             </span>
                             <SourceKindBadge kind={t.source_kind} />
-                            <span className="line-clamp-1 text-slate-300">{t.label}</span>
+                            <span className="line-clamp-1 text-ink-2">{t.label}</span>
                           </li>
                         ))}
                       </ul>
@@ -264,7 +264,7 @@ export default function IncidentMonitorPage() {
                 </div>
 
                 {/* Source Links & Investigate Button */}
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#182236] pt-3">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
                   <div className="flex flex-wrap gap-2">
                     {inc.source_links.slice(0, 3).map((link, idx) => (
                       <a
@@ -272,7 +272,7 @@ export default function IncidentMonitorPage() {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded border border-[#22304d] bg-[#101829] px-2 py-0.5 font-mono text-[10px] text-blue-300 hover:border-blue-500/50"
+                        className="inline-flex items-center gap-1 rounded-lg border border-line bg-raised px-2 py-0.5 text-xs text-blue-700 dark:text-blue-300 hover:border-blue-200 dark:border-blue-500/50"
                       >
                         {link.source_name}
                         <ExternalLink className="h-2.5 w-2.5" />
@@ -281,7 +281,7 @@ export default function IncidentMonitorPage() {
                   </div>
                   <button
                     onClick={() => openStoryInvestigation(inc.story_id)}
-                    className="font-mono text-xs text-cyan-400 hover:underline"
+                    className="text-[13px] text-cyan-700 dark:text-cyan-300 hover:underline"
                   >
                     Full Investigation →
                   </button>

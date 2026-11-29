@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/inter";
 import "./globals.css";
 import { IntelligenceProvider } from "@/context/IntelligenceContext";
 import { AppShell } from "@/components/shell/AppShell";
 
 export const metadata: Metadata = {
-  title: "Maldives Intelligence — Newsroom Discovery & OSINT Platform",
+  title: "Maldives Intelligence",
   description:
-    "Private AI-powered news monitoring, multi-source developing story tracking, incident intelligence, and Telegram briefing desk covering the Maldives and Indian Ocean.",
+    "Private news monitoring for the Maldives: sources, developing stories, incidents and daily briefings.",
 };
+
+// Runs before paint so the saved theme never flashes. Light is the default.
+const themeScript = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -15,8 +19,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className="font-sans antialiased selection:bg-blue-600/40 selection:text-white">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="font-sans antialiased selection:bg-accent/20">
         <IntelligenceProvider>
           <AppShell>{children}</AppShell>
         </IntelligenceProvider>

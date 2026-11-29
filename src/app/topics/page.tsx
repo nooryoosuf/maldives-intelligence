@@ -97,17 +97,17 @@ export default function TopicsMonitoringPage() {
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-3 border-b border-[#1c273d] pb-3 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-3 border-b border-line pb-3 sm:flex-row sm:items-end">
         <div>
-          <div className="font-mono text-[11px] uppercase tracking-widest text-cyan-400">
+          <div className="text-xs text-cyan-700 dark:text-cyan-300">
             Bilingual Watchlists (English & Dhivehi Thaana)
           </div>
-          <h1 className="mt-0.5 text-xl font-semibold text-slate-100">
+          <h1 className="mt-0.5 text-xl font-medium text-ink">
             Topics & Keyword Monitoring
           </h1>
         </div>
 
-        <div className="inline-flex rounded border border-[#22304d] bg-[#0d1320] p-0.5 text-xs">
+        <div className="inline-flex rounded-lg border border-line bg-surface p-0.5 text-[13px]">
           {(
             [
               ["all", `All (${topics.length})`],
@@ -126,10 +126,10 @@ export default function TopicsMonitoringPage() {
             <button
               key={val}
               onClick={() => setScopeTab(val)}
-              className={`rounded px-3 py-1 font-medium transition ${
+              className={`rounded-lg px-3 py-1 font-medium transition ${
                 scopeTab === val
                   ? "bg-blue-600 text-white"
-                  : "text-slate-400 hover:text-slate-200"
+                  : "text-ink-2 hover:text-ink"
               }`}
             >
               {label}
@@ -141,10 +141,10 @@ export default function TopicsMonitoringPage() {
       {/* Create Custom Monitoring Topic Form */}
       <form
         onSubmit={(e) => void handleCreateTopic(e)}
-        className="rounded border border-[#1c273d] bg-[#0d1320] p-4 space-y-3"
+        className="rounded-lg border border-line bg-surface p-4 space-y-3"
       >
-        <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-200">
-          <Plus className="h-3.5 w-3.5 text-blue-400" />
+        <div className="flex items-center gap-2 text-[13px] font-medium text-ink">
+          <Plus className="h-3.5 w-3.5 text-blue-700 dark:text-blue-300" />
           Create Custom Monitoring Topic
         </div>
 
@@ -154,13 +154,13 @@ export default function TopicsMonitoringPage() {
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             placeholder="Topic title (e.g. Southern Seaplane Hubs)"
-            className="rounded border border-[#22304d] bg-[#080c14] px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+            className="rounded-lg border border-line bg-sunken px-3 py-1.5 text-[13px] text-ink placeholder:text-ink-3 focus:border-blue-200 dark:border-blue-500 focus:outline-none"
             required
           />
           <select
             value={newScope}
             onChange={(e) => setNewScope(e.target.value as "national" | "international")}
-            className="rounded border border-[#22304d] bg-[#080c14] px-3 py-1.5 text-xs text-slate-200"
+            className="rounded-lg border border-line bg-sunken px-3 py-1.5 text-[13px] text-ink"
           >
             <option value="national">Scope: National (Maldives)</option>
             <option value="international">Scope: International</option>
@@ -170,7 +170,7 @@ export default function TopicsMonitoringPage() {
             value={newEnKeywords}
             onChange={(e) => setNewEnKeywords(e.target.value)}
             placeholder="English keywords / island spellings (comma-separated)"
-            className="rounded border border-[#22304d] bg-[#080c14] px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+            className="rounded-lg border border-line bg-sunken px-3 py-1.5 text-[13px] text-ink placeholder:text-ink-3 focus:border-blue-200 dark:border-blue-500 focus:outline-none"
           />
           <input
             type="text"
@@ -178,7 +178,7 @@ export default function TopicsMonitoringPage() {
             value={newDvKeywords}
             onChange={(e) => setNewDvKeywords(e.target.value)}
             placeholder="ދިވެހި ކީވޯޑްތައް (comma-separated)"
-            className="rounded border border-[#22304d] bg-[#080c14] px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+            className="rounded-lg border border-line bg-sunken px-3 py-1.5 text-[13px] text-ink placeholder:text-ink-3 focus:border-blue-200 dark:border-blue-500 focus:outline-none"
           />
         </div>
 
@@ -188,12 +188,12 @@ export default function TopicsMonitoringPage() {
             value={newDesc}
             onChange={(e) => setNewDesc(e.target.value)}
             placeholder="Brief editorial scope note..."
-            className="flex-1 rounded border border-[#22304d] bg-[#080c14] px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+            className="flex-1 rounded-lg border border-line bg-sunken px-3 py-1.5 text-[13px] text-ink placeholder:text-ink-3 focus:border-blue-200 dark:border-blue-500 focus:outline-none"
           />
           <button
             type="submit"
             disabled={submitting}
-            className="rounded bg-blue-600 px-4 py-1.5 text-xs font-medium text-white hover:bg-blue-500 disabled:opacity-50"
+            className="rounded-lg bg-blue-600 px-4 py-1.5 text-[13px] font-medium text-white hover:bg-blue-500 disabled:opacity-50"
           >
             {submitting ? "Adding..." : "Add Monitoring Topic"}
           </button>
@@ -205,20 +205,20 @@ export default function TopicsMonitoringPage() {
         {visibleTopics.map((topic) => (
           <div
             key={topic.id}
-            className={`flex flex-col justify-between rounded border bg-[#0d1320] p-4 ${
-              topic.enabled ? "border-[#1c273d]" : "border-[#161e2e] opacity-60"
+            className={`flex flex-col justify-between rounded-lg border bg-surface p-4 ${
+              topic.enabled ? "border-line" : "border-line opacity-60"
             }`}
           >
             <div className="space-y-2.5">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Radar className="h-3.5 w-3.5 text-cyan-400" />
-                    <h2 className="text-sm font-semibold text-slate-100">
+                    <Radar className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-300" />
+                    <h2 className="text-[15px] font-medium text-ink">
                       {topic.name}
                     </h2>
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                  <span className="text-xs text-ink-3">
                     {topic.scope} • {topic.matched_story_count} matched stories
                   </span>
                 </div>
@@ -226,17 +226,17 @@ export default function TopicsMonitoringPage() {
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => void handleToggleTopic(topic.id, !topic.enabled)}
-                    className={`rounded px-2 py-0.5 font-mono text-[10px] uppercase border ${
+                    className={`rounded-lg px-2 py-0.5 text-xs border ${
                       topic.enabled
-                        ? "border-emerald-700/60 bg-emerald-950/40 text-emerald-300"
-                        : "border-slate-700 bg-slate-900 text-slate-400"
+                        ? "border-emerald-200 dark:border-emerald-700/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300"
+                        : "border-line bg-raised text-ink-2"
                     }`}
                   >
                     {topic.enabled ? "Active" : "Paused"}
                   </button>
                   <button
                     onClick={() => void handleDeleteTopic(topic.id)}
-                    className="rounded p-1 text-slate-500 hover:text-rose-400"
+                    className="rounded-lg p-1 text-ink-3 hover:text-rose-700 dark:hover:text-rose-300"
                     title="Delete topic"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -244,7 +244,7 @@ export default function TopicsMonitoringPage() {
                 </div>
               </div>
 
-              <p className="text-xs leading-relaxed text-slate-400">
+              <p className="text-[13px] leading-relaxed text-ink-2">
                 {topic.description}
               </p>
 
@@ -253,10 +253,10 @@ export default function TopicsMonitoringPage() {
                 {topic.keywords.map((kw) => (
                   <span
                     key={kw.id}
-                    className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] ${
+                    className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-xs ${
                       kw.language === "dv"
-                        ? "border-cyan-800/60 bg-cyan-950/30 text-cyan-200"
-                        : "border-[#22304d] bg-[#101829] text-slate-300"
+                        ? "border-cyan-200 dark:border-cyan-800/60 bg-cyan-50 dark:bg-cyan-950/30 text-cyan-700 dark:text-cyan-300"
+                        : "border-line bg-raised text-ink-2"
                     }`}
                     title={
                       kw.aliases.length > 0
@@ -267,7 +267,7 @@ export default function TopicsMonitoringPage() {
                     {kw.language === "dv" && <Languages className="h-2.5 w-2.5" />}
                     <span>{kw.term}</span>
                     {kw.aliases.length > 0 && (
-                      <span className="font-mono text-[9px] text-slate-500">
+                      <span className="text-xs text-ink-3">
                         +{kw.aliases.length}
                       </span>
                     )}
@@ -277,14 +277,14 @@ export default function TopicsMonitoringPage() {
             </div>
 
             {/* Inline Add Keyword Drawer */}
-            <div className="mt-3 border-t border-[#162033] pt-2.5">
+            <div className="mt-3 border-t border-line pt-2.5">
               {activeTopicKwId === topic.id ? (
                 <div className="space-y-2">
                   <div className="flex gap-1.5">
                     <select
                       value={kwLang}
                       onChange={(e) => setKwLang(e.target.value as "en" | "dv")}
-                      className="rounded border border-[#22304d] bg-[#080c14] px-2 py-1 text-[11px] text-slate-200"
+                      className="rounded-lg border border-line bg-sunken px-2 py-1 text-xs text-ink"
                     >
                       <option value="en">EN</option>
                       <option value="dv">DV</option>
@@ -295,7 +295,7 @@ export default function TopicsMonitoringPage() {
                       value={kwTerm}
                       onChange={(e) => setKwTerm(e.target.value)}
                       placeholder={kwLang === "dv" ? "ދިވެހި ލަފުޒު" : "Keyword / Island"}
-                      className="flex-1 rounded border border-[#22304d] bg-[#080c14] px-2 py-1 text-xs text-slate-100"
+                      className="flex-1 rounded-lg border border-line bg-sunken px-2 py-1 text-[13px] text-ink"
                     />
                   </div>
                   <input
@@ -303,20 +303,20 @@ export default function TopicsMonitoringPage() {
                     value={kwAliases}
                     onChange={(e) => setKwAliases(e.target.value)}
                     placeholder="Alternate spellings (comma-separated)"
-                    className="w-full rounded border border-[#22304d] bg-[#080c14] px-2 py-1 text-[11px] text-slate-200"
+                    className="w-full rounded-lg border border-line bg-sunken px-2 py-1 text-xs text-ink"
                   />
                   <div className="flex justify-end gap-1.5">
                     <button
                       type="button"
                       onClick={() => setActiveTopicKwId(null)}
-                      className="rounded px-2 py-1 text-[11px] text-slate-400"
+                      className="rounded-lg px-2 py-1 text-xs text-ink-2"
                     >
                       Cancel
                     </button>
                     <button
                       type="button"
                       onClick={() => void handleAddKeyword(topic.id)}
-                      className="rounded bg-blue-600 px-2.5 py-1 text-[11px] font-medium text-white"
+                      className="rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-medium text-white"
                     >
                       Save Keyword
                     </button>
@@ -326,7 +326,7 @@ export default function TopicsMonitoringPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTopicKwId(topic.id)}
-                  className="inline-flex items-center gap-1 font-mono text-[11px] text-blue-400 hover:underline"
+                  className="inline-flex items-center gap-1 text-xs text-blue-700 dark:text-blue-300 hover:underline"
                 >
                   <Plus className="h-3 w-3" /> Add Keyword / Dhivehi Term
                 </button>

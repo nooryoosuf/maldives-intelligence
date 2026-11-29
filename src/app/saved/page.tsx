@@ -144,12 +144,12 @@ export default function SavedResearchPage() {
   return (
     <div className="space-y-5">
       {/* Masthead */}
-      <div className="flex flex-col justify-between gap-3 border-b border-[#1c273d] pb-3 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-3 border-b border-line pb-3 sm:flex-row sm:items-end">
         <div>
-          <div className="font-mono text-[11px] uppercase tracking-widest text-cyan-400">
+          <div className="text-xs text-cyan-700 dark:text-cyan-300">
             Personal Newsroom Dossiers & Annotations
           </div>
-          <h1 className="mt-0.5 text-xl font-semibold text-slate-100">
+          <h1 className="mt-0.5 text-xl font-medium text-ink">
             Saved Stories & Research
           </h1>
         </div>
@@ -158,15 +158,15 @@ export default function SavedResearchPage() {
           <button
             onClick={() => void handleCopySummary()}
             disabled={visible.length === 0}
-            className="inline-flex items-center gap-1.5 rounded border border-[#243454] bg-[#0e1525] px-3 py-1.5 text-xs text-slate-200 hover:border-blue-500/50 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-[13px] text-ink hover:border-blue-200 dark:border-blue-500/50 disabled:opacity-50"
           >
-            <Copy className="h-3.5 w-3.5 text-cyan-400" />
+            <Copy className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-300" />
             {copiedNotice ? "Copied to Clipboard!" : "Copy Research Brief"}
           </button>
           <button
             onClick={handleDownloadMarkdown}
             disabled={visible.length === 0}
-            className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-500 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-[13px] font-medium text-white hover:bg-blue-500 disabled:opacity-50"
           >
             <Download className="h-3.5 w-3.5" />
             Export Markdown (.md)
@@ -176,15 +176,15 @@ export default function SavedResearchPage() {
 
       {/* Collection Selector Tabs */}
       <div className="flex flex-wrap items-center gap-2">
-        <FolderKanban className="h-4 w-4 text-blue-400" />
+        <FolderKanban className="h-4 w-4 text-blue-700 dark:text-blue-300" />
         {collections.map((col) => (
           <button
             key={col}
             onClick={() => setSelectedCollection(col)}
-            className={`rounded border px-3 py-1 text-xs font-medium transition ${
+            className={`rounded-lg border px-3 py-1 text-[13px] font-medium transition ${
               selectedCollection === col
-                ? "border-blue-500 bg-blue-600/20 text-white"
-                : "border-[#1c273d] bg-[#0d1320] text-slate-400 hover:text-slate-200"
+                ? "border-blue-200 dark:border-blue-500 bg-accent/10 text-accent"
+                : "border-line bg-surface text-ink-2 hover:text-ink"
             }`}
           >
             {col}
@@ -194,12 +194,12 @@ export default function SavedResearchPage() {
 
       {/* Saved Items */}
       {visible.length === 0 ? (
-        <div className="rounded border border-[#1c273d] bg-[#0d1320] p-12 text-center space-y-2">
-          <BookmarkCheck className="mx-auto h-6 w-6 text-slate-500" />
-          <div className="text-sm font-medium text-slate-200">
+        <div className="rounded-lg border border-line bg-surface p-12 text-center space-y-2">
+          <BookmarkCheck className="mx-auto h-6 w-6 text-ink-3" />
+          <div className="text-[15px] font-medium text-ink">
             No saved stories in this research collection
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-[13px] text-ink-2">
             Click the bookmark icon on any story in the Live Intelligence Feed or Investigation Drawer to organize research here.
           </p>
         </div>
@@ -210,22 +210,22 @@ export default function SavedResearchPage() {
             return (
               <div
                 key={saved.id}
-                className="rounded border border-[#1c273d] bg-[#0d1320] p-5 space-y-4"
+                className="rounded-lg border border-line bg-surface p-5 space-y-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded border border-blue-700/50 bg-blue-950/40 px-2 py-0.5 font-mono text-[10px] text-blue-300">
+                      <span className="rounded-lg border border-blue-200 dark:border-blue-700/50 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 text-xs text-blue-700 dark:text-blue-300">
                         {saved.collection_name}
                       </span>
                       <VerificationBadge status={story.verification_status} />
-                      <span className="font-mono text-[11px] text-slate-400">
+                      <span className="text-xs text-ink-2">
                         Saved {formatMvtDateTime(saved.saved_at)}
                       </span>
                     </div>
                     <button
                       onClick={() => openStoryInvestigation(story.id)}
-                      className="text-left text-base font-semibold text-slate-100 hover:text-blue-300"
+                      className="text-left text-[17px] font-medium text-ink hover:text-blue-700 dark:hover:text-blue-300"
                     >
                       {story.headline}
                     </button>
@@ -233,20 +233,20 @@ export default function SavedResearchPage() {
 
                   <button
                     onClick={() => void toggleBookmark(story.id)}
-                    className="inline-flex items-center gap-1 rounded border border-[#243454] px-2.5 py-1 text-xs text-slate-400 hover:border-rose-600/50 hover:text-rose-300"
+                    className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1 text-[13px] text-ink-2 hover:border-rose-200 dark:border-rose-600/50 hover:text-rose-700 dark:hover:text-rose-300"
                   >
                     <Trash2 className="h-3.5 w-3.5" /> Remove
                   </button>
                 </div>
 
-                <p className="text-xs leading-relaxed text-slate-300">
+                <p className="text-[13px] leading-relaxed text-ink-2">
                   {story.summary}
                 </p>
 
                 {/* Collection & Tags Organizer */}
-                <div className="flex flex-wrap items-center gap-2 border-y border-[#182236] py-2.5 text-xs">
+                <div className="flex flex-wrap items-center gap-2 border-y border-line py-2.5 text-[13px]">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] text-slate-400">Collection:</span>
+                    <span className="text-xs text-ink-2">Collection:</span>
                     <input
                       type="text"
                       value={collectionDrafts[story.id] ?? saved.collection_name}
@@ -262,16 +262,16 @@ export default function SavedResearchPage() {
                           void handleUpdateMeta(story.id, nextCol, undefined, saved.tags);
                         }
                       }}
-                      className="w-40 rounded border border-[#22304d] bg-[#080c14] px-2 py-1 text-xs text-slate-200"
+                      className="w-40 rounded-lg border border-line bg-sunken px-2 py-1 text-[13px] text-ink"
                     />
                   </div>
 
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <Tag className="h-3.5 w-3.5 text-slate-500" />
+                    <Tag className="h-3.5 w-3.5 text-ink-3" />
                     {saved.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded border border-[#22304d] bg-[#101829] px-2 py-0.5 text-[11px] text-cyan-300"
+                        className="rounded-lg border border-line bg-raised px-2 py-0.5 text-xs text-cyan-700 dark:text-cyan-300"
                       >
                         #{tag}
                       </span>
@@ -294,14 +294,14 @@ export default function SavedResearchPage() {
                         }
                       }}
                       placeholder="+ Add tag & Enter"
-                      className="w-32 rounded border border-[#22304d] bg-[#080c14] px-2 py-1 text-[11px] text-slate-200"
+                      className="w-32 rounded-lg border border-line bg-sunken px-2 py-1 text-xs text-ink"
                     />
                   </div>
                 </div>
 
                 {/* Linked Original Sources */}
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="font-mono text-[10px] uppercase text-slate-500">
+                <div className="flex flex-wrap items-center gap-2 text-[13px]">
+                  <span className="text-xs text-ink-3">
                     Original Sources:
                   </span>
                   {story.timeline.map((t, idx) => (
@@ -310,7 +310,7 @@ export default function SavedResearchPage() {
                       href={t.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded border border-[#22304d] bg-[#101829] px-2 py-0.5 font-mono text-[11px] text-blue-300 hover:border-blue-500/50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-line bg-raised px-2 py-0.5 text-xs text-blue-700 dark:text-blue-300 hover:border-blue-200 dark:border-blue-500/50"
                     >
                       {t.source_name} <ExternalLink className="h-2.5 w-2.5" />
                     </a>
@@ -318,19 +318,19 @@ export default function SavedResearchPage() {
                 </div>
 
                 {/* Research Notes */}
-                <div className="rounded border border-[#19243b] bg-[#090e19] p-3.5 space-y-2.5">
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-slate-300">
-                    <NotebookPen className="h-3.5 w-3.5 text-blue-400" />
+                <div className="rounded-lg border border-line bg-sunken p-3.5 space-y-2.5">
+                  <div className="flex items-center gap-1.5 text-xs text-ink-2">
+                    <NotebookPen className="h-3.5 w-3.5 text-blue-700 dark:text-blue-300" />
                     Research Notes ({saved.notes.length})
                   </div>
 
                   {saved.notes.map((n) => (
                     <div
                       key={n.id}
-                      className="rounded border border-[#1e2c47] bg-[#0d1424] p-2.5 text-xs text-slate-200"
+                      className="rounded-lg border border-line bg-surface p-2.5 text-[13px] text-ink"
                     >
                       <p className="whitespace-pre-wrap">{n.content}</p>
-                      <div className="mt-1 font-mono text-[10px] text-slate-500">
+                      <div className="mt-1 text-xs text-ink-3">
                         {n.author_label} • {formatMvtDateTime(n.created_at)}
                       </div>
                     </div>
@@ -344,12 +344,12 @@ export default function SavedResearchPage() {
                         setNoteDrafts((p) => ({ ...p, [story.id]: e.target.value }))
                       }
                       placeholder="Add journalist research note, FOIA request, or source follow-up..."
-                      className="flex-1 rounded border border-[#22304d] bg-[#080c14] px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+                      className="flex-1 rounded-lg border border-line bg-sunken px-3 py-1.5 text-[13px] text-ink placeholder:text-ink-3 focus:border-blue-200 dark:border-blue-500 focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => void handleSaveNote(story.id)}
-                      className="rounded bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-500"
+                      className="rounded-lg bg-blue-600 px-3 py-1.5 text-[13px] font-medium text-white hover:bg-blue-500"
                     >
                       Add Note
                     </button>

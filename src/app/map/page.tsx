@@ -15,7 +15,7 @@ const MaldivesIntelMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[560px] items-center justify-center rounded border border-[#1c273d] bg-[#080c14] font-mono text-xs text-slate-400">
+      <div className="flex h-[560px] items-center justify-center rounded-lg border border-line bg-sunken text-[13px] text-ink-2">
         Initializing MapLibre Archipelago & Atoll Telemetry...
       </div>
     ),
@@ -60,18 +60,18 @@ export default function MaldivesMapPage() {
   return (
     <div className="space-y-4">
       {/* Header & Theater Controls */}
-      <div className="flex flex-col justify-between gap-3 border-b border-[#1c273d] pb-3 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-3 border-b border-line pb-3 lg:flex-row lg:items-end">
         <div>
-          <div className="font-mono text-[11px] uppercase tracking-widest text-cyan-400">
+          <div className="text-xs text-cyan-700 dark:text-cyan-300">
             Geospatial OSINT & Atoll Clustering
           </div>
-          <h1 className="mt-0.5 text-xl font-semibold text-slate-100">
+          <h1 className="mt-0.5 text-xl font-medium text-ink">
             Maldives Intelligence Map
           </h1>
         </div>
 
         {/* Quick Theater Jump Buttons */}
-        <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
           {(
             [
               ["archipelago", "Full Maldives"],
@@ -84,10 +84,10 @@ export default function MaldivesMapPage() {
             <button
               key={preset}
               onClick={() => setFocusPreset(preset)}
-              className={`rounded border px-2.5 py-1 transition ${
+              className={`rounded-lg border px-2.5 py-1 transition ${
                 focusPreset === preset
-                  ? "border-cyan-500/70 bg-cyan-950/50 text-cyan-200"
-                  : "border-[#1f2d47] bg-[#0d1320] text-slate-400 hover:text-slate-200"
+                  ? "border-cyan-200 dark:border-cyan-500/70 bg-cyan-50 dark:bg-cyan-950/50 text-cyan-700 dark:text-cyan-300"
+                  : "border-line bg-surface text-ink-2 hover:text-ink"
               }`}
             >
               {label}
@@ -97,12 +97,12 @@ export default function MaldivesMapPage() {
       </div>
 
       {/* Filter Strip & Legend */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#1c273d] bg-[#0d1320] p-3 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface p-3 text-[13px]">
         <div className="flex flex-wrap items-center gap-2.5">
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="rounded border border-[#22304d] bg-[#080c14] px-2.5 py-1.5 text-xs text-slate-200"
+            className="rounded-lg border border-line bg-sunken px-2.5 py-1.5 text-[13px] text-ink"
           >
             <option value="all">Category: All ({stories.length})</option>
             {categories.map((cat) => (
@@ -115,14 +115,14 @@ export default function MaldivesMapPage() {
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value as "all" | "24h" | "7d")}
-            className="rounded border border-[#22304d] bg-[#080c14] px-2.5 py-1.5 text-xs text-slate-200"
+            className="rounded-lg border border-line bg-sunken px-2.5 py-1.5 text-[13px] text-ink"
           >
             <option value="all">Date: All Active</option>
             <option value="24h">Last 24 Hours</option>
             <option value="7d">Last 7 Days</option>
           </select>
 
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded border border-[#22304d] bg-[#080c14] px-2.5 py-1.5 text-xs text-slate-200">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-sunken px-2.5 py-1.5 text-[13px] text-ink">
             <input
               type="checkbox"
               checked={incidentsOnly}
@@ -134,7 +134,7 @@ export default function MaldivesMapPage() {
         </div>
 
         {/* Color Legend */}
-        <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] text-slate-300">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-ink-2">
           <span className="flex items-center gap-1">
             <span className="h-2.5 w-2.5 rounded-full bg-orange-500" /> Critical / Incident
           </span>
@@ -162,38 +162,38 @@ export default function MaldivesMapPage() {
         </div>
 
         {/* Right Geo-Story List */}
-        <div className="flex h-[560px] flex-col rounded border border-[#1c273d] bg-[#0d1320]">
-          <div className="flex items-center justify-between border-b border-[#1c273d] px-3.5 py-2.5">
-            <div className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-slate-200">
-              <Compass className="h-3.5 w-3.5 text-cyan-400" />
+        <div className="flex h-[560px] flex-col rounded-lg border border-line bg-surface">
+          <div className="flex items-center justify-between border-b border-line px-3.5 py-2.5">
+            <div className="flex items-center gap-1.5 text-[13px] font-medium text-ink">
+              <Compass className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-300" />
               Plotted Events ({geoStories.length})
             </div>
           </div>
 
-          <div className="flex-1 divide-y divide-[#182236] overflow-y-auto">
+          <div className="flex-1 divide-y divide-line overflow-y-auto">
             {geoStories.map((story) => (
               <button
                 key={story.id}
                 onClick={() => openStoryInvestigation(story.id)}
-                className="block w-full p-3 text-left transition hover:bg-[#121b2e]"
+                className="block w-full p-3 text-left transition hover:bg-raised"
               >
-                <div className="flex items-center justify-between gap-1 font-mono text-[10px] text-cyan-300">
+                <div className="flex items-center justify-between gap-1 text-xs text-cyan-700 dark:text-cyan-300">
                   <span className="inline-flex items-center gap-1 truncate">
                     <MapPin className="h-2.5 w-2.5 shrink-0" />
                     {story.location_name || "Maldives"}
                   </span>
-                  <span className="text-slate-500">
+                  <span className="text-ink-3">
                     {formatMvtShort(story.last_updated_at)}
                   </span>
                 </div>
-                <div className="mt-1 line-clamp-2 text-xs font-medium text-slate-100">
+                <div className="mt-1 line-clamp-2 text-[13px] font-medium text-ink">
                   {story.headline}
                 </div>
                 <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                   <VerificationBadge status={story.verification_status} compact />
                   <OriginBadge origin={story.origin} />
                   {story.source_count > 1 && (
-                    <span className="font-mono text-[10px] text-slate-400">
+                    <span className="text-xs text-ink-2">
                       {story.source_count} sources
                     </span>
                   )}
