@@ -93,8 +93,10 @@
     background: var(--line);
     border-radius: 4px;
   }
-  [dir="rtl"] {
-    font-family: "MV Boli", "Noto Sans Thaana", var(--font-sans);
+  [dir="rtl"],
+  html[lang="dv"] body {
+    font-family: "MV Boli", "Noto Sans Thaana", "Faruma", var(--font-sans);
+    letter-spacing: 0;
   }
 }
 

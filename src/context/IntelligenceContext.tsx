@@ -21,6 +21,7 @@ import type {
   SystemConnectionStatus,
   TelegramSubscriber,
 } from "@/types/intelligence";
+import type { AppLang } from "@/lib/i18n/translations";
 
 interface CollectionNotice {
   message: string;
@@ -28,6 +29,9 @@ interface CollectionNotice {
 }
 
 interface IntelligenceContextValue {
+  lang: AppLang;
+  setLang: (lang: AppLang) => void;
+  translatingNews: boolean;
   loading: boolean;
   collecting: boolean;
   originFilter: "all" | "live" | "demo";
@@ -59,6 +63,8 @@ interface IntelligenceContextValue {
 const IntelligenceContext = createContext<IntelligenceContextValue | null>(null);
 
 export function IntelligenceProvider({ children }: { children: React.ReactNode }) {
+  const [lang, setLangState] = useState<AppLang>("en");
+  const [translatingNews, setTranslatingNews] = useState(false);
   const [loading, setLoading] = useState(true);
   const [collecting, setCollecting] = useState(false);
   const [originFilter, setOriginFilter] = useState<"all" | "live" | "demo">("live");
@@ -125,13 +131,20 @@ export function IntelligenceProvider({ children }: { children: React.ReactNode }
         }
       }
       const savedSet = new Set(mergedSaved.map((s) => s.story_id));
+      const loadedStories = d.stories ?? [];
+      const storyById = new Map(loadedStories.map((st) => [st.id, st]));
 
-      setStories(d.stories ?? []);
+      setStories(loadedStories);
       setArticles(
-        (d.articles ?? []).map((a) => ({
-          ...a,
-          is_bookmarked: a.is_bookmarked || savedSet.has(a.story_id),
-        }))
+        (d.articles ?? []).map((a) => {
+          const parent = storyById.get(a.story_id);
+          return {
+            ...a,
+            headline_dv: a.headline_dv ?? parent?.headline_dv ?? null,
+            summary_dv: a.summary_dv ?? parent?.summary_dv ?? null,
+            is_bookmarked: a.is_bookmarked || savedSet.has(a.story_id),
+          };
+        })
       );
       setIncidents(d.incidents ?? []);
       setSources(d.sources ?? []);
@@ -147,6 +160,59 @@ export function IntelligenceProvider({ children }: { children: React.ReactNode }
       setLoading(false);
     }
   }, [originFilter, isStaticPages, basePath]);
+
+  useEffect(() => {
+    try {
+      const savedLang = localStorage.getItem("mv_intel_lang");
+      if (savedLang === "dv" || savedLang === "en") {
+        setLangState(savedLang);
+      }
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "dv" ? "rtl" : "ltr";
+    try {
+      localStorage.setItem("mv_intel_lang", lang);
+    } catch {
+      /* ignore */
+    }
+  }, [lang]);
+
+  const setLang = useCallback((nextLang: AppLang) => {
+    setLangState(nextLang);
+  }, []);
+
+  // When switching to Dhivehi in server mode, translate any untranslated live stories
+  useEffect(() => {
+    if (lang !== "dv" || isStaticPages || loading || translatingNews) return;
+    const needsTranslation = stories.some((s) => !s.headline_dv);
+    if (!needsTranslation || stories.length === 0) return;
+
+    let cancelled = false;
+    setTranslatingNews(true);
+    fetch("/api/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ limit: 35 }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then(async (res) => {
+        if (!cancelled && res?.translatedCount > 0) {
+          await refreshAll();
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setTranslatingNews(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [lang, isStaticPages, loading, translatingNews, stories, refreshAll]);
 
   useEffect(() => {
     void refreshAll();
@@ -281,6 +347,9 @@ export function IntelligenceProvider({ children }: { children: React.ReactNode }
   return (
     <IntelligenceContext.Provider
       value={{
+        lang,
+        setLang,
+        translatingNews,
         loading,
         collecting,
         originFilter,

@@ -26,11 +26,11 @@
       "people": [],
       "topic_ids": [],
       "keywords_matched": [],
-      "first_reported_at": "2026-12-01T08:02:38.416Z",
-      "last_updated_at": "2026-12-01T08:02:38.416Z",
+      "first_reported_at": "2026-12-01T08:42:50.120Z",
+      "last_updated_at": "2026-12-01T08:42:50.120Z",
       "timeline": [
         {
-          "timestamp": "2026-12-01T08:02:38.416Z",
+          "timestamp": "2026-12-01T08:42:50.120Z",
           "label": "First Lady calls for equal access to healthcare on World AIDS Day",
           "source_name": "PSM News (State Broadcaster)",
           "source_kind": "Official",
@@ -44,7 +44,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ދުނިޔޭގެ އެއިޑްސް ދުވަހު ސިއްހީ ހިދުމަތް ހަމަހަމަ ގޮތެއްގައި ލިބޭނެ ކަމަށް ފަސްޓް ލޭޑީ ގޮވާލައްވަ އެވެ",
+      "summary_dv": "ދުނިޔޭގެ އެއިޑްސް ދުވަހު ސިއްހީ ހިދުމަތް ހަމަހަމަ ގޮތެއްގައި ލިބޭނެ ކަމަށް ފަސްޓް ލޭޑީ ގޮވާލައްވަ އެވެ"
     },
     {
       "id": "story-LzE5MzU2NA",
@@ -72,11 +74,11 @@
       "people": [],
       "topic_ids": [],
       "keywords_matched": [],
-      "first_reported_at": "2026-12-01T08:02:38.416Z",
-      "last_updated_at": "2026-12-01T08:02:38.416Z",
+      "first_reported_at": "2026-12-01T08:42:50.120Z",
+      "last_updated_at": "2026-12-01T08:42:50.120Z",
       "timeline": [
         {
-          "timestamp": "2026-12-01T08:02:38.416Z",
+          "timestamp": "2026-12-01T08:42:50.120Z",
           "label": "Foreign Minister says environmental protection is vital to Maldives’ development and future",
           "source_name": "PSM News (State Broadcaster)",
           "source_kind": "Official",
@@ -90,7 +92,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "މޯލްޑިވްސްގެ ތަރައްޤީއާއި މުސްތަޤްބަލަށް ތިމާވެށި ހިމާޔަތްކުރުމަކީ ވަރަށް މުހިންމު ކަމެއް ކަމަށް ފޮރިން މިނިސްޓަރު ވިދާޅުވެއްޖެއެވެ",
+      "summary_dv": "މޯލްޑިވްސްގެ ތަރައްޤީއާއި މުސްތަޤްބަލަށް ތިމާވެށި ހިމާޔަތްކުރުމަކީ ވަރަށް މުހިންމު ކަމެއް ކަމަށް ފޮރިން މިނިސްޓަރު ވިދާޅުވެއްޖެއެވެ"
     },
     {
       "id": "story-LzE5MzU1Nw",
@@ -118,11 +122,11 @@
       "people": [],
       "topic_ids": [],
       "keywords_matched": [],
-      "first_reported_at": "2026-12-01T08:02:38.416Z",
-      "last_updated_at": "2026-12-01T08:02:38.416Z",
+      "first_reported_at": "2026-12-01T08:42:50.120Z",
+      "last_updated_at": "2026-12-01T08:42:50.120Z",
       "timeline": [
         {
-          "timestamp": "2026-12-01T08:02:38.416Z",
+          "timestamp": "2026-12-01T08:42:50.120Z",
           "label": "Post-mortem services to begin in Maldives next year",
           "source_name": "PSM News (State Broadcaster)",
           "source_kind": "Official",
@@ -136,7 +140,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "އަންނަ އަހަރު މޯލްޑިވްސްގައި ޕޯސްޓްމޯޓަމްގެ ހިދުމަތް ފަށަން ނިންމައިފި އެވެ",
+      "summary_dv": "އަންނަ އަހަރު މޯލްޑިވްސްގައި ޕޯސްޓްމޯޓަމްގެ ހިދުމަތް ފަށަން ނިންމައިފި އެވެ"
     },
     {
       "id": "story-LzE5MzU1Ng",
@@ -164,11 +170,11 @@
       "people": [],
       "topic_ids": [],
       "keywords_matched": [],
-      "first_reported_at": "2026-12-01T08:02:38.416Z",
-      "last_updated_at": "2026-12-01T08:02:38.416Z",
+      "first_reported_at": "2026-12-01T08:42:50.120Z",
+      "last_updated_at": "2026-12-01T08:42:50.120Z",
       "timeline": [
         {
-          "timestamp": "2026-12-01T08:02:38.416Z",
+          "timestamp": "2026-12-01T08:42:50.120Z",
           "label": "Authentic Maldives disburses USD 2 million to local producers last year",
           "source_name": "PSM News (State Broadcaster)",
           "source_kind": "Official",
@@ -182,7 +188,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "އޮތެންޓިކް މޯލްޑިވްސް އިން މިދިޔަ އަހަރު ދިވެހި ޕްރޮޑިއުސަރުންނަށް 2 މިލިއަން ޑޮލަރު ދޫކުރެއެވެ",
+      "summary_dv": "އޮތެންޓިކް މޯލްޑިވްސް އިން މިދިޔަ އަހަރު ދިވެހި ޕްރޮޑިއުސަރުންނަށް 2 މިލިއަން ޑޮލަރު ދޫކުރެއެވެ"
     },
     {
       "id": "story-LzE5MzU1NA",
@@ -210,11 +218,11 @@
       "people": [],
       "topic_ids": [],
       "keywords_matched": [],
-      "first_reported_at": "2026-12-01T08:02:38.416Z",
-      "last_updated_at": "2026-12-01T08:02:38.416Z",
+      "first_reported_at": "2026-12-01T08:42:50.120Z",
+      "last_updated_at": "2026-12-01T08:42:50.120Z",
       "timeline": [
         {
-          "timestamp": "2026-12-01T08:02:38.416Z",
+          "timestamp": "2026-12-01T08:42:50.120Z",
           "label": "President pledges equal access to HIV treatment for all",
           "source_name": "PSM News (State Broadcaster)",
           "source_kind": "Official",
@@ -228,7 +236,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "އެޗްއައިވީގެ ފަރުވާ އެންމެންނަށް ހަމަހަމަ ގޮތެއްގައި ލިބޭނެ ކަމަށް ރައީސް ވައުދުވެވަޑައިގަންނަވައެވެ",
+      "summary_dv": "އެޗްއައިވީގެ ފަރުވާ އެންމެންނަށް ހަމަހަމަ ގޮތެއްގައި ލިބޭނެ ކަމަށް ރައީސް ވައުދުވެވަޑައިގަންނަވައެވެ"
     },
     {
       "id": "story-LzE5MzU0Ng",
@@ -256,11 +266,11 @@
       "people": [],
       "topic_ids": [],
       "keywords_matched": [],
-      "first_reported_at": "2026-12-01T08:02:38.416Z",
-      "last_updated_at": "2026-12-01T08:02:38.416Z",
+      "first_reported_at": "2026-12-01T08:42:50.120Z",
+      "last_updated_at": "2026-12-01T08:42:50.120Z",
       "timeline": [
         {
-          "timestamp": "2026-12-01T08:02:38.416Z",
+          "timestamp": "2026-12-01T08:42:50.120Z",
           "label": "First Lady concludes Qatar visit after attending WISH 8",
           "source_name": "PSM News (State Broadcaster)",
           "source_kind": "Official",
@@ -274,7 +284,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ފަސްޓް ލޭޑީ ގަތަރަށް ދަތުރުފުޅު ނިންމަވާލައްވަނީ ވިޝް 8 ގައި ބައިވެރިވެވަޑައިގަތުމަށްފަހުގައެވެ",
+      "summary_dv": "ފަސްޓް ލޭޑީ ގަތަރަށް ދަތުރުފުޅު ނިންމަވާލައްވަނީ ވިޝް 8 ގައި ބައިވެރިވެވަޑައިގަތުމަށްފަހުގައެވެ"
     },
     {
       "id": "story-LzE5MzUxNw",
@@ -302,11 +314,11 @@
       "people": [],
       "topic_ids": [],
       "keywords_matched": [],
-      "first_reported_at": "2026-12-01T08:02:38.416Z",
-      "last_updated_at": "2026-12-01T08:02:38.416Z",
+      "first_reported_at": "2026-12-01T08:42:50.120Z",
+      "last_updated_at": "2026-12-01T08:42:50.120Z",
       "timeline": [
         {
-          "timestamp": "2026-12-01T08:02:38.416Z",
+          "timestamp": "2026-12-01T08:42:50.120Z",
           "label": "Maldives briefs ADB on efforts to adapt to climate change",
           "source_name": "PSM News (State Broadcaster)",
           "source_kind": "Official",
@@ -320,7 +332,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "މޫސުމަށް އަންނަ ބަދަލުތަކަށް ހޭނުމަށް ކުރާ މަސައްކަތާ ބެހޭ ގޮތުން މޯލްޑިވްސް އިން އޭޑީބީ އަށް މައުލޫމާތު ދީފި އެވެ",
+      "summary_dv": "މޫސުމަށް އަންނަ ބަދަލުތަކަށް ހޭނުމަށް ކުރާ މަސައްކަތާ ބެހޭ ގޮތުން މޯލްޑިވްސް އިން އޭޑީބީ އަށް މައުލޫމާތު ދީފި އެވެ"
     },
     {
       "id": "story-LzE5MzUwOA",
@@ -348,11 +362,11 @@
       "people": [],
       "topic_ids": [],
       "keywords_matched": [],
-      "first_reported_at": "2026-12-01T08:02:38.416Z",
-      "last_updated_at": "2026-12-01T08:02:38.416Z",
+      "first_reported_at": "2026-12-01T08:42:50.120Z",
+      "last_updated_at": "2026-12-01T08:42:50.120Z",
       "timeline": [
         {
-          "timestamp": "2026-12-01T08:02:38.416Z",
+          "timestamp": "2026-12-01T08:42:50.120Z",
           "label": "BML approves HDFC share acquisition, plans public float in 2027",
           "source_name": "PSM News (State Broadcaster)",
           "source_kind": "Official",
@@ -366,7 +380,105 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ބީއެމްއެލް އިން އެޗްޑީއެފްސީގެ ހިއްސާ ގަތުމަށް ފާސްކޮށް، 2027 ވަނަ އަހަރު ޕަބްލިކް ފްލޯޓް ކުރަން ރާވާފައިވެ އެވެ",
+      "summary_dv": "ބީއެމްއެލް އިން އެޗްޑީއެފްސީގެ ހިއްސާ ގަތުމަށް ފާސްކޮށް، 2027 ވަނަ އަހަރު ޕަބްލިކް ފްލޯޓް ކުރަން ރާވާފައިވެ އެވެ"
+    },
+    {
+      "id": "story-YvMjMxMzE0",
+      "slug": "story-YvMjMxMzE0",
+      "headline": "Addu Hithadhoogai Muskulhi maama ah aniyaakuri meehaku jalah laan hukum koffi",
+      "summary": "Addu Hithadhoogai Muskulhi maama ah aniyaakuri meehaku jalah laan hukum koffi",
+      "image_url": null,
+      "main_subject": "General News",
+      "scope": "national",
+      "category": "General News",
+      "content_kind": "news",
+      "verification_status": "reported",
+      "priority": "GENERAL",
+      "is_breaking": false,
+      "is_developing": false,
+      "source_count": 1,
+      "independent_source_count": 1,
+      "has_official_confirmation": false,
+      "location_id": null,
+      "location_name": "Addu City",
+      "atoll_name": null,
+      "latitude": null,
+      "longitude": null,
+      "organizations": [],
+      "people": [],
+      "topic_ids": [],
+      "keywords_matched": [],
+      "first_reported_at": "2026-12-01T08:27:55.000Z",
+      "last_updated_at": "2026-12-01T08:27:55.000Z",
+      "timeline": [
+        {
+          "timestamp": "2026-12-01T08:27:55.000Z",
+          "label": "Addu Hithadhoogai Muskulhi maama ah aniyaakuri meehaku jalah laan hukum koffi",
+          "source_name": "Sun Online MV (Dhivehi)",
+          "source_kind": "News",
+          "url": "https://sun.mv/231314",
+          "verification_delta": "reported"
+        }
+      ],
+      "article_ids": [
+        "art-YvMjMxMzE0"
+      ],
+      "telegram_notified_priority": null,
+      "telegram_notified_at": null,
+      "is_dismissed": false,
+      "origin": "live",
+      "headline_dv": "އައްޑޫ ހިތަދޫގައި މުސްކުޅި މާމަ އަނިޔާކުރީ މީހަކު ޖަލާހު ލާން ހޫކުމް ކޮއްފީ",
+      "summary_dv": "އައްޑޫ ހިތަދޫގައި މުސްކުޅި މާމަ އަނިޔާކުރީ މީހަކު ޖަލާހު ލާން ހޫކުމް ކޮއްފީ"
+    },
+    {
+      "id": "story-YvMjMxMzE1",
+      "slug": "story-YvMjMxMzE1",
+      "headline": "Guesthouse financing dhakkaa muddhathu SME Digital in 20 aharah ithurukoffi",
+      "summary": "Guesthouse financing dhakkaa muddhathu SME Digital in 20 aharah ithurukoffi",
+      "image_url": null,
+      "main_subject": "Tourism",
+      "scope": "national",
+      "category": "Tourism",
+      "content_kind": "news",
+      "verification_status": "reported",
+      "priority": "GENERAL",
+      "is_breaking": false,
+      "is_developing": false,
+      "source_count": 1,
+      "independent_source_count": 1,
+      "has_official_confirmation": false,
+      "location_id": null,
+      "location_name": "Maldives (National)",
+      "atoll_name": null,
+      "latitude": null,
+      "longitude": null,
+      "organizations": [],
+      "people": [],
+      "topic_ids": [],
+      "keywords_matched": [],
+      "first_reported_at": "2026-12-01T08:17:30.000Z",
+      "last_updated_at": "2026-12-01T08:17:30.000Z",
+      "timeline": [
+        {
+          "timestamp": "2026-12-01T08:17:30.000Z",
+          "label": "Guesthouse financing dhakkaa muddhathu SME Digital in 20 aharah ithurukoffi",
+          "source_name": "Sun Online MV (Dhivehi)",
+          "source_kind": "News",
+          "url": "https://sun.mv/231315",
+          "verification_delta": "reported"
+        }
+      ],
+      "article_ids": [
+        "art-YvMjMxMzE1"
+      ],
+      "telegram_notified_priority": null,
+      "telegram_notified_at": null,
+      "is_dismissed": false,
+      "origin": "live",
+      "headline_dv": "ގެސްޓްހައުސް ފައިނޭންސިންގ dhakkaa muddhathu އެސްއެމްއީ ޑިޖިޓަލް އިން 20 އަހަރާ އިތުރޫކޯފީ",
+      "summary_dv": "ގެސްޓްހައުސް ފައިނޭންސިންގ dhakkaa muddhathu އެސްއެމްއީ ޑިޖިޓަލް އިން 20 އަހަރާ އިތުރޫކޯފީ"
     },
     {
       "id": "story-C1pbi1rbC8",
@@ -412,7 +524,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ކޭއެލްގައި ބާއްވާ ތިންވަނަ ލީޑަރޝިޕް ރިޓްރީޓްގައި އެޓްމޮސްފިއާ ކޯރ ސްޓްރެންތްސް ލީޑަރޝިޕް ސިނަޖީސް",
+      "summary_dv": "އެޓްމޮސްފިއާ ކޯރ އިން ތިންވަނަ ލީޑަރޝިޕް ރިޓްރީޓް ބާއްވާފައިވަނީ 19 އަދި 20 ނޮވެމްބަރ 2026 ގައި މެލޭޝިޔާގެ ކުއަލަލަމްޕޫރުގައެވެ. މުޅި ގްރޫޕްގެ ލީޑަރުން އެއްތަނަކަށް ގެނެސްގެން ދެ ދުވަހުގެ މުއްދަތަށް ކުރިއަށް ގެންދިޔަ މި ޖަލްސާގައި ސްޓްރެޓެޖިކް އެލައިންމަންޓާއި މާނަހުރި މަޝްވަރާތަކާއި ޕްރޮފެޝަނަލް ޑީ އަށް ޕްލެޓްފޯމެއް ލިބިގެންދިޔަ އެވެ"
     },
     {
       "id": "story-YvMjMxMzEx",
@@ -458,7 +572,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "'ޕެންޝަން ޖަމާކުރަން ލަސްވީ، އާ ސިސްޓަމް އަކުން ޕޭމަންޓް ތަހް ޕްރޮސެސް ކުރުމުގައި ދިމާވީ މަސާލާއެ ހައްލޫކުރަން ޖެހޫމަން'.",
+      "summary_dv": "'Pension jamaakuran lasvee, aa system akun payment thah process kurumugai dhimaavi massalaeh hallukuran jehumun'"
     },
     {
       "id": "story-YvMjMxMzA3",
@@ -504,7 +620,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ހއ. އަތޮޅު ތައުލީމީ މާރޫކާޒުގައި ބިދޭސީ ޓީޗަރން ތުބީ 32 މަގަމަކަހް ދިވެހިން ހޯދަނީ",
+      "summary_dv": "ހއ. އަތޮޅު ތައުލީމީ މާރޫކާޒުގައި ބިދޭސީ ޓީޗަރން ތުބީ 32 މަގަމަކަހް ދިވެހިން ހޯދަނީ"
     },
     {
       "id": "story-YvMjMxMzEz",
@@ -550,7 +668,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ސިޔާސީ ގަލޫގައި ތައިކުރާ ބޮއާވާ: އަމީލާ މަންފާ އަހް ކުލާ ބަދަލޫ ކުރޫން ހުޓޫވާން ޖެހޭ!",
+      "summary_dv": "Siyaasee galugai thaiykuraa boava: Amilla manfaa ah kula badhalu kurun hutuvaan jehey!"
     },
     {
       "id": "story-YvMjMxMzEy",
@@ -596,7 +716,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "އެސްއެމްއީ ޑިޖިޓަލް އިން ޓޫރިޒަމް ulhandhufaharah khaasa ފައިނޭންސް ކުރުން tha'aaraf koffi",
+      "summary_dv": "އެސްއެމްއީ ޑިޖިޓަލް އިން ޓޫރިޒަމް ulhandhufaharah khaasa ފައިނޭންސް ކުރުން tha'aaraf koffi"
     },
     {
       "id": "story-VybWluYWwv",
@@ -642,7 +764,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ތިލަފުށީ ކާގޯ ޓާމިނަލްގައި ފުރަތަމަ ކޮންޓެއިނަރ އަންލޯޑިންގ އެމްޕީއެލްއިން ނިންމައިފިއެވެ",
+      "summary_dv": "މޯލްޑިވްސް ޕޯޓްސް ލިމިޓެޑް (އެމްޕީއެލް) އިން ތިލަފުށީ ކާގޯ ޓާމިނަލްގައި ކޮންޓެއިނަރު އަންލޯޑް ކުރުމުގެ މަސައްކަތް 25 ނޮވެމްބަރު 2026 ގައި ފެށިއިރު، މިއީ މުދާ ދޫކުރުމަށް ކޮންޓެއިނަރު އުޅަނދެއް އެ ޖަޒީރާގައި ބަނދަރުކުރި ފުރަތަމަ ފަހަރެވެ. އެމްއެސްއެސް ގަލޭނާ ނަމަކަށް ކިޔާ އެ އުޅަނދު މޯލްޑިވްސް އަށް އައެވެ"
     },
     {
       "id": "story-YvMjMxMzEw",
@@ -688,7 +812,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ނޫވާ ކަންކަން ފާހަގަކުރަވްވައި ނަޝީދު: މީ ވަރުގޭ ސަރޫކާރޭ އެންމެ ދުވަހަކު ވެސް ވެރިކަމުގައި އޮންނާކާ ނޫޖެހެއި",
+      "summary_dv": "ނޫވާ ކަންކަން ފަހަގަކުރަވްވައި ނަޝީދު: މީ ވަރުގޭ ސަރޫކާރޭ އެންމެ ދުވަހަކު ވެރީކަމުގައި އޮންނާކާ ނޫޖެހޭ"
     },
     {
       "id": "story-bi0yMDI1Lw",
@@ -734,7 +860,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "އޮތެންޓިކް މޯލްޑިވްސް އިން 2025 ވަނަ އަހަރު ލޯކަލް ޕްރޮޑިއުސަރުންނަށް 2 މިލިއަން ޑޮލަރު ދޫކޮށްފި އެވެ",
+      "summary_dv": "އޮތެންޓިކް މޯލްޑިވްސްގެ އިސްނެގުމުގައި މިދިޔަ އަހަރު ލޯކަލް ޕްރޮޑިއުސަރުންނަށް ގާތްގަނޑަކަށް ދެ މިލިއަން ޑޮލަރު ދޫކޮށްފައިވާ ކަމަށް މިނިސްޓްރީ އޮފް އިކޮނޮމިކް ޑިވެލޮޕްމަންޓް، ޓްރާންސްޕޯޓް އެންޑް ޓްރޭޑުން އިއުލާންކޮށްފި އެވެ"
     },
     {
       "id": "story-YvMjMxMzA2",
@@ -780,99 +908,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
-    },
-    {
-      "id": "story-YvMjMxMzAx",
-      "slug": "story-YvMjMxMzAx",
-      "headline": "Scam thakugai midhiya mahu gellunu faisaa in million akah vure gina rufiyaa hoadhaifi",
-      "summary": "Scam thakugai midhiya mahu gellunu faisaa in million akah vure gina rufiyaa hoadhaifi",
-      "image_url": null,
-      "main_subject": "General News",
-      "scope": "national",
-      "category": "General News",
-      "content_kind": "news",
-      "verification_status": "reported",
-      "priority": "GENERAL",
-      "is_breaking": false,
-      "is_developing": false,
-      "source_count": 1,
-      "independent_source_count": 1,
-      "has_official_confirmation": false,
-      "location_id": null,
-      "location_name": "Maldives (National)",
-      "atoll_name": null,
-      "latitude": null,
-      "longitude": null,
-      "organizations": [],
-      "people": [],
-      "topic_ids": [],
-      "keywords_matched": [],
-      "first_reported_at": "2026-12-01T06:43:17.000Z",
-      "last_updated_at": "2026-12-01T06:43:17.000Z",
-      "timeline": [
-        {
-          "timestamp": "2026-12-01T06:43:17.000Z",
-          "label": "Scam thakugai midhiya mahu gellunu faisaa in million akah vure gina rufiyaa hoadhaifi",
-          "source_name": "Sun Online MV (Dhivehi)",
-          "source_kind": "News",
-          "url": "https://sun.mv/231301",
-          "verification_delta": "reported"
-        }
-      ],
-      "article_ids": [
-        "art-YvMjMxMzAx"
-      ],
-      "telegram_notified_priority": null,
-      "telegram_notified_at": null,
-      "is_dismissed": false,
-      "origin": "live"
-    },
-    {
-      "id": "story-YvMjMxMzA1",
-      "slug": "story-YvMjMxMzA1",
-      "headline": "HIV jehifaivaa meehunah evves thafaathukurumeh nethi mujuthamaugai ulheven jehey: Raees",
-      "summary": "HIV jehifaivaa meehunah evves thafaathukurumeh nethi mujuthamaugai ulheven jehey: Raees",
-      "image_url": null,
-      "main_subject": "General News",
-      "scope": "national",
-      "category": "General News",
-      "content_kind": "news",
-      "verification_status": "reported",
-      "priority": "GENERAL",
-      "is_breaking": false,
-      "is_developing": false,
-      "source_count": 1,
-      "independent_source_count": 1,
-      "has_official_confirmation": false,
-      "location_id": null,
-      "location_name": "Maldives (National)",
-      "atoll_name": null,
-      "latitude": null,
-      "longitude": null,
-      "organizations": [],
-      "people": [],
-      "topic_ids": [],
-      "keywords_matched": [],
-      "first_reported_at": "2026-12-01T06:33:18.000Z",
-      "last_updated_at": "2026-12-01T06:33:18.000Z",
-      "timeline": [
-        {
-          "timestamp": "2026-12-01T06:33:18.000Z",
-          "label": "HIV jehifaivaa meehunah evves thafaathukurumeh nethi mujuthamaugai ulheven jehey: Raees",
-          "source_name": "Sun Online MV (Dhivehi)",
-          "source_kind": "News",
-          "url": "https://sun.mv/231305",
-          "verification_delta": "reported"
-        }
-      ],
-      "article_ids": [
-        "art-YvMjMxMzA1"
-      ],
-      "telegram_notified_priority": null,
-      "telegram_notified_at": null,
-      "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ރާއްޖެ ގައި އޭސީ ކޮހުފައިހުރީ ޖަލުތަކުގައި މިވާގުތޫ ވެސް 300 މީހޫން ހޫކުމް ތަންފީޒް ކުރަމުން އެބާ ޑޭ: އިހުސާން",
+      "summary_dv": "ރާއްޖެ ގައި އޭސީ ކޮހުފައިހުރީ ޖަލުތަކުގައި މިވާގުތޫ ވެސް 300 މީހޫން ހޫކުމް ތަންފީޒް ކުރަމުން އެބާ ޑޭ: އިހުސާން"
     },
     {
       "id": "story-cy8xNzg0MQ",
@@ -918,7 +956,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ބަރީއަވުމުން ސީލައިފްގެ ވެރިފަރާތުގެ ޕާސްޕޯޓް ހިފެހެއްޓުމަށް ދައުލަތުން",
+      "summary_dv": "ހައިކޯޓުން މިދިޔަ ހޯމަ ދުވަހު ކްރިމިނަލް ކޯޓުގެ ހުކުމަށް ތާއީދުކޮށް، އޭނާ ބަރީއަވެފައިވާކަން ކަށަވަރުކޮށްދީފައިވެ އެވެ."
     },
     {
       "id": "story-cy8xNzg0MA",
@@ -964,7 +1004,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ނޮވެމްބަރު މަހުގެ ޕެންޝަން ފައިސާ ދެއްކުމުގެ މުއްދަތު އަންގާރަ ދުވަހު: ޕެންޝަން އޮފީސް",
+      "summary_dv": "ޕެންޝަން އޮފީހުން ބުނީ ނޮވެމްބަރު މަހުގެ ހުރިހާ ޕެންޝަން ފަންޑެއް މި މަސް ނިމުމުގެ ކުރިން ބޭންކުތަކަށް ބަދަލުކޮށްފައިވާ ކަމަށެވެ."
     },
     {
       "id": "story-cy8xNzgzOQ",
@@ -1010,7 +1052,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "މޯލްޑިވްސް އިން ޕޯސްޓްމޯޓަމް އިމްތިހާނުތައް ހަދަން ފަށާނީ 2027 ވަނަ އަހަރު އެވެ",
+      "summary_dv": "މިނިސްޓަރު ވިދާޅުވީ މޯލްޑިވްސް އިން ވެސް މި ހިދުމަތް ތައާރަފް ކުރަން ޓެކްނިކަލީ ތައްޔާރަށް އޮތް ކަމަށާއި، ޕޯސްޓްމޯޓަމް ހެދުމަށް ޝަރުތު ހަމަވާ ޑޮކްޓަރުންނާ އެކު ކަމަށެވެ."
     },
     {
       "id": "story-VyY2U9cnNz",
@@ -1056,7 +1100,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ވާރޭ ވެހުމުން ދެވަނަ ޓެސްޓު ދޮވެލައިފި ނިއުޒީލެންޑާއި އިންޑިއާގެ ސީރީޒް އެއްވަރުވެއްޖެ އެވެ",
+      "summary_dv": "އިންޑިއާއަށް 303 ލަނޑު ބޭނުންވިއިރު، ކްރައިސްޓްޗާޗުގައި ކުޅުނު ދެވަނަ ޓެސްޓާއި ސީރީޒް ކާމިޔާބުކުރުމަށް ނިއުއިން ދިޔައީ 9 ވިކެޓް ޝިކާރަކުރަމުންނެވެ."
     },
     {
       "id": "story-lzYXRpb24v",
@@ -1102,7 +1148,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ބަނދަރު ޑިޖިޓަލައިޒޭޝަންގެ 16 އަހަރު ދުވަހުގެ މައްޗަށް އެމްޕީއެލް އިން ރިފްލެކްޓް ކޮށްފި",
+      "summary_dv": "މޯލްޑިވްސް ޕޯޓްސް ލިމިޓެޑް (އެމްޕީއެލް)ގެ ޑިޖިޓަލް އިންފްރާސްޓްރަކްޗާގެ ކުރިއެރުން ފާހަގަކޮށް، މިހާރު އެކުންފުނިން ބަނދަރުގެ ގިނަ ހިދުމަތްތައް އޮންލައިންކޮށް ފޯރުކޮށްދޭކަން ފާހަގަކޮށްފިއެވެ. ދައުލަތުގެ ބަނދަރު އޮޕަރޭޓަރުން މި އަޕްޑޭޓް ހިއްސާކުރީ ޑިސެމްބަރު 2026 ވަނަ އަހަރުގެ ކެލެންޑަރ ފީޗާ، ރިފްލޭގެ ތެރެއިންނެވެ"
     },
     {
       "id": "story-GlzdGluZy8",
@@ -1148,53 +1196,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
-    },
-    {
-      "id": "story-XJjZT1yc3M",
-      "slug": "story-XJjZT1yc3M",
-      "headline": "North Korea’s Kim Jong Un in China for first state visit",
-      "summary": "Kim and Xi expected to discuss bilateral relations, regional issues and strategic trust during talks in Beijing.",
-      "image_url": null,
-      "main_subject": "International Relations",
-      "scope": "international",
-      "category": "International Relations",
-      "content_kind": "news",
-      "verification_status": "reported",
-      "priority": "GENERAL",
-      "is_breaking": false,
-      "is_developing": false,
-      "source_count": 1,
-      "independent_source_count": 1,
-      "has_official_confirmation": false,
-      "location_id": null,
-      "location_name": "International",
-      "atoll_name": null,
-      "latitude": null,
-      "longitude": null,
-      "organizations": [],
-      "people": [],
-      "topic_ids": [],
-      "keywords_matched": [],
-      "first_reported_at": "2026-12-01T05:15:15.000Z",
-      "last_updated_at": "2026-12-01T05:15:15.000Z",
-      "timeline": [
-        {
-          "timestamp": "2026-12-01T05:15:15.000Z",
-          "label": "North Korea’s Kim Jong Un in China for first state visit",
-          "source_name": "Al Jazeera International",
-          "source_kind": "News",
-          "url": "https://www.aljazeera.com/news/2026/12/1/north-korean-leader-kim-travels-to-china-for-first-state-visit?traffic_source=rss",
-          "verification_delta": "reported"
-        }
-      ],
-      "article_ids": [
-        "art-XJjZT1yc3M"
-      ],
-      "telegram_notified_priority": null,
-      "telegram_notified_at": null,
-      "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ޕްލޭންކޮށްފައިވާ 2027 ވަނަ އަހަރުގެ ޕަބްލިކް ލިސްޓިން އަށް ވުރެ ކުރިން އެޗްޑީއެފްސީގެ ހިއްސާ ގަތުމަށް ބީއެމްއެލް އިން ފާސްކޮށްފި އެވެ",
+      "summary_dv": "ހައުސިން ޑިވެލޮޕްމަންޓް ފައިނޭންސް ކޯޕަރޭޝަން (އެޗްޑީއެފްސީ)ގެ މޯލްޑިވިއަން ސަރުކާރާއި ބޭރުގެ އިންސްޓިޓިއުޝަނަލް ހިއްސާދާރުންގެ ހިއްސާ ގަތުމަށް ބޭންކް އޮފް މޯލްޑިވްސް (ބީއެމްއެލް) އިން ހުށަހެޅި ހުށަހެޅުމެއް ފާސްކޮށް، 2027 ވަނަ އަހަރު އާންމު ހިއްސާ ހުށަހެޅުމުގެ މަރުހަލާ ފަހިކޮށްދީފި އެވެ"
     },
     {
       "id": "story-cy8xNzgzOA",
@@ -1240,7 +1244,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ގާތްގަނޑަކަށް 20 އަހަރަށް ފަހު ސުޕްރީމް ކޯޓުގެ ފަނޑިޔާރު އަލީ ރަޝީދު ރިޓަޔާ ކުރައްވައިފި އެވެ",
+      "summary_dv": "ރަޝީދު ރިޔާސަތު ބަލަހައްޓަވާފައި ވަނީ 2019 ވަނަ އަހަރު ކުރީގެ ރައީސް އަބްދުﷲ ޔާމީން އަބްދުލް ގައްޔޫމް ޖަލަށްލުމަށް ހުކުމް ކުރި ފަސް ފަނޑިޔާރުންގެ ކްރިމިނަލް ކޯޓުގެ ބެންޗުގެ މައްޗަށެވެ."
     },
     {
       "id": "story-cy8xNzgzNw",
@@ -1286,7 +1292,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ރަސް މާލޭގެ މުޒާހަރާއާ ގުޅިގެން މީހެއްގެ ބަންދަށް 5 ދުވަސް ޖަހައިފި އެވެ",
+      "summary_dv": "މުހައްމަދު ޝާމިން، 41، މ. ވިރާހު، އާދީއްތަ ދުވަހުގެ ރޭ ހައްޔަރުކޮށް، ބަންދަށް ފަސް ދުވަސް ޖަހާފައިވެ އެވެ."
     },
     {
       "id": "story-cy8xNzgzNg",
@@ -1332,7 +1340,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "މޯލްޑިވްސް އިން 2026 ވަނަ އަހަރު އަހަރަކު އެންމެ ގިނަ އަދަދަކަށް އެޗްއައިވީ ކޭސް ފެނިފައިވެ އެވެ",
+      "summary_dv": "އެޗްޕީއޭގެ ތަފާސް ހިސާބުތައް ދައްކާ ގޮތުން 2026 ވަނަ އަހަރުގެ ޖެނުއަރީ މަހާއި ނޮވެމްބަރު މަހުގެ ފަހުކޮޅު އާ 21 އެޗްއައިވީ ކޭސް ފެނިފައިވެ އެވެ."
     },
     {
       "id": "story-cy8xNzgzNQ",
@@ -1378,7 +1388,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "މާލެ ސިޓީ ކައުންސިލް އުވާލުމަށް ޕީއެންސީގެ މެމްބަރުން ގޮވާލައްވައިފިއެވެ",
+      "summary_dv": "މުސްތަފާ އިބްރާހިމް ވިދާޅުވީ މާލޭ ހިމެނޭ ގޮތަށް ސަރުކާރުގެ ގޮނޑިއެއްގެ ގޮތުގައި ހިދުމަތް ކުރާ ޖަޒީރާތަކުގައި ސިޓީ ކައުންސިލްތައް ގާއިމް ކުރުމުގެ ބޭނުމެއް ނެތް ކަމަށެވެ."
     },
     {
       "id": "story-aWduPXJzcw",
@@ -1424,7 +1436,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ޗައިނާގައި ވިޔަފާރި ކުރުމުގެ ނުރައްކާތަކާ ގުޅިގެން އެމެރިކާއިން މަދުން ނޫނީ ނުފެންނަ އިންޒާރެއް ދީފިއެވެ",
+      "summary_dv": "މި ފިޔަވަޅު އަޅަނީ ޑޮނަލްޑް ޓްރަމްޕް އޭނާގެ ޗައިނާގެ ވަޒީރު ޝީ ޖިންޕިންއާ އެކު ވަރުގަދަ ގުޅުމެއް އޮތް ކަމަށް ވިދާޅުވެ ވާހަކަ ދެއްކެވި ނަމަވެސް އެވެ."
     },
     {
       "id": "story-2Ytc2Vlbi8",
@@ -1470,7 +1484,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "އައިޓްކެން ސްޕެންސް ހޮޓެލްސް އިން ޑިޖިޓަލް ލާނިން އެޑްވާންސް ކޮށްފައިވަނީ ސީން ލޯންޗް ކުރުމުންނެވެ",
+      "summary_dv": "އާ އިން-ހައުސް ޑިޖިޓަލް ލާނިން ޕްލެޓްފޯމަކުން މުޅި ރާއްޖެއާއި މޯލްޑިވްސްގައި ތިބި އެސޯސިއޭޓުން ގުޅުވައިދެނީ ކުންފުނީގެ އަމިއްލަ ޓްރެއިނަރުންނާއި ސްޕެޝަލިސްޓުން ތައްޔާރުކޮށްފައިވާ 105 އަށް ވުރެ ގިނަ ކޯސް މެދުވެރިކޮށެވެ . އައިޓްކެން ސްޕެންސް ހޮޓެލްސް އިން ސެއިން – ސްޕެންސޮނިއަންސް އެޑިއުކޭޝަން އެންޑް އެންގޭޖްމަންޓް ނ"
     },
     {
       "id": "story-1yZWNvcmQv",
@@ -1516,7 +1532,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ދިރާގު މޯލްޑިވްސް ގޭމިން ކޮންކެސްޓްގައި ބައިވެރިވުމުގެ ގައުމީ ރެކޯޑް ގާއިމްކޮށްފި އެވެ",
+      "summary_dv": "ދިރާގު މޯލްޑިވްސް ގޭމިން ކޮންކެސްޓް (ޑީއެމްޖީސީ) 2026 މާލޭގައި ނިންމާލައިފި އެވެ. ދިރާގު ބުނި ގޮތުގައި އެކި ޖަޒީރާތަކާއި އަތޮޅުތަކުން ވާދަވެރިން ދަތުރުކޮށްފައި ވަނީ ކ"
     },
     {
       "id": "story-cy8xNzgzNA",
@@ -1562,7 +1580,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ޕީއެންސީން ބުނާ ގޮތުގައި ކައުންސިލުން ފައިސާ ދީގެން އިސްލާހުތައް ގެނައުމަށް އަމާޒު ހިފާފައިވަނީ ނުބައި ބޭނުންކުރުން ހުއްޓުވުމަށެވެ",
+      "summary_dv": "ހުޅުދޫ ދާއިރާގެ މެމްބަރު މުހައްމަދު ޝާހިދު ތުހުމަތު ކުރެއްވި ގޮތުގައި ބައެއް ކައުންސިލްތަކުން މުޅި ބަޖެޓް ބޭނުން ކުރަމުންދަނީ ސަރުކާރާ ދެކޮޅަށް ސިޔާސީ ހަރަކާތްތަކެއް ހިންގުމަށެވެ."
     },
     {
       "id": "story-Wlnbj1yc3M",
@@ -1608,7 +1628,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ޖައްވީ މިޝަނުން އެނބުރި އައުމަށްފަހު ޕާކިސްތާނުގެ އެސްޓްރޮނޯޓެއް މެންޑަރިން ބަހުން ޗައިނާއަށް ޝުކުރު އަދާކުރެއެވެ",
+      "summary_dv": "މުހައްމަދު ޒީޝާން އަލީ އަކީ ޗައިނާގެ ކްރޫޑް ސްޕޭސް މިޝަނެއްގައި ބައިވެރިވި ފުރަތަމަ ބިދޭސީ މީހާ އެވެ"
     },
     {
       "id": "story-aWduPXJzcw",
@@ -1654,7 +1676,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "އިންޑިއާގެ ސިޔާސީ މެޕް ވަރަށް ބޮޑަށް އަލުން ކުރަހާލުމަށް ބިލް މޯދީ އާލާކުރައްވައިފި އެވެ",
+      "summary_dv": "މަޖިލީހުގައި ގޮނޑި އިތުރުކޮށް އިންޑިއާގެ އިންތިހާބީ މެޕް އަލުން ކުރަހާލުމަށް ސަރުކާރުން އިސްލާހުކޮށްފައިވާ ބިލެއް ހުށަހަޅައިފި އެވެ."
     },
     {
       "id": "story-Wlnbj1yc3M",
@@ -1700,7 +1724,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ކިމް ޖޮންގް އުން ޗައިނާއަށް ކުރެއްވި ދަތުރުފުޅުން ޓްރަމްޕް ބައްދަލުވުން ގާއިމް ކުރާނެ ހެއްޔެވެ؟",
+      "summary_dv": "ޗައިނާގެ މުވައްޒަފު ލޯރާ ބިކަރ ބަލަނީ ކިމް ޗައިނާއަށް ކުރި ދަތުރާއި، އެމެރިކާއާއި އުތުރު ކޮރެއާގެ ގުޅުމަށް އޭގެ ސަބަބުން ކުރާނެ ފައިދާތަކެވެ."
     },
     {
       "id": "story-YWxvZ3VlLw",
@@ -1746,7 +1772,9 @@
       "telegram_notified_priority": null,
       "telegram_notified_at": null,
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ހަވަނަ ޕޮލިސީ ޑައިލޮގުގައި މޯލްޑިވްސް އާއި ޖަޕާނުން ވިޔަފާރީގެ އާ ފުރުސަތުތައް ހޯދައިފިއެވެ",
+      "summary_dv": "ޓޯކިޔޯގައި ބޭއްވި މަތީ ފެންވަރުގެ މަޝްވަރާތަކަށް ފަހު ވިޔަފާރީގެ ފުރުސަތުތައް ފުޅާކޮށް އިގްތިސާދީ އެއްބާރުލުން ފުންކުރުމަށް މޯލްޑިވްސް އާއި ޖަޕާނުގެ އޮފިޝަލުން ވަނީ އެއްބަސްވެފަ އެވެ. މޯލްޑިވްސް-ޖަޕާން ޕޮލިސީ ޑައިލޮގްގެ ހަވަނަ ބުރު ޖަޕާނުގެ މިނިސްޓްރީ އޮފް ފޮރިން އެފެއިންގައި މި ދެގައުމުން ބާއްވައިފިއެވެ"
     }
   ],
   "articles": [
@@ -1782,10 +1810,12 @@
       "people": [],
       "topic_ids": [],
       "story_id": "story-LzE5MzU2NQ",
-      "published_at": "2026-12-01T08:02:38.416Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "published_at": "2026-12-01T08:42:50.120Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ދުނިޔޭގެ އެއިޑްސް ދުވަހު ސިއްހީ ހިދުމަތް ހަމަހަމަ ގޮތެއްގައި ލިބޭނެ ކަމަށް ފަސްޓް ލޭޑީ ގޮވާލައްވަ އެވެ",
+      "summary_dv": "ދުނިޔޭގެ އެއިޑްސް ދުވަހު ސިއްހީ ހިދުމަތް ހަމަހަމަ ގޮތެއްގައި ލިބޭނެ ކަމަށް ފަސްޓް ލޭޑީ ގޮވާލައްވަ އެވެ"
     },
     {
       "id": "art-LzE5MzU2NA",
@@ -1819,10 +1849,12 @@
       "people": [],
       "topic_ids": [],
       "story_id": "story-LzE5MzU2NA",
-      "published_at": "2026-12-01T08:02:38.416Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "published_at": "2026-12-01T08:42:50.120Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "މޯލްޑިވްސްގެ ތަރައްޤީއާއި މުސްތަޤްބަލަށް ތިމާވެށި ހިމާޔަތްކުރުމަކީ ވަރަށް މުހިންމު ކަމެއް ކަމަށް ފޮރިން މިނިސްޓަރު ވިދާޅުވެއްޖެއެވެ",
+      "summary_dv": "މޯލްޑިވްސްގެ ތަރައްޤީއާއި މުސްތަޤްބަލަށް ތިމާވެށި ހިމާޔަތްކުރުމަކީ ވަރަށް މުހިންމު ކަމެއް ކަމަށް ފޮރިން މިނިސްޓަރު ވިދާޅުވެއްޖެއެވެ"
     },
     {
       "id": "art-LzE5MzU1Nw",
@@ -1856,10 +1888,12 @@
       "people": [],
       "topic_ids": [],
       "story_id": "story-LzE5MzU1Nw",
-      "published_at": "2026-12-01T08:02:38.416Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "published_at": "2026-12-01T08:42:50.120Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "އަންނަ އަހަރު މޯލްޑިވްސްގައި ޕޯސްޓްމޯޓަމްގެ ހިދުމަތް ފަށަން ނިންމައިފި އެވެ",
+      "summary_dv": "އަންނަ އަހަރު މޯލްޑިވްސްގައި ޕޯސްޓްމޯޓަމްގެ ހިދުމަތް ފަށަން ނިންމައިފި އެވެ"
     },
     {
       "id": "art-LzE5MzU1Ng",
@@ -1893,10 +1927,12 @@
       "people": [],
       "topic_ids": [],
       "story_id": "story-LzE5MzU1Ng",
-      "published_at": "2026-12-01T08:02:38.416Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "published_at": "2026-12-01T08:42:50.120Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "އޮތެންޓިކް މޯލްޑިވްސް އިން މިދިޔަ އަހަރު ދިވެހި ޕްރޮޑިއުސަރުންނަށް 2 މިލިއަން ޑޮލަރު ދޫކުރެއެވެ",
+      "summary_dv": "އޮތެންޓިކް މޯލްޑިވްސް އިން މިދިޔަ އަހަރު ދިވެހި ޕްރޮޑިއުސަރުންނަށް 2 މިލިއަން ޑޮލަރު ދޫކުރެއެވެ"
     },
     {
       "id": "art-LzE5MzU1NA",
@@ -1930,10 +1966,12 @@
       "people": [],
       "topic_ids": [],
       "story_id": "story-LzE5MzU1NA",
-      "published_at": "2026-12-01T08:02:38.416Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "published_at": "2026-12-01T08:42:50.120Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "އެޗްއައިވީގެ ފަރުވާ އެންމެންނަށް ހަމަހަމަ ގޮތެއްގައި ލިބޭނެ ކަމަށް ރައީސް ވައުދުވެވަޑައިގަންނަވައެވެ",
+      "summary_dv": "އެޗްއައިވީގެ ފަރުވާ އެންމެންނަށް ހަމަހަމަ ގޮތެއްގައި ލިބޭނެ ކަމަށް ރައީސް ވައުދުވެވަޑައިގަންނަވައެވެ"
     },
     {
       "id": "art-LzE5MzU0Ng",
@@ -1967,10 +2005,12 @@
       "people": [],
       "topic_ids": [],
       "story_id": "story-LzE5MzU0Ng",
-      "published_at": "2026-12-01T08:02:38.416Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "published_at": "2026-12-01T08:42:50.120Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ފަސްޓް ލޭޑީ ގަތަރަށް ދަތުރުފުޅު ނިންމަވާލައްވަނީ ވިޝް 8 ގައި ބައިވެރިވެވަޑައިގަތުމަށްފަހުގައެވެ",
+      "summary_dv": "ފަސްޓް ލޭޑީ ގަތަރަށް ދަތުރުފުޅު ނިންމަވާލައްވަނީ ވިޝް 8 ގައި ބައިވެރިވެވަޑައިގަތުމަށްފަހުގައެވެ"
     },
     {
       "id": "art-LzE5MzUxNw",
@@ -2004,10 +2044,12 @@
       "people": [],
       "topic_ids": [],
       "story_id": "story-LzE5MzUxNw",
-      "published_at": "2026-12-01T08:02:38.416Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "published_at": "2026-12-01T08:42:50.120Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "މޫސުމަށް އަންނަ ބަދަލުތަކަށް ހޭނުމަށް ކުރާ މަސައްކަތާ ބެހޭ ގޮތުން މޯލްޑިވްސް އިން އޭޑީބީ އަށް މައުލޫމާތު ދީފި އެވެ",
+      "summary_dv": "މޫސުމަށް އަންނަ ބަދަލުތަކަށް ހޭނުމަށް ކުރާ މަސައްކަތާ ބެހޭ ގޮތުން މޯލްޑިވްސް އިން އޭޑީބީ އަށް މައުލޫމާތު ދީފި އެވެ"
     },
     {
       "id": "art-LzE5MzUwOA",
@@ -2041,10 +2083,90 @@
       "people": [],
       "topic_ids": [],
       "story_id": "story-LzE5MzUwOA",
-      "published_at": "2026-12-01T08:02:38.416Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "published_at": "2026-12-01T08:42:50.120Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ބީއެމްއެލް އިން އެޗްޑީއެފްސީގެ ހިއްސާ ގަތުމަށް ފާސްކޮށް، 2027 ވަނަ އަހަރު ޕަބްލިކް ފްލޯޓް ކުރަން ރާވާފައިވެ އެވެ",
+      "summary_dv": "ބީއެމްއެލް އިން އެޗްޑީއެފްސީގެ ހިއްސާ ގަތުމަށް ފާސްކޮށް، 2027 ވަނަ އަހަރު ޕަބްލިކް ފްލޯޓް ކުރަން ރާވާފައިވެ އެވެ"
+    },
+    {
+      "id": "art-YvMjMxMzE0",
+      "collected_post_id": null,
+      "source_id": "src-sun-mv",
+      "source_name": "Sun Online MV (Dhivehi)",
+      "source_kind": "News",
+      "is_official_source": false,
+      "url": "https://sun.mv/231314",
+      "original_title": "Addu Hithadhoogai Muskulhi maama ah aniyaakuri meehaku jalah laan hukum koffi",
+      "original_content": "Addu Hithadhoogai Muskulhi maama ah aniyaakuri meehaku jalah laan hukum koffi",
+      "translated_content": null,
+      "ai_headline": "Addu Hithadhoogai Muskulhi maama ah aniyaakuri meehaku jalah laan hukum koffi",
+      "ai_summary": "Addu Hithadhoogai Muskulhi maama ah aniyaakuri meehaku jalah laan hukum koffi",
+      "image_url": null,
+      "main_subject": "General News",
+      "language": "dv",
+      "scope": "national",
+      "category": "General News",
+      "content_kind": "news",
+      "incident_type": null,
+      "verification_status": "reported",
+      "priority": "GENERAL",
+      "maldives_relevance_score": 95,
+      "location_id": null,
+      "location_name": "Addu City",
+      "atoll_name": null,
+      "latitude": null,
+      "longitude": null,
+      "organizations": [],
+      "people": [],
+      "topic_ids": [],
+      "story_id": "story-YvMjMxMzE0",
+      "published_at": "2026-12-01T08:27:55.000Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
+      "is_dismissed": false,
+      "origin": "live",
+      "headline_dv": "އައްޑޫ ހިތަދޫގައި މުސްކުޅި މާމަ އަނިޔާކުރީ މީހަކު ޖަލާހު ލާން ހޫކުމް ކޮއްފީ",
+      "summary_dv": "އައްޑޫ ހިތަދޫގައި މުސްކުޅި މާމަ އަނިޔާކުރީ މީހަކު ޖަލާހު ލާން ހޫކުމް ކޮއްފީ"
+    },
+    {
+      "id": "art-YvMjMxMzE1",
+      "collected_post_id": null,
+      "source_id": "src-sun-mv",
+      "source_name": "Sun Online MV (Dhivehi)",
+      "source_kind": "News",
+      "is_official_source": false,
+      "url": "https://sun.mv/231315",
+      "original_title": "Guesthouse financing dhakkaa muddhathu SME Digital in 20 aharah ithurukoffi",
+      "original_content": "Guesthouse financing dhakkaa muddhathu SME Digital in 20 aharah ithurukoffi",
+      "translated_content": null,
+      "ai_headline": "Guesthouse financing dhakkaa muddhathu SME Digital in 20 aharah ithurukoffi",
+      "ai_summary": "Guesthouse financing dhakkaa muddhathu SME Digital in 20 aharah ithurukoffi",
+      "image_url": null,
+      "main_subject": "Tourism",
+      "language": "dv",
+      "scope": "national",
+      "category": "Tourism",
+      "content_kind": "news",
+      "incident_type": null,
+      "verification_status": "reported",
+      "priority": "GENERAL",
+      "maldives_relevance_score": 95,
+      "location_id": null,
+      "location_name": "Maldives (National)",
+      "atoll_name": null,
+      "latitude": null,
+      "longitude": null,
+      "organizations": [],
+      "people": [],
+      "topic_ids": [],
+      "story_id": "story-YvMjMxMzE1",
+      "published_at": "2026-12-01T08:17:30.000Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
+      "is_dismissed": false,
+      "origin": "live",
+      "headline_dv": "ގެސްޓްހައުސް ފައިނޭންސިންގ dhakkaa muddhathu އެސްއެމްއީ ޑިޖިޓަލް އިން 20 އަހަރާ އިތުރޫކޯފީ",
+      "summary_dv": "ގެސްޓްހައުސް ފައިނޭންސިންގ dhakkaa muddhathu އެސްއެމްއީ ޑިޖިޓަލް އިން 20 އަހަރާ އިތުރޫކޯފީ"
     },
     {
       "id": "art-C1pbi1rbC8",
@@ -2079,9 +2201,11 @@
       "topic_ids": [],
       "story_id": "story-C1pbi1rbC8",
       "published_at": "2026-12-01T08:01:25.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ކޭއެލްގައި ބާއްވާ ތިންވަނަ ލީޑަރޝިޕް ރިޓްރީޓްގައި އެޓްމޮސްފިއާ ކޯރ ސްޓްރެންތްސް ލީޑަރޝިޕް ސިނަޖީސް",
+      "summary_dv": "އެޓްމޮސްފިއާ ކޯރ އިން ތިންވަނަ ލީޑަރޝިޕް ރިޓްރީޓް ބާއްވާފައިވަނީ 19 އަދި 20 ނޮވެމްބަރ 2026 ގައި މެލޭޝިޔާގެ ކުއަލަލަމްޕޫރުގައެވެ. މުޅި ގްރޫޕްގެ ލީޑަރުން އެއްތަނަކަށް ގެނެސްގެން ދެ ދުވަހުގެ މުއްދަތަށް ކުރިއަށް ގެންދިޔަ މި ޖަލްސާގައި ސްޓްރެޓެޖިކް އެލައިންމަންޓާއި މާނަހުރި މަޝްވަރާތަކާއި ޕްރޮފެޝަނަލް ޑީ އަށް ޕްލެޓްފޯމެއް ލިބިގެންދިޔަ އެވެ"
     },
     {
       "id": "art-YvMjMxMzEx",
@@ -2116,9 +2240,11 @@
       "topic_ids": [],
       "story_id": "story-YvMjMxMzEx",
       "published_at": "2026-12-01T08:00:55.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "'ޕެންޝަން ޖަމާކުރަން ލަސްވީ، އާ ސިސްޓަމް އަކުން ޕޭމަންޓް ތަހް ޕްރޮސެސް ކުރުމުގައި ދިމާވީ މަސާލާއެ ހައްލޫކުރަން ޖެހޫމަން'.",
+      "summary_dv": "'Pension jamaakuran lasvee, aa system akun payment thah process kurumugai dhimaavi massalaeh hallukuran jehumun'"
     },
     {
       "id": "art-YvMjMxMzA3",
@@ -2153,9 +2279,11 @@
       "topic_ids": [],
       "story_id": "story-YvMjMxMzA3",
       "published_at": "2026-12-01T07:56:57.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ހއ. އަތޮޅު ތައުލީމީ މާރޫކާޒުގައި ބިދޭސީ ޓީޗަރން ތުބީ 32 މަގަމަކަހް ދިވެހިން ހޯދަނީ",
+      "summary_dv": "ހއ. އަތޮޅު ތައުލީމީ މާރޫކާޒުގައި ބިދޭސީ ޓީޗަރން ތުބީ 32 މަގަމަކަހް ދިވެހިން ހޯދަނީ"
     },
     {
       "id": "art-YvMjMxMzEz",
@@ -2190,9 +2318,11 @@
       "topic_ids": [],
       "story_id": "story-YvMjMxMzEz",
       "published_at": "2026-12-01T07:51:05.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ސިޔާސީ ގަލޫގައި ތައިކުރާ ބޮއާވާ: އަމީލާ މަންފާ އަހް ކުލާ ބަދަލޫ ކުރޫން ހުޓޫވާން ޖެހޭ!",
+      "summary_dv": "Siyaasee galugai thaiykuraa boava: Amilla manfaa ah kula badhalu kurun hutuvaan jehey!"
     },
     {
       "id": "art-YvMjMxMzEy",
@@ -2227,9 +2357,11 @@
       "topic_ids": [],
       "story_id": "story-YvMjMxMzEy",
       "published_at": "2026-12-01T07:43:54.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "އެސްއެމްއީ ޑިޖިޓަލް އިން ޓޫރިޒަމް ulhandhufaharah khaasa ފައިނޭންސް ކުރުން tha'aaraf koffi",
+      "summary_dv": "އެސްއެމްއީ ޑިޖިޓަލް އިން ޓޫރިޒަމް ulhandhufaharah khaasa ފައިނޭންސް ކުރުން tha'aaraf koffi"
     },
     {
       "id": "art-VybWluYWwv",
@@ -2264,9 +2396,11 @@
       "topic_ids": [],
       "story_id": "story-VybWluYWwv",
       "published_at": "2026-12-01T07:43:32.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ތިލަފުށީ ކާގޯ ޓާމިނަލްގައި ފުރަތަމަ ކޮންޓެއިނަރ އަންލޯޑިންގ އެމްޕީއެލްއިން ނިންމައިފިއެވެ",
+      "summary_dv": "މޯލްޑިވްސް ޕޯޓްސް ލިމިޓެޑް (އެމްޕީއެލް) އިން ތިލަފުށީ ކާގޯ ޓާމިނަލްގައި ކޮންޓެއިނަރު އަންލޯޑް ކުރުމުގެ މަސައްކަތް 25 ނޮވެމްބަރު 2026 ގައި ފެށިއިރު، މިއީ މުދާ ދޫކުރުމަށް ކޮންޓެއިނަރު އުޅަނދެއް އެ ޖަޒީރާގައި ބަނދަރުކުރި ފުރަތަމަ ފަހަރެވެ. އެމްއެސްއެސް ގަލޭނާ ނަމަކަށް ކިޔާ އެ އުޅަނދު މޯލްޑިވްސް އަށް އައެވެ"
     },
     {
       "id": "art-YvMjMxMzEw",
@@ -2301,9 +2435,11 @@
       "topic_ids": [],
       "story_id": "story-YvMjMxMzEw",
       "published_at": "2026-12-01T07:20:28.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ނޫވާ ކަންކަން ފާހަގަކުރަވްވައި ނަޝީދު: މީ ވަރުގޭ ސަރޫކާރޭ އެންމެ ދުވަހަކު ވެސް ވެރިކަމުގައި އޮންނާކާ ނޫޖެހެއި",
+      "summary_dv": "ނޫވާ ކަންކަން ފަހަގަކުރަވްވައި ނަޝީދު: މީ ވަރުގޭ ސަރޫކާރޭ އެންމެ ދުވަހަކު ވެރީކަމުގައި އޮންނާކާ ނޫޖެހޭ"
     },
     {
       "id": "art-bi0yMDI1Lw",
@@ -2338,9 +2474,11 @@
       "topic_ids": [],
       "story_id": "story-bi0yMDI1Lw",
       "published_at": "2026-12-01T07:05:29.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "އޮތެންޓިކް މޯލްޑިވްސް އިން 2025 ވަނަ އަހަރު ލޯކަލް ޕްރޮޑިއުސަރުންނަށް 2 މިލިއަން ޑޮލަރު ދޫކޮށްފި އެވެ",
+      "summary_dv": "އޮތެންޓިކް މޯލްޑިވްސްގެ އިސްނެގުމުގައި މިދިޔަ އަހަރު ލޯކަލް ޕްރޮޑިއުސަރުންނަށް ގާތްގަނޑަކަށް ދެ މިލިއަން ޑޮލަރު ދޫކޮށްފައިވާ ކަމަށް މިނިސްޓްރީ އޮފް އިކޮނޮމިކް ޑިވެލޮޕްމަންޓް، ޓްރާންސްޕޯޓް އެންޑް ޓްރޭޑުން އިއުލާންކޮށްފި އެވެ"
     },
     {
       "id": "art-YvMjMxMzA2",
@@ -2375,83 +2513,11 @@
       "topic_ids": [],
       "story_id": "story-YvMjMxMzA2",
       "published_at": "2026-12-01T06:48:52.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
-    },
-    {
-      "id": "art-YvMjMxMzAx",
-      "collected_post_id": null,
-      "source_id": "src-sun-mv",
-      "source_name": "Sun Online MV (Dhivehi)",
-      "source_kind": "News",
-      "is_official_source": false,
-      "url": "https://sun.mv/231301",
-      "original_title": "Scam thakugai midhiya mahu gellunu faisaa in million akah vure gina rufiyaa hoadhaifi",
-      "original_content": "Scam thakugai midhiya mahu gellunu faisaa in million akah vure gina rufiyaa hoadhaifi",
-      "translated_content": null,
-      "ai_headline": "Scam thakugai midhiya mahu gellunu faisaa in million akah vure gina rufiyaa hoadhaifi",
-      "ai_summary": "Scam thakugai midhiya mahu gellunu faisaa in million akah vure gina rufiyaa hoadhaifi",
-      "image_url": null,
-      "main_subject": "General News",
-      "language": "dv",
-      "scope": "national",
-      "category": "General News",
-      "content_kind": "news",
-      "incident_type": null,
-      "verification_status": "reported",
-      "priority": "GENERAL",
-      "maldives_relevance_score": 95,
-      "location_id": null,
-      "location_name": "Maldives (National)",
-      "atoll_name": null,
-      "latitude": null,
-      "longitude": null,
-      "organizations": [],
-      "people": [],
-      "topic_ids": [],
-      "story_id": "story-YvMjMxMzAx",
-      "published_at": "2026-12-01T06:43:17.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
-      "is_dismissed": false,
-      "origin": "live"
-    },
-    {
-      "id": "art-YvMjMxMzA1",
-      "collected_post_id": null,
-      "source_id": "src-sun-mv",
-      "source_name": "Sun Online MV (Dhivehi)",
-      "source_kind": "News",
-      "is_official_source": false,
-      "url": "https://sun.mv/231305",
-      "original_title": "HIV jehifaivaa meehunah evves thafaathukurumeh nethi mujuthamaugai ulheven jehey: Raees",
-      "original_content": "HIV jehifaivaa meehunah evves thafaathukurumeh nethi mujuthamaugai ulheven jehey: Raees",
-      "translated_content": null,
-      "ai_headline": "HIV jehifaivaa meehunah evves thafaathukurumeh nethi mujuthamaugai ulheven jehey: Raees",
-      "ai_summary": "HIV jehifaivaa meehunah evves thafaathukurumeh nethi mujuthamaugai ulheven jehey: Raees",
-      "image_url": null,
-      "main_subject": "General News",
-      "language": "dv",
-      "scope": "national",
-      "category": "General News",
-      "content_kind": "news",
-      "incident_type": null,
-      "verification_status": "reported",
-      "priority": "GENERAL",
-      "maldives_relevance_score": 95,
-      "location_id": null,
-      "location_name": "Maldives (National)",
-      "atoll_name": null,
-      "latitude": null,
-      "longitude": null,
-      "organizations": [],
-      "people": [],
-      "topic_ids": [],
-      "story_id": "story-YvMjMxMzA1",
-      "published_at": "2026-12-01T06:33:18.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
-      "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ރާއްޖެ ގައި އޭސީ ކޮހުފައިހުރީ ޖަލުތަކުގައި މިވާގުތޫ ވެސް 300 މީހޫން ހޫކުމް ތަންފީޒް ކުރަމުން އެބާ ޑޭ: އިހުސާން",
+      "summary_dv": "ރާއްޖެ ގައި އޭސީ ކޮހުފައިހުރީ ޖަލުތަކުގައި މިވާގުތޫ ވެސް 300 މީހޫން ހޫކުމް ތަންފީޒް ކުރަމުން އެބާ ޑޭ: އިހުސާން"
     },
     {
       "id": "art-cy8xNzg0MQ",
@@ -2486,9 +2552,11 @@
       "topic_ids": [],
       "story_id": "story-cy8xNzg0MQ",
       "published_at": "2026-12-01T06:26:28.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ބަރީއަވުމުން ސީލައިފްގެ ވެރިފަރާތުގެ ޕާސްޕޯޓް ހިފެހެއްޓުމަށް ދައުލަތުން",
+      "summary_dv": "ހައިކޯޓުން މިދިޔަ ހޯމަ ދުވަހު ކްރިމިނަލް ކޯޓުގެ ހުކުމަށް ތާއީދުކޮށް، އޭނާ ބަރީއަވެފައިވާކަން ކަށަވަރުކޮށްދީފައިވެ އެވެ."
     },
     {
       "id": "art-cy8xNzg0MA",
@@ -2523,9 +2591,11 @@
       "topic_ids": [],
       "story_id": "story-cy8xNzg0MA",
       "published_at": "2026-12-01T06:24:16.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ނޮވެމްބަރު މަހުގެ ޕެންޝަން ފައިސާ ދެއްކުމުގެ މުއްދަތު އަންގާރަ ދުވަހު: ޕެންޝަން އޮފީސް",
+      "summary_dv": "ޕެންޝަން އޮފީހުން ބުނީ ނޮވެމްބަރު މަހުގެ ހުރިހާ ޕެންޝަން ފަންޑެއް މި މަސް ނިމުމުގެ ކުރިން ބޭންކުތަކަށް ބަދަލުކޮށްފައިވާ ކަމަށެވެ."
     },
     {
       "id": "art-cy8xNzgzOQ",
@@ -2560,9 +2630,11 @@
       "topic_ids": [],
       "story_id": "story-cy8xNzgzOQ",
       "published_at": "2026-12-01T06:22:45.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "މޯލްޑިވްސް އިން ޕޯސްޓްމޯޓަމް އިމްތިހާނުތައް ހަދަން ފަށާނީ 2027 ވަނަ އަހަރު އެވެ",
+      "summary_dv": "މިނިސްޓަރު ވިދާޅުވީ މޯލްޑިވްސް އިން ވެސް މި ހިދުމަތް ތައާރަފް ކުރަން ޓެކްނިކަލީ ތައްޔާރަށް އޮތް ކަމަށާއި، ޕޯސްޓްމޯޓަމް ހެދުމަށް ޝަރުތު ހަމަވާ ޑޮކްޓަރުންނާ އެކު ކަމަށެވެ."
     },
     {
       "id": "art-VyY2U9cnNz",
@@ -2597,9 +2669,11 @@
       "topic_ids": [],
       "story_id": "story-VyY2U9cnNz",
       "published_at": "2026-12-01T06:22:40.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ވާރޭ ވެހުމުން ދެވަނަ ޓެސްޓު ދޮވެލައިފި ނިއުޒީލެންޑާއި އިންޑިއާގެ ސީރީޒް އެއްވަރުވެއްޖެ އެވެ",
+      "summary_dv": "އިންޑިއާއަށް 303 ލަނޑު ބޭނުންވިއިރު، ކްރައިސްޓްޗާޗުގައި ކުޅުނު ދެވަނަ ޓެސްޓާއި ސީރީޒް ކާމިޔާބުކުރުމަށް ނިއުއިން ދިޔައީ 9 ވިކެޓް ޝިކާރަކުރަމުންނެވެ."
     },
     {
       "id": "art-lzYXRpb24v",
@@ -2634,9 +2708,11 @@
       "topic_ids": [],
       "story_id": "story-lzYXRpb24v",
       "published_at": "2026-12-01T06:17:48.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ބަނދަރު ޑިޖިޓަލައިޒޭޝަންގެ 16 އަހަރު ދުވަހުގެ މައްޗަށް އެމްޕީއެލް އިން ރިފްލެކްޓް ކޮށްފި",
+      "summary_dv": "މޯލްޑިވްސް ޕޯޓްސް ލިމިޓެޑް (އެމްޕީއެލް)ގެ ޑިޖިޓަލް އިންފްރާސްޓްރަކްޗާގެ ކުރިއެރުން ފާހަގަކޮށް، މިހާރު އެކުންފުނިން ބަނދަރުގެ ގިނަ ހިދުމަތްތައް އޮންލައިންކޮށް ފޯރުކޮށްދޭކަން ފާހަގަކޮށްފިއެވެ. ދައުލަތުގެ ބަނދަރު އޮޕަރޭޓަރުން މި އަޕްޑޭޓް ހިއްސާކުރީ ޑިސެމްބަރު 2026 ވަނަ އަހަރުގެ ކެލެންޑަރ ފީޗާ، ރިފްލޭގެ ތެރެއިންނެވެ"
     },
     {
       "id": "art-GlzdGluZy8",
@@ -2671,46 +2747,11 @@
       "topic_ids": [],
       "story_id": "story-GlzdGluZy8",
       "published_at": "2026-12-01T05:34:29.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
-    },
-    {
-      "id": "art-XJjZT1yc3M",
-      "collected_post_id": null,
-      "source_id": "src-aljazeera",
-      "source_name": "Al Jazeera International",
-      "source_kind": "News",
-      "is_official_source": false,
-      "url": "https://www.aljazeera.com/news/2026/12/1/north-korean-leader-kim-travels-to-china-for-first-state-visit?traffic_source=rss",
-      "original_title": "North Korea’s Kim Jong Un in China for first state visit",
-      "original_content": "Kim and Xi expected to discuss bilateral relations, regional issues and strategic trust during talks in Beijing.",
-      "translated_content": null,
-      "ai_headline": "North Korea’s Kim Jong Un in China for first state visit",
-      "ai_summary": "Kim and Xi expected to discuss bilateral relations, regional issues and strategic trust during talks in Beijing.",
-      "image_url": null,
-      "main_subject": "International Relations",
-      "language": "en",
-      "scope": "international",
-      "category": "International Relations",
-      "content_kind": "news",
-      "incident_type": null,
-      "verification_status": "reported",
-      "priority": "GENERAL",
-      "maldives_relevance_score": 75,
-      "location_id": null,
-      "location_name": "International",
-      "atoll_name": null,
-      "latitude": null,
-      "longitude": null,
-      "organizations": [],
-      "people": [],
-      "topic_ids": [],
-      "story_id": "story-XJjZT1yc3M",
-      "published_at": "2026-12-01T05:15:15.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
-      "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ޕްލޭންކޮށްފައިވާ 2027 ވަނަ އަހަރުގެ ޕަބްލިކް ލިސްޓިން އަށް ވުރެ ކުރިން އެޗްޑީއެފްސީގެ ހިއްސާ ގަތުމަށް ބީއެމްއެލް އިން ފާސްކޮށްފި އެވެ",
+      "summary_dv": "ހައުސިން ޑިވެލޮޕްމަންޓް ފައިނޭންސް ކޯޕަރޭޝަން (އެޗްޑީއެފްސީ)ގެ މޯލްޑިވިއަން ސަރުކާރާއި ބޭރުގެ އިންސްޓިޓިއުޝަނަލް ހިއްސާދާރުންގެ ހިއްސާ ގަތުމަށް ބޭންކް އޮފް މޯލްޑިވްސް (ބީއެމްއެލް) އިން ހުށަހެޅި ހުށަހެޅުމެއް ފާސްކޮށް، 2027 ވަނަ އަހަރު އާންމު ހިއްސާ ހުށަހެޅުމުގެ މަރުހަލާ ފަހިކޮށްދީފި އެވެ"
     },
     {
       "id": "art-cy8xNzgzOA",
@@ -2745,9 +2786,11 @@
       "topic_ids": [],
       "story_id": "story-cy8xNzgzOA",
       "published_at": "2026-12-01T04:03:05.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ގާތްގަނޑަކަށް 20 އަހަރަށް ފަހު ސުޕްރީމް ކޯޓުގެ ފަނޑިޔާރު އަލީ ރަޝީދު ރިޓަޔާ ކުރައްވައިފި އެވެ",
+      "summary_dv": "ރަޝީދު ރިޔާސަތު ބަލަހައްޓަވާފައި ވަނީ 2019 ވަނަ އަހަރު ކުރީގެ ރައީސް އަބްދުﷲ ޔާމީން އަބްދުލް ގައްޔޫމް ޖަލަށްލުމަށް ހުކުމް ކުރި ފަސް ފަނޑިޔާރުންގެ ކްރިމިނަލް ކޯޓުގެ ބެންޗުގެ މައްޗަށެވެ."
     },
     {
       "id": "art-cy8xNzgzNw",
@@ -2782,9 +2825,11 @@
       "topic_ids": [],
       "story_id": "story-cy8xNzgzNw",
       "published_at": "2026-12-01T04:01:56.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ރަސް މާލޭގެ މުޒާހަރާއާ ގުޅިގެން މީހެއްގެ ބަންދަށް 5 ދުވަސް ޖަހައިފި އެވެ",
+      "summary_dv": "މުހައްމަދު ޝާމިން، 41، މ. ވިރާހު، އާދީއްތަ ދުވަހުގެ ރޭ ހައްޔަރުކޮށް، ބަންދަށް ފަސް ދުވަސް ޖަހާފައިވެ އެވެ."
     },
     {
       "id": "art-cy8xNzgzNg",
@@ -2819,9 +2864,11 @@
       "topic_ids": [],
       "story_id": "story-cy8xNzgzNg",
       "published_at": "2026-12-01T04:00:31.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "މޯލްޑިވްސް އިން 2026 ވަނަ އަހަރު އަހަރަކު އެންމެ ގިނަ އަދަދަކަށް އެޗްއައިވީ ކޭސް ފެނިފައިވެ އެވެ",
+      "summary_dv": "އެޗްޕީއޭގެ ތަފާސް ހިސާބުތައް ދައްކާ ގޮތުން 2026 ވަނަ އަހަރުގެ ޖެނުއަރީ މަހާއި ނޮވެމްބަރު މަހުގެ ފަހުކޮޅު އާ 21 އެޗްއައިވީ ކޭސް ފެނިފައިވެ އެވެ."
     },
     {
       "id": "art-cy8xNzgzNQ",
@@ -2856,9 +2903,11 @@
       "topic_ids": [],
       "story_id": "story-cy8xNzgzNQ",
       "published_at": "2026-12-01T03:58:40.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "މާލެ ސިޓީ ކައުންސިލް އުވާލުމަށް ޕީއެންސީގެ މެމްބަރުން ގޮވާލައްވައިފިއެވެ",
+      "summary_dv": "މުސްތަފާ އިބްރާހިމް ވިދާޅުވީ މާލޭ ހިމެނޭ ގޮތަށް ސަރުކާރުގެ ގޮނޑިއެއްގެ ގޮތުގައި ހިދުމަތް ކުރާ ޖަޒީރާތަކުގައި ސިޓީ ކައުންސިލްތައް ގާއިމް ކުރުމުގެ ބޭނުމެއް ނެތް ކަމަށެވެ."
     },
     {
       "id": "art-aWduPXJzcw",
@@ -2893,7 +2942,7 @@
       "topic_ids": [],
       "story_id": "story-aWduPXJzcw",
       "published_at": "2026-12-01T01:55:03.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
       "origin": "live"
     },
@@ -2930,9 +2979,11 @@
       "topic_ids": [],
       "story_id": "story-2Ytc2Vlbi8",
       "published_at": "2026-11-30T11:55:51.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "އައިޓްކެން ސްޕެންސް ހޮޓެލްސް އިން ޑިޖިޓަލް ލާނިން އެޑްވާންސް ކޮށްފައިވަނީ ސީން ލޯންޗް ކުރުމުންނެވެ",
+      "summary_dv": "އާ އިން-ހައުސް ޑިޖިޓަލް ލާނިން ޕްލެޓްފޯމަކުން މުޅި ރާއްޖެއާއި މޯލްޑިވްސްގައި ތިބި އެސޯސިއޭޓުން ގުޅުވައިދެނީ ކުންފުނީގެ އަމިއްލަ ޓްރެއިނަރުންނާއި ސްޕެޝަލިސްޓުން ތައްޔާރުކޮށްފައިވާ 105 އަށް ވުރެ ގިނަ ކޯސް މެދުވެރިކޮށެވެ . އައިޓްކެން ސްޕެންސް ހޮޓެލްސް އިން ސެއިން – ސްޕެންސޮނިއަންސް އެޑިއުކޭޝަން އެންޑް އެންގޭޖްމަންޓް ނ"
     },
     {
       "id": "art-1yZWNvcmQv",
@@ -2967,9 +3018,11 @@
       "topic_ids": [],
       "story_id": "story-1yZWNvcmQv",
       "published_at": "2026-11-30T11:37:14.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ދިރާގު މޯލްޑިވްސް ގޭމިން ކޮންކެސްޓްގައި ބައިވެރިވުމުގެ ގައުމީ ރެކޯޑް ގާއިމްކޮށްފި އެވެ",
+      "summary_dv": "ދިރާގު މޯލްޑިވްސް ގޭމިން ކޮންކެސްޓް (ޑީއެމްޖީސީ) 2026 މާލޭގައި ނިންމާލައިފި އެވެ. ދިރާގު ބުނި ގޮތުގައި އެކި ޖަޒީރާތަކާއި އަތޮޅުތަކުން ވާދަވެރިން ދަތުރުކޮށްފައި ވަނީ ކ"
     },
     {
       "id": "art-cy8xNzgzNA",
@@ -3004,9 +3057,11 @@
       "topic_ids": [],
       "story_id": "story-cy8xNzgzNA",
       "published_at": "2026-11-30T10:43:10.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ޕީއެންސީން ބުނާ ގޮތުގައި ކައުންސިލުން ފައިސާ ދީގެން އިސްލާހުތައް ގެނައުމަށް އަމާޒު ހިފާފައިވަނީ ނުބައި ބޭނުންކުރުން ހުއްޓުވުމަށެވެ",
+      "summary_dv": "ހުޅުދޫ ދާއިރާގެ މެމްބަރު މުހައްމަދު ޝާހިދު ތުހުމަތު ކުރެއްވި ގޮތުގައި ބައެއް ކައުންސިލްތަކުން މުޅި ބަޖެޓް ބޭނުން ކުރަމުންދަނީ ސަރުކާރާ ދެކޮޅަށް ސިޔާސީ ހަރަކާތްތަކެއް ހިންގުމަށެވެ."
     },
     {
       "id": "art-Wlnbj1yc3M",
@@ -3041,7 +3096,7 @@
       "topic_ids": [],
       "story_id": "story-Wlnbj1yc3M",
       "published_at": "2026-11-30T10:40:54.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
       "origin": "live"
     },
@@ -3078,9 +3133,11 @@
       "topic_ids": [],
       "story_id": "story-aWduPXJzcw",
       "published_at": "2026-11-30T10:07:27.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "އިންޑިއާގެ ސިޔާސީ މެޕް ވަރަށް ބޮޑަށް އަލުން ކުރަހާލުމަށް ބިލް މޯދީ އާލާކުރައްވައިފި އެވެ",
+      "summary_dv": "މަޖިލީހުގައި ގޮނޑި އިތުރުކޮށް އިންޑިއާގެ އިންތިހާބީ މެޕް އަލުން ކުރަހާލުމަށް ސަރުކާރުން އިސްލާހުކޮށްފައިވާ ބިލެއް ހުށަހަޅައިފި އެވެ."
     },
     {
       "id": "art-Wlnbj1yc3M",
@@ -3115,9 +3172,11 @@
       "topic_ids": [],
       "story_id": "story-Wlnbj1yc3M",
       "published_at": "2026-11-30T09:12:54.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ކިމް ޖޮންގް އުން ޗައިނާއަށް ކުރެއްވި ދަތުރުފުޅުން ޓްރަމްޕް ބައްދަލުވުން ގާއިމް ކުރާނެ ހެއްޔެވެ؟",
+      "summary_dv": "ޗައިނާގެ މުވައްޒަފު ލޯރާ ބިކަރ ބަލަނީ ކިމް ޗައިނާއަށް ކުރި ދަތުރާއި، އެމެރިކާއާއި އުތުރު ކޮރެއާގެ ގުޅުމަށް އޭގެ ސަބަބުން ކުރާނެ ފައިދާތަކެވެ."
     },
     {
       "id": "art-YWxvZ3VlLw",
@@ -3152,9 +3211,11 @@
       "topic_ids": [],
       "story_id": "story-YWxvZ3VlLw",
       "published_at": "2026-11-30T07:41:39.000Z",
-      "discovered_at": "2026-12-01T08:02:38.416Z",
+      "discovered_at": "2026-12-01T08:42:50.120Z",
       "is_dismissed": false,
-      "origin": "live"
+      "origin": "live",
+      "headline_dv": "ހަވަނަ ޕޮލިސީ ޑައިލޮގުގައި މޯލްޑިވްސް އާއި ޖަޕާނުން ވިޔަފާރީގެ އާ ފުރުސަތުތައް ހޯދައިފިއެވެ",
+      "summary_dv": "ޓޯކިޔޯގައި ބޭއްވި މަތީ ފެންވަރުގެ މަޝްވަރާތަކަށް ފަހު ވިޔަފާރީގެ ފުރުސަތުތައް ފުޅާކޮށް އިގްތިސާދީ އެއްބާރުލުން ފުންކުރުމަށް މޯލްޑިވްސް އާއި ޖަޕާނުގެ އޮފިޝަލުން ވަނީ އެއްބަސްވެފަ އެވެ. މޯލްޑިވްސް-ޖަޕާން ޕޮލިސީ ޑައިލޮގްގެ ހަވަނަ ބުރު ޖަޕާނުގެ މިނިސްޓްރީ އޮފް ފޮރިން އެފެއިންގައި މި ދެގައުމުން ބާއްވައިފިއެވެ"
     }
   ],
   "incidents": [
@@ -3213,12 +3274,12 @@
       "enabled": true,
       "fetch_interval_minutes": 15,
       "credibility_tier": 2,
-      "last_fetched_at": "2026-12-01T08:02:38.416Z",
-      "last_success_at": "2026-12-01T08:02:38.416Z",
+      "last_fetched_at": "2026-12-01T08:42:50.120Z",
+      "last_success_at": "2026-12-01T08:42:50.120Z",
       "health_status": "healthy",
       "last_error": null,
       "stories_contributed": 8,
-      "created_at": "2026-12-01T08:02:38.416Z"
+      "created_at": "2026-12-01T08:42:50.120Z"
     },
     {
       "id": "src-psm-news",
@@ -3234,12 +3295,12 @@
       "enabled": true,
       "fetch_interval_minutes": 15,
       "credibility_tier": 1,
-      "last_fetched_at": "2026-12-01T08:02:38.416Z",
-      "last_success_at": "2026-12-01T08:02:38.416Z",
+      "last_fetched_at": "2026-12-01T08:42:50.120Z",
+      "last_success_at": "2026-12-01T08:42:50.120Z",
       "health_status": "healthy",
       "last_error": null,
       "stories_contributed": 8,
-      "created_at": "2026-12-01T08:02:38.416Z"
+      "created_at": "2026-12-01T08:42:50.120Z"
     },
     {
       "id": "src-corporate-mv",
@@ -3255,12 +3316,12 @@
       "enabled": true,
       "fetch_interval_minutes": 30,
       "credibility_tier": 2,
-      "last_fetched_at": "2026-12-01T08:02:38.416Z",
-      "last_success_at": "2026-12-01T08:02:38.416Z",
+      "last_fetched_at": "2026-12-01T08:42:50.120Z",
+      "last_success_at": "2026-12-01T08:42:50.120Z",
       "health_status": "healthy",
       "last_error": null,
       "stories_contributed": 8,
-      "created_at": "2026-12-01T08:02:38.416Z"
+      "created_at": "2026-12-01T08:42:50.120Z"
     },
     {
       "id": "src-sun-mv",
@@ -3276,12 +3337,12 @@
       "enabled": true,
       "fetch_interval_minutes": 15,
       "credibility_tier": 2,
-      "last_fetched_at": "2026-12-01T08:02:38.416Z",
-      "last_success_at": "2026-12-01T08:02:38.416Z",
+      "last_fetched_at": "2026-12-01T08:42:50.120Z",
+      "last_success_at": "2026-12-01T08:42:50.120Z",
       "health_status": "healthy",
       "last_error": null,
       "stories_contributed": 8,
-      "created_at": "2026-12-01T08:02:38.416Z"
+      "created_at": "2026-12-01T08:42:50.120Z"
     },
     {
       "id": "src-bbc-asia",
@@ -3297,12 +3358,12 @@
       "enabled": true,
       "fetch_interval_minutes": 30,
       "credibility_tier": 2,
-      "last_fetched_at": "2026-12-01T08:02:38.416Z",
-      "last_success_at": "2026-12-01T08:02:38.416Z",
+      "last_fetched_at": "2026-12-01T08:42:50.120Z",
+      "last_success_at": "2026-12-01T08:42:50.120Z",
       "health_status": "healthy",
       "last_error": null,
       "stories_contributed": 4,
-      "created_at": "2026-12-01T08:02:38.416Z"
+      "created_at": "2026-12-01T08:42:50.120Z"
     },
     {
       "id": "src-aljazeera",
@@ -3318,23 +3379,23 @@
       "enabled": true,
       "fetch_interval_minutes": 30,
       "credibility_tier": 2,
-      "last_fetched_at": "2026-12-01T08:02:38.416Z",
-      "last_success_at": "2026-12-01T08:02:38.416Z",
+      "last_fetched_at": "2026-12-01T08:42:50.120Z",
+      "last_success_at": "2026-12-01T08:42:50.120Z",
       "health_status": "healthy",
       "last_error": null,
-      "stories_contributed": 2,
-      "created_at": "2026-12-01T08:02:38.416Z"
+      "stories_contributed": 1,
+      "created_at": "2026-12-01T08:42:50.120Z"
     }
   ],
   "topics": [],
   "savedStories": [],
   "briefings": [
     {
-      "id": "brief-live-1796112160691",
+      "id": "brief-live-1796114583497",
       "briefing_type": "morning",
       "title": "Maldives Intelligence — Live Desk Briefing",
-      "period_label": "1 Dec 2026, 13:02 MVT",
-      "executive_summary": "Compiled 38 live stories (32 Maldives national, 6 international) automatically refreshed via GitHub Actions.",
+      "period_label": "1 Dec 2026, 13:43 MVT",
+      "executive_summary": "Compiled 37 live stories (32 Maldives national, 5 international) automatically refreshed via GitHub Actions.",
       "generated_by": "structured_engine",
       "sections": {
         "top_national": [
@@ -3345,7 +3406,7 @@
             "category": "General News",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3360,7 +3421,7 @@
             "category": "Politics",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3375,7 +3436,7 @@
             "category": "General News",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3390,7 +3451,7 @@
             "category": "Economy",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3405,7 +3466,7 @@
             "category": "Politics",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3427,21 +3488,6 @@
               {
                 "name": "Al Jazeera International",
                 "url": "https://www.aljazeera.com/sports/2026/12/1/new-zealand-india-series-drawn-as-rain-washes-out-second-test?traffic_source=rss"
-              }
-            ]
-          },
-          {
-            "story_id": "story-XJjZT1yc3M",
-            "headline": "North Korea’s Kim Jong Un in China for first state visit",
-            "summary": "Kim and Xi expected to discuss bilateral relations, regional issues and strategic trust during talks in Beijing.",
-            "category": "International Relations",
-            "location_name": "International",
-            "verification_status": "reported",
-            "published_at": "2026-12-01T05:15:15.000Z",
-            "sources": [
-              {
-                "name": "Al Jazeera International",
-                "url": "https://www.aljazeera.com/news/2026/12/1/north-korean-leader-kim-travels-to-china-for-first-state-visit?traffic_source=rss"
               }
             ]
           },
@@ -3474,6 +3520,21 @@
                 "url": "https://www.bbc.co.uk/news/videos/cxdd1r38lz7do?at_medium=RSS&at_campaign=rss"
               }
             ]
+          },
+          {
+            "story_id": "story-aWduPXJzcw",
+            "headline": "Modi revives bill to dramatically redraw India's political map",
+            "summary": "The government has tabled a revised bill to increase the number of seats in parliament and redraw India's electoral map.",
+            "category": "Politics",
+            "location_name": "New Delhi, India",
+            "verification_status": "reported",
+            "published_at": "2026-11-30T10:07:27.000Z",
+            "sources": [
+              {
+                "name": "BBC News — Asia & Indian Ocean",
+                "url": "https://www.bbc.co.uk/news/articles/c3y0xk5488v9o?at_medium=RSS&at_campaign=rss"
+              }
+            ]
           }
         ],
         "breaking_incidents": [
@@ -3501,7 +3562,7 @@
             "category": "General News",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3516,7 +3577,7 @@
             "category": "Politics",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3531,7 +3592,7 @@
             "category": "General News",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3546,7 +3607,7 @@
             "category": "Economy",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3563,7 +3624,7 @@
             "category": "General News",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3578,7 +3639,7 @@
             "category": "Politics",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3593,7 +3654,7 @@
             "category": "General News",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3608,7 +3669,7 @@
             "category": "Economy",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3626,7 +3687,7 @@
             "category": "Politics",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3641,7 +3702,7 @@
             "category": "Economy",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3656,7 +3717,7 @@
             "category": "Politics",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3671,7 +3732,7 @@
             "category": "Economy",
             "location_name": "Maldives (National)",
             "verification_status": "officially_confirmed",
-            "published_at": "2026-12-01T08:02:38.416Z",
+            "published_at": "2026-12-01T08:42:50.120Z",
             "sources": [
               {
                 "name": "PSM News (State Broadcaster)",
@@ -3682,7 +3743,7 @@
         ]
       },
       "delivered_to_telegram": false,
-      "created_at": "2026-12-01T08:02:38.416Z",
+      "created_at": "2026-12-01T08:42:50.120Z",
       "origin": "live"
     }
   ],
@@ -3692,8 +3753,8 @@
       "stage": "collector",
       "level": "info",
       "source_name": null,
-      "message": "Static snapshot updated with 38 live stories across 6 active feeds.",
-      "created_at": "2026-12-01T08:02:38.416Z"
+      "message": "Static snapshot updated with 37 live stories across 6 active feeds.",
+      "created_at": "2026-12-01T08:42:50.120Z"
     }
   ],
   "locations": [],
@@ -3726,8 +3787,8 @@
       "connected": true,
       "enabled_sources": 6,
       "healthy_sources": 6,
-      "last_collection_at": "2026-12-01T08:02:38.416Z",
-      "detail": "Collected 38 live stories from active RSS feeds"
+      "last_collection_at": "2026-12-01T08:42:50.120Z",
+      "detail": "Collected 37 live stories from active RSS feeds"
     },
     "social_apis": {
       "reddit_public_json": false,
@@ -3743,5 +3804,5 @@
       "detail": "GitHub Actions scheduled refresh active every 30 minutes"
     }
   },
-  "serverTime": "2026-12-01T08:02:38.416Z"
+  "serverTime": "2026-12-01T08:42:50.120Z"
 }

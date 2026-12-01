@@ -179,6 +179,30 @@ function inferLocation(text, scope) {
   return scope === "national" ? "Maldives (National)" : "International";
 }
 
+async function translateToDhivehi(text) {
+  const clean = String(text || "").trim();
+  if (!clean || /[\u0780-\u07BF]/.test(clean)) return clean;
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=dv&dt=t&q=${encodeURIComponent(
+      clean.slice(0, 420)
+    )}`;
+    const res = await fetch(url, {
+      headers: { "User-Agent": "MaldivesIntelligenceNewsroom/1.0" },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data?.[0])) {
+        const out = data[0].map((s) => (Array.isArray(s) ? s[0] : "")).join("").trim();
+        if (out) return out;
+      }
+    }
+  } catch {
+    // Keep original if translation fails
+  }
+  return clean;
+}
+
 async function main() {
   const now = new Date().toISOString();
   const articles = [];
@@ -389,6 +413,27 @@ async function main() {
 
   stories.sort((a, b) => new Date(b.last_updated_at) - new Date(a.last_updated_at));
   articles.sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+
+  // Translate live headlines & summaries into Dhivehi Thaana in batches of 5
+  const articleByStoryId = new Map(articles.map((a) => [a.story_id, a]));
+  for (let i = 0; i < stories.length; i += 5) {
+    const batch = stories.slice(i, i + 5);
+    await Promise.all(
+      batch.map(async (s) => {
+        const [hDv, sumDv] = await Promise.all([
+          translateToDhivehi(s.headline),
+          translateToDhivehi(s.summary.slice(0, 260)),
+        ]);
+        s.headline_dv = hDv;
+        s.summary_dv = sumDv;
+        const art = articleByStoryId.get(s.id);
+        if (art) {
+          art.headline_dv = hDv;
+          art.summary_dv = sumDv;
+        }
+      })
+    );
+  }
 
   const toItem = (s) => ({
     story_id: s.id,

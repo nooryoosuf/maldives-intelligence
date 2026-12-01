@@ -16,10 +16,15 @@ import {
 import { useIntelligence } from "@/context/IntelligenceContext";
 import { StoryCard } from "@/components/story/StoryCard";
 import { getCategoryTheme } from "@/components/ui/CategoryVisuals";
-import { formatRelativeAgo } from "@/components/ui/Badges";
+import {
+  formatRelativeTimeLocalized,
+  getCategoryLabel,
+  UI_TEXT,
+} from "@/lib/i18n/translations";
 
 export default function TodayPage() {
   const {
+    lang,
     loading,
     collecting,
     stories,
@@ -31,6 +36,8 @@ export default function TodayPage() {
     toggleBookmark,
     triggerLiveCollection,
   } = useIntelligence();
+
+  const t = UI_TEXT[lang];
 
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [scopeFilter, setScopeFilter] = useState<"all" | "national" | "international">("all");
@@ -48,8 +55,8 @@ export default function TodayPage() {
         hour12: false,
       })
     );
-    return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
-  }, []);
+    return h < 12 ? t.goodMorning : h < 18 ? t.goodAfternoon : t.goodEvening;
+  }, [t]);
 
   const mvtDateLabel = useMemo(
     () =>
@@ -134,18 +141,18 @@ export default function TodayPage() {
             <span>·</span>
             <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              {metrics.healthySources || metrics.enabledSources} live feeds active
+              {metrics.healthySources || metrics.enabledSources} {t.liveFeedsActive}
             </span>
           </div>
           <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-ink sm:text-[34px]">
-            {greeting}.
+            {greeting}
           </h1>
           <p className="mt-1 text-[15px] text-ink-2">
             {stories.length > 0
-              ? `Tracking ${stories.length} live stories across Maldivian and regional sources.`
+              ? `${t.trackingPrefix} ${stories.length} ${t.trackingSuffix}`
               : collecting
-              ? "Collecting live stories from Maldivian and international feeds…"
-              : "No stories collected yet. Click Refresh to pull live feeds."}
+              ? t.syncing
+              : t.noMatches}
           </p>
         </div>
 
@@ -154,7 +161,7 @@ export default function TodayPage() {
             href="/briefings"
             className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-ink shadow-2xs hover:bg-raised"
           >
-            Morning Briefing <ArrowRight className="h-3.5 w-3.5 text-ink-3" />
+            {t.morningBriefing} <ArrowRight className="h-3.5 w-3.5 text-ink-3" />
           </Link>
         </div>
       </section>
@@ -172,7 +179,7 @@ export default function TodayPage() {
             <div className="text-2xl font-semibold tracking-tight text-ink">
               {metrics.total}
             </div>
-            <div className="text-xs text-ink-3">Live stories</div>
+            <div className="text-xs text-ink-3">{t.statLiveStories}</div>
           </div>
         </Link>
 
@@ -187,7 +194,7 @@ export default function TodayPage() {
             <div className="text-2xl font-semibold tracking-tight text-ink">
               {metrics.developing}
             </div>
-            <div className="text-xs text-ink-3">Developing clusters</div>
+            <div className="text-xs text-ink-3">{t.statDeveloping}</div>
           </div>
         </Link>
 
@@ -202,7 +209,7 @@ export default function TodayPage() {
             <div className="text-2xl font-semibold tracking-tight text-ink">
               {metrics.official}
             </div>
-            <div className="text-xs text-ink-3">Official confirmed</div>
+            <div className="text-xs text-ink-3">{t.statOfficial}</div>
           </div>
         </Link>
 
@@ -217,7 +224,7 @@ export default function TodayPage() {
             <div className="text-2xl font-semibold tracking-tight text-ink">
               {metrics.incidents}
             </div>
-            <div className="text-xs text-ink-3">Active incidents</div>
+            <div className="text-xs text-ink-3">{t.statIncidents}</div>
           </div>
         </Link>
       </section>
@@ -233,7 +240,7 @@ export default function TodayPage() {
                 : "border-line bg-surface text-ink-2 hover:bg-raised hover:text-ink"
             }`}
           >
-            All ({stories.length})
+            {t.scopeAll} ({stories.length})
           </button>
           {categoryCounts.slice(0, 7).map(([cat, count]) => {
             const theme = getCategoryTheme(cat);
@@ -250,7 +257,7 @@ export default function TodayPage() {
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
-                <span>{cat}</span>
+                <span>{getCategoryLabel(cat, lang)}</span>
                 <span className={active ? "opacity-75" : "text-ink-3"}>{count}</span>
               </button>
             );
@@ -260,9 +267,9 @@ export default function TodayPage() {
         <div className="inline-flex rounded-full border border-line bg-surface p-0.5 text-xs">
           {(
             [
-              ["all", "All"],
-              ["national", "Maldives"],
-              ["international", "World"],
+              ["all", t.scopeAll],
+              ["national", t.scopeNational],
+              ["international", t.scopeInternational],
             ] as const
           ).map(([val, label]) => (
             <button
@@ -321,13 +328,13 @@ export default function TodayPage() {
             <section className="space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-semibold text-ink">
-                  Latest Coverage
+                  {t.latestCoverage}
                 </h2>
                 <Link
                   href="/feed"
                   className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
                 >
-                  View all {articles.length} articles <ArrowRight className="h-3.5 w-3.5" />
+                  {t.viewAllArticles} ({articles.length}) <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
 
@@ -358,8 +365,8 @@ export default function TodayPage() {
                 <MapPin className="h-4 w-4" />
               </span>
               <div>
-                <h3 className="text-sm font-semibold text-ink">Active Places</h3>
-                <p className="text-xs text-ink-3">Locations mentioned in live stories</p>
+                <h3 className="text-sm font-semibold text-ink">{t.activePlaces}</h3>
+                <p className="text-xs text-ink-3">{t.activePlacesSub}</p>
               </div>
             </div>
           </div>
@@ -394,15 +401,15 @@ export default function TodayPage() {
                 <Rss className="h-4 w-4" />
               </span>
               <div>
-                <h3 className="text-sm font-semibold text-ink">Active News Sources</h3>
-                <p className="text-xs text-ink-3">Live publisher & broadcast feeds</p>
+                <h3 className="text-sm font-semibold text-ink">{t.activeSources}</h3>
+                <p className="text-xs text-ink-3">{t.activeSourcesSub}</p>
               </div>
             </div>
             <Link
               href="/sources"
               className="text-xs font-medium text-accent hover:underline"
             >
-              Manage →
+              {t.manage} →
             </Link>
           </div>
 
@@ -428,7 +435,7 @@ export default function TodayPage() {
                     <span className="truncate font-medium text-ink">{src.name}</span>
                   </div>
                   <span className="shrink-0 text-[11px] text-ink-3">
-                    {src.last_success_at ? formatRelativeAgo(src.last_success_at) : "ready"}
+                    {src.last_success_at ? formatRelativeTimeLocalized(src.last_success_at, lang) : "—"}
                   </span>
                 </div>
               ))}

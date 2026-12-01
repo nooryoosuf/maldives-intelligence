@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import type { Article, Story } from "@/types/intelligence";
 import {
-  formatRelativeAgo,
   PriorityBadge,
   VerificationBadge,
 } from "@/components/ui/Badges";
@@ -22,6 +21,12 @@ import {
   getCategoryTheme,
   SourceAvatar,
 } from "@/components/ui/CategoryVisuals";
+import { useIntelligence } from "@/context/IntelligenceContext";
+import {
+  formatRelativeTimeLocalized,
+  getCategoryLabel,
+  UI_TEXT,
+} from "@/lib/i18n/translations";
 
 interface StoryCardProps {
   story?: Story;
@@ -42,9 +47,20 @@ export function StoryCard({
   onBookmark,
   onDismiss,
 }: StoryCardProps) {
+  const { lang } = useIntelligence();
+  const t = UI_TEXT[lang];
+
   const storyId = article?.story_id ?? story?.id ?? "";
-  const headline = article?.ai_headline ?? story?.headline ?? "";
-  const summary = article?.ai_summary ?? story?.summary ?? "";
+  const headlineEn = article?.ai_headline ?? story?.headline ?? "";
+  const summaryEn = article?.ai_summary ?? story?.summary ?? "";
+  const headline =
+    lang === "dv"
+      ? article?.headline_dv || story?.headline_dv || headlineEn
+      : headlineEn;
+  const summary =
+    lang === "dv"
+      ? article?.summary_dv || story?.summary_dv || summaryEn
+      : summaryEn;
   const category = article?.category ?? story?.category ?? "General News";
   const verification =
     article?.verification_status ?? story?.verification_status ?? "reported";
@@ -84,7 +100,7 @@ export function StoryCard({
                   <CatIcon className="h-6 w-6" />
                 </div>
                 <div className="space-y-1">
-                  <div className="text-xs font-medium text-ink-3">Lead Story</div>
+                  <div className="text-xs font-medium text-ink-3">{t.leadStory}</div>
                   <div className="text-sm font-medium text-ink-2">{sourceName}</div>
                 </div>
               </div>
@@ -135,7 +151,7 @@ export function StoryCard({
                 )}
                 <span className="inline-flex items-center gap-1 text-ink-3">
                   <Clock className="h-3.5 w-3.5" />
-                  {formatRelativeAgo(timestamp)}
+                  {formatRelativeTimeLocalized(timestamp, lang)}
                 </span>
               </div>
 
@@ -172,7 +188,7 @@ export function StoryCard({
                   onClick={() => onInvestigate(storyId)}
                   className="inline-flex items-center gap-1 rounded-full bg-ink px-4 py-2 text-xs font-medium text-canvas hover:opacity-90"
                 >
-                  Inspect <ArrowUpRight className="h-3.5 w-3.5" />
+                  {t.inspect} <ArrowUpRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
@@ -194,7 +210,7 @@ export function StoryCard({
           <div className="flex flex-wrap items-center gap-2 text-[11px] text-ink-3">
             <span className="font-medium text-ink-2">{sourceName}</span>
             <span>·</span>
-            <span>{formatRelativeAgo(timestamp)}</span>
+            <span>{formatRelativeTimeLocalized(timestamp, lang)}</span>
             <VerificationBadge status={verification} compact />
           </div>
           <h3 className="mt-1 line-clamp-2 text-[14px] font-medium leading-snug text-ink">
@@ -225,7 +241,7 @@ export function StoryCard({
           />
           <div className="absolute left-3 top-3 flex items-center gap-1.5">
             <span className="rounded-full bg-surface/92 px-2.5 py-0.5 text-[11px] font-medium text-ink shadow-xs backdrop-blur-sm">
-              {category}
+              {getCategoryLabel(category, lang)}
             </span>
           </div>
         </div>
@@ -281,7 +297,7 @@ export function StoryCard({
             <div className="min-w-0">
               <div className="truncate font-medium text-ink-2">{sourceName}</div>
               <div className="flex items-center gap-1.5 text-[11px] text-ink-3">
-                <span>{formatRelativeAgo(timestamp)}</span>
+                <span>{formatRelativeTimeLocalized(timestamp, lang)}</span>
                 {locationName && !locationName.startsWith("Maldives (") && (
                   <>
                     <span>·</span>

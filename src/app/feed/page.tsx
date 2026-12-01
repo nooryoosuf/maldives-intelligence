@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useIntelligence } from "@/context/IntelligenceContext";
 import { StoryCard } from "@/components/story/StoryCard";
+import { getCategoryLabel, UI_TEXT } from "@/lib/i18n/translations";
 
 const CATEGORIES = [
   "All",
@@ -36,6 +37,7 @@ const selectCls =
 function FeedContent() {
   const params = useSearchParams();
   const {
+    lang,
     loading,
     articles,
     sources,
@@ -44,6 +46,8 @@ function FeedContent() {
     toggleBookmark,
     dismissArticle,
   } = useIntelligence();
+
+  const t = UI_TEXT[lang];
 
   const [scope, setScope] = useState<"all" | "national" | "international">("all");
   const [category, setCategory] = useState("All");
@@ -129,10 +133,10 @@ function FeedContent() {
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight text-ink">
-            Live Intelligence Feed
+            {t.feedTitle}
           </h1>
           <p className="mt-1 text-sm text-ink-2">
-            {items.length} of {articles.length} live stories discovered across your sources.
+            {items.length} / {articles.length} {t.statLiveStories}
           </p>
         </div>
 
@@ -146,7 +150,7 @@ function FeedContent() {
                 : "text-ink-2 hover:text-ink"
             }`}
           >
-            <LayoutGrid className="h-3.5 w-3.5" /> Cards
+            <LayoutGrid className="h-3.5 w-3.5" /> {t.cardsView}
           </button>
           <button
             onClick={() => setViewMode("list")}
@@ -156,7 +160,7 @@ function FeedContent() {
                 : "text-ink-2 hover:text-ink"
             }`}
           >
-            <List className="h-3.5 w-3.5" /> Compact
+            <List className="h-3.5 w-3.5" /> {t.compactView}
           </button>
         </div>
       </div>
@@ -167,9 +171,9 @@ function FeedContent() {
           <div className="flex rounded-full border border-line bg-canvas p-0.5 text-xs">
             {(
               [
-                ["all", "All"],
-                ["national", "Maldives"],
-                ["international", "World"],
+                ["all", t.scopeAll],
+                ["national", t.scopeNational],
+                ["international", t.scopeInternational],
               ] as const
             ).map(([v, l]) => (
               <button
@@ -187,12 +191,12 @@ function FeedContent() {
           </div>
 
           <div className="relative min-w-[200px] flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-2.5 h-3.5 w-3.5 text-ink-3" />
+            <Search className="pointer-events-none absolute start-3.5 top-2.5 h-3.5 w-3.5 text-ink-3" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search headlines, islands, organisations..."
-              className="w-full rounded-full border border-line bg-canvas py-1.5 pl-9 pr-4 text-xs placeholder:text-ink-3 focus:bg-surface"
+              placeholder={t.searchPlaceholder}
+              className="w-full rounded-full border border-line bg-canvas py-1.5 ps-9 pe-4 text-xs placeholder:text-ink-3 focus:bg-surface"
             />
           </div>
 
@@ -205,7 +209,7 @@ function FeedContent() {
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
-            Filters{activeFilters > 0 ? ` (${activeFilters})` : ""}
+            {t.filters}{activeFilters > 0 ? ` (${activeFilters})` : ""}
           </button>
         </div>
 
@@ -218,7 +222,7 @@ function FeedContent() {
             >
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>
-                  {c === "All" ? "Any category" : c}
+                  {c === "All" ? t.anyCategory : getCategoryLabel(c, lang)}
                 </option>
               ))}
             </select>

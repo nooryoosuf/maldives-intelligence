@@ -27,6 +27,7 @@ import {
 
 export function StoryInvestigationDrawer() {
   const {
+    lang,
     activeStoryId,
     closeStoryInvestigation,
     stories,
@@ -204,8 +205,16 @@ export function StoryInvestigationDrawer() {
                 </div>
 
                 <h2 className="text-xl font-medium leading-snug text-ink">
-                  {bundle.story.headline}
+                  {lang === "dv" && bundle.story.headline_dv
+                    ? bundle.story.headline_dv
+                    : bundle.story.headline}
                 </h2>
+
+                {lang === "dv" && bundle.story.headline_dv && (
+                  <div className="text-xs text-ink-3" dir="ltr">
+                    {bundle.story.headline}
+                  </div>
+                )}
 
                 {bundle.story.verification_status === "unverified" && (
                   <div className="flex items-start gap-2.5 rounded-lg border border-amber-200 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/30 p-3 text-[13px] text-amber-700 dark:text-amber-300">
@@ -218,7 +227,9 @@ export function StoryInvestigationDrawer() {
                 )}
 
                 <p className="text-[15px] leading-relaxed text-ink-2">
-                  {bundle.story.summary}
+                  {lang === "dv" && bundle.story.summary_dv
+                    ? bundle.story.summary_dv
+                    : bundle.story.summary}
                 </p>
 
                 {/* Metadata Grid */}

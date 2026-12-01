@@ -11,6 +11,7 @@ import {
   Flame,
   GitBranch,
   Home,
+  Languages,
   Menu,
   Moon,
   Newspaper,
@@ -25,27 +26,15 @@ import {
 } from "lucide-react";
 import { useIntelligence } from "@/context/IntelligenceContext";
 import { StoryInvestigationDrawer } from "@/components/story/StoryInvestigationDrawer";
-
-const PRIMARY = [
-  { href: "/", label: "Today", icon: Home },
-  { href: "/feed", label: "Feed", icon: Newspaper },
-  { href: "/developing", label: "Developing", icon: GitBranch },
-  { href: "/incidents", label: "Incidents", icon: Flame },
-  { href: "/briefings", label: "Briefings", icon: FileText },
-  { href: "/saved", label: "Saved", icon: Bookmark },
-];
-
-const MORE = [
-  { href: "/topics", label: "Topics & Keywords", icon: Radar },
-  { href: "/sources", label: "Sources", icon: Rss },
-  { href: "/settings", label: "Telegram & Settings", icon: Settings },
-  { href: "/login", label: "Account", icon: User },
-];
+import { UI_TEXT } from "@/lib/i18n/translations";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const {
+    lang,
+    setLang,
+    translatingNews,
     collecting,
     triggerLiveCollection,
     notice,
@@ -53,6 +42,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     incidents,
     savedStories,
   } = useIntelligence();
+
+  const t = UI_TEXT[lang];
+
+  const PRIMARY = [
+    { href: "/", label: t.navToday, icon: Home },
+    { href: "/feed", label: t.navFeed, icon: Newspaper },
+    { href: "/developing", label: t.navDeveloping, icon: GitBranch },
+    { href: "/incidents", label: t.navIncidents, icon: Flame },
+    { href: "/briefings", label: t.navBriefings, icon: FileText },
+    { href: "/saved", label: t.navSaved, icon: Bookmark },
+  ];
+
+  const MORE = [
+    { href: "/topics", label: t.navTopics, icon: Radar },
+    { href: "/sources", label: t.navSources, icon: Rss },
+    { href: "/settings", label: t.navSettings, icon: Settings },
+    { href: "/login", label: t.navAccount, icon: User },
+  ];
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -81,8 +88,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!notice || notice.tone === "info") return;
-    const t = setTimeout(clearNotice, 5000);
-    return () => clearTimeout(t);
+    const timer = setTimeout(clearNotice, 5000);
+    return () => clearTimeout(timer);
   }, [notice, clearNotice]);
 
   const toggleTheme = () => {
@@ -110,7 +117,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-canvas text-ink">
       <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
           {/* Brand */}
           <Link href="/" className="flex shrink-0 items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink text-canvas shadow-xs">
@@ -118,14 +125,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </span>
             <div className="leading-tight">
               <div className="text-[14px] font-semibold tracking-tight text-ink">
-                Maldives Intel
+                {t.brandTitle}
               </div>
-              <div className="text-[11px] text-ink-3">Newsroom Desk</div>
+              <div className="text-[11px] text-ink-3">{t.brandSub}</div>
             </div>
           </Link>
 
           {/* Primary Navigation */}
-          <nav className="ml-3 hidden items-center gap-1 lg:flex">
+          <nav className="ms-2 hidden items-center gap-1 lg:flex">
             {PRIMARY.map((item) => {
               const Icon = item.icon;
               const active = isActive(item.href);
@@ -149,7 +156,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <span>{item.label}</span>
                   {badge !== null && (
                     <span
-                      className={`ml-0.5 rounded-full px-1.5 py-0.2 text-[10px] font-semibold ${
+                      className={`rounded-full px-1.5 text-[10px] font-semibold ${
                         active ? "bg-canvas/20 text-canvas" : "bg-raised text-ink-2"
                       }`}
                     >
@@ -170,10 +177,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     : "text-ink-2 hover:bg-raised hover:text-ink"
                 }`}
               >
-                More <ChevronDown className="h-3.5 w-3.5" />
+                {t.navMore} <ChevronDown className="h-3.5 w-3.5" />
               </button>
               {moreOpen && (
-                <div className="rise absolute left-0 top-full mt-2 w-56 rounded-2xl border border-line bg-surface p-1.5 shadow-lg">
+                <div className="rise absolute start-0 top-full mt-2 w-56 rounded-2xl border border-line bg-surface p-1.5 shadow-lg">
                   {MORE.map((m) => {
                     const Icon = m.icon;
                     return (
@@ -193,32 +200,69 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </nav>
 
           {/* Right Utilities */}
-          <div className="ml-auto flex items-center gap-2">
-            <form onSubmit={submitSearch} className="relative hidden md:block">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-ink-3" />
+          <div className="ms-auto flex items-center gap-2">
+            {/* Search */}
+            <form onSubmit={submitSearch} className="relative hidden xl:block">
+              <Search className="pointer-events-none absolute start-3 top-2.5 h-3.5 w-3.5 text-ink-3" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search news..."
-                className="w-40 rounded-full border border-line bg-canvas py-1.5 pl-9 pr-3 text-[13px] placeholder:text-ink-3 focus:w-56 focus:bg-surface"
+                placeholder={t.searchPlaceholder}
+                className="w-36 rounded-full border border-line bg-canvas py-1.5 ps-9 pe-3 text-[13px] placeholder:text-ink-3 focus:w-48 focus:bg-surface"
                 style={{ transition: "width 0.2s ease, background-color 0.15s ease" }}
               />
             </form>
 
+            {/* Bilingual EN / ދިވެހި Radio Switcher */}
+            <div
+              role="radiogroup"
+              aria-label="Site language"
+              className="inline-flex items-center rounded-full border border-line bg-canvas p-0.5 text-xs"
+            >
+              <button
+                type="button"
+                role="radio"
+                aria-checked={lang === "en"}
+                onClick={() => setLang("en")}
+                className={`rounded-full px-2.5 py-1 font-medium transition ${
+                  lang === "en"
+                    ? "bg-ink text-canvas shadow-2xs"
+                    : "text-ink-2 hover:text-ink"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={lang === "dv"}
+                onClick={() => setLang("dv")}
+                className={`rounded-full px-2.5 py-1 font-medium transition ${
+                  lang === "dv"
+                    ? "bg-ink text-canvas shadow-2xs"
+                    : "text-ink-2 hover:text-ink"
+                }`}
+              >
+                ދިވެހި
+              </button>
+            </div>
+
+            {/* Refresh */}
             <button
               onClick={() => void triggerLiveCollection()}
               disabled={collecting}
-              title="Collect latest live stories from active sources"
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-2xs hover:bg-raised disabled:opacity-50"
+              title={t.refresh}
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-[13px] font-medium text-ink shadow-2xs hover:bg-raised disabled:opacity-50"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 text-accent ${collecting ? "animate-spin" : ""}`}
               />
               <span className="hidden sm:inline">
-                {collecting ? "Syncing…" : "Refresh"}
+                {collecting ? t.syncing : t.refresh}
               </span>
             </button>
 
+            {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
@@ -227,6 +271,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
 
+            {/* Mobile Menu */}
             <button
               onClick={() => setMobileOpen(true)}
               aria-label="Menu"
@@ -245,9 +290,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="absolute inset-0 bg-black/30 backdrop-blur-[1px]"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="rise absolute right-0 top-0 h-full w-72 overflow-y-auto border-l border-line bg-surface p-5 shadow-xl">
+          <div className="rise absolute end-0 top-0 h-full w-72 overflow-y-auto border-s border-line bg-surface p-5 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
-              <span className="text-[15px] font-semibold">Navigation</span>
+              <span className="text-[15px] font-semibold">{t.brandTitle}</span>
               <button
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close"
@@ -260,7 +305,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search stories..."
+                placeholder={t.searchPlaceholder}
                 className="w-full rounded-full border border-line bg-canvas px-4 py-2 text-[13px]"
               />
             </form>
@@ -289,11 +334,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <main className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-9">{children}</main>
 
+      {/* Translating Live News Indicator */}
+      {translatingNews && (
+        <div className="rise fixed bottom-5 start-1/2 z-40 -translate-x-1/2 px-4">
+          <div className="flex items-center gap-2.5 rounded-full border border-accent/40 bg-surface px-4 py-2 text-xs font-medium text-ink shadow-lg">
+            <Languages className="h-4 w-4 animate-pulse text-accent" />
+            <span>{t.translating}</span>
+          </div>
+        </div>
+      )}
+
       {/* Floating Status Toast */}
-      {notice && (
-        <div className="rise fixed bottom-5 left-1/2 z-40 -translate-x-1/2 px-4">
+      {notice && !translatingNews && (
+        <div className="rise fixed bottom-5 start-1/2 z-40 -translate-x-1/2 px-4">
           <div
-            className={`flex max-w-md items-center gap-3 rounded-full border bg-surface py-2 pl-4 pr-2 text-[13px] shadow-lg ${
+            className={`flex max-w-md items-center gap-3 rounded-full border bg-surface py-2 ps-4 pe-2 text-[13px] shadow-lg ${
               notice.tone === "error"
                 ? "border-rose-300 dark:border-rose-800"
                 : "border-line"

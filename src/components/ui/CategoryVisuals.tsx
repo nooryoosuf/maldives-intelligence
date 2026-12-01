@@ -18,6 +18,8 @@ import {
   Waves,
 } from "lucide-react";
 import type { StoryCategory } from "@/types/intelligence";
+import { useIntelligence } from "@/context/IntelligenceContext";
+import { getCategoryLabel } from "@/lib/i18n/translations";
 
 export interface CategoryTheme {
   icon: React.ElementType;
@@ -171,6 +173,7 @@ export function CategoryTag({
   category: string;
   size?: "xs" | "sm";
 }) {
+  const { lang } = useIntelligence();
   const theme = getCategoryTheme(category);
   const Icon = theme.icon;
   return (
@@ -180,7 +183,7 @@ export function CategoryTag({
       }`}
     >
       <Icon className={size === "xs" ? "h-3 w-3" : "h-3.5 w-3.5"} />
-      <span>{category}</span>
+      <span>{getCategoryLabel(category, lang)}</span>
     </span>
   );
 }
