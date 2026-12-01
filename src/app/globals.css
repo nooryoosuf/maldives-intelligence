@@ -95,8 +95,20 @@
   }
   [dir="rtl"],
   html[lang="dv"] body {
-    font-family: "MV Boli", "Noto Sans Thaana", "Faruma", var(--font-sans);
+    font-family: var(--font-dv-body), "AK Rasmee", "MV Boli", var(--font-sans);
     letter-spacing: 0;
+    line-height: 1.85;
+  }
+
+  html[lang="dv"] h1,
+  html[lang="dv"] h2,
+  html[lang="dv"] h3,
+  html[lang="dv"] h4,
+  .dv-headline {
+    font-family: var(--font-dv-heading), "A_Waheed", "MV Boli", var(--font-sans);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.45;
   }
 }
 
