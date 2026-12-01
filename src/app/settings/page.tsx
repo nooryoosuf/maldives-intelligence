@@ -200,23 +200,15 @@ export default function SettingsAndTelegramPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-2 border-b border-line pb-3 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-2 border-b border-line pb-4 sm:flex-row sm:items-end">
         <div>
-          <div className="text-xs text-cyan-700 dark:text-cyan-300">
-            Transparent Integration Diagnostics & Bot Operations
-          </div>
-          <h1 className="mt-0.5 text-xl font-medium text-ink">
-            Telegram Bot Console & System Connections
+          <h1 className="text-3xl font-semibold tracking-tight text-ink">
+            Telegram & System Status
           </h1>
+          <p className="mt-1 text-sm text-ink-2">
+            Live integration diagnostics, bot commands, and notification rules.
+          </p>
         </div>
-
-        <button
-          onClick={() => void handleClearDemo()}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/30 px-3 py-1.5 text-[13px] font-medium text-amber-700 dark:text-amber-300 hover:bg-amber-900/40"
-        >
-          <Trash2 className="h-3.5 w-3.5" />
-          Purge Baseline Demo Seed Data
-        </button>
       </div>
 
       {actionBanner && (

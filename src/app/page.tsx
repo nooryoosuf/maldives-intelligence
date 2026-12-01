@@ -1,222 +1,440 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { useIntelligence } from "@/context/IntelligenceContext";
 import {
-  formatMvtShort,
-  formatRelativeAgo,
-  OriginBadge,
-  PriorityBadge,
-  VerificationBadge,
-} from "@/components/ui/Badges";
-
-function Stat({ value, label, tone }: { value: number; label: string; tone?: string }) {
-  return (
-    <div>
-      <div className={`text-3xl font-semibold tracking-tight ${tone ?? "text-ink"}`}>{value}</div>
-      <div className="mt-0.5 text-xs text-ink-3">{label}</div>
-    </div>
-  );
-}
+  ArrowRight,
+  Flame,
+  GitBranch,
+  Globe2,
+  MapPin,
+  Newspaper,
+  RefreshCw,
+  Rss,
+  ShieldCheck,
+} from "lucide-react";
+import { useIntelligence } from "@/context/IntelligenceContext";
+import { StoryCard } from "@/components/story/StoryCard";
+import { getCategoryTheme } from "@/components/ui/CategoryVisuals";
+import { formatRelativeAgo } from "@/components/ui/Badges";
 
 export default function TodayPage() {
-  const { loading, stories, articles, sources, openStoryInvestigation, triggerLiveCollection, collecting } =
-    useIntelligence();
+  const {
+    loading,
+    collecting,
+    stories,
+    articles,
+    incidents,
+    sources,
+    savedStories,
+    openStoryInvestigation,
+    toggleBookmark,
+    triggerLiveCollection,
+  } = useIntelligence();
 
-  const m = useMemo(
-    () => ({
-      total: stories.length,
-      breaking: stories.filter((s) => s.is_breaking || s.priority === "CRITICAL").length,
-      developing: stories.filter((s) => s.is_developing).length,
-      unverified: stories.filter((s) => s.verification_status === "unverified").length,
-      official: stories.filter((s) => s.verification_status === "officially_confirmed").length,
-      live: stories.filter((s) => s.origin === "live").length,
-    }),
-    [stories]
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [scopeFilter, setScopeFilter] = useState<"all" | "national" | "international">("all");
+
+  const savedIds = useMemo(
+    () => new Set(savedStories.map((s) => s.story_id)),
+    [savedStories]
   );
-
-  const attention = useMemo(
-    () =>
-      stories
-        .filter((s) => s.is_breaking || s.is_developing || s.priority === "CRITICAL")
-        .slice(0, 4),
-    [stories]
-  );
-
-  const hours = useMemo(() => {
-    const b = Array.from({ length: 24 }, () => 0);
-    for (const a of articles) {
-      const h = Number(
-        new Date(a.published_at).toLocaleString("en-US", {
-          timeZone: "Indian/Maldives",
-          hour: "numeric",
-          hour12: false,
-        })
-      );
-      b[h % 24] += 1;
-    }
-    return { b, max: Math.max(1, ...b) };
-  }, [articles]);
-
-  const places = useMemo(() => {
-    const c = new Map<string, number>();
-    for (const s of stories) {
-      if (!s.location_name || s.location_name.startsWith("Maldives (")) continue;
-      c.set(s.location_name, (c.get(s.location_name) ?? 0) + 1);
-    }
-    return [...c.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
-  }, [stories]);
 
   const greeting = useMemo(() => {
     const h = Number(
-      new Date().toLocaleString("en-US", { timeZone: "Indian/Maldives", hour: "numeric", hour12: false })
+      new Date().toLocaleString("en-US", {
+        timeZone: "Indian/Maldives",
+        hour: "numeric",
+        hour12: false,
+      })
     );
     return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
   }, []);
 
-  if (loading) {
-    return <div className="py-24 text-center text-ink-3">Loading…</div>;
+  const mvtDateLabel = useMemo(
+    () =>
+      new Date().toLocaleDateString("en-GB", {
+        timeZone: "Indian/Maldives",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+      }),
+    []
+  );
+
+  const metrics = useMemo(
+    () => ({
+      total: stories.length,
+      developing: stories.filter((s) => s.is_developing || s.source_count >= 2).length,
+      official: stories.filter((s) => s.verification_status === "officially_confirmed")
+        .length,
+      incidents: incidents.length,
+      healthySources: sources.filter((s) => s.enabled && s.health_status === "healthy")
+        .length,
+      enabledSources: sources.filter((s) => s.enabled).length,
+    }),
+    [stories, incidents, sources]
+  );
+
+  const categoryCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const s of stories) {
+      counts.set(s.category, (counts.get(s.category) ?? 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  }, [stories]);
+
+  const filteredStories = useMemo(() => {
+    return stories.filter((s) => {
+      if (scopeFilter !== "all" && s.scope !== scopeFilter) return false;
+      if (selectedCategory !== "All" && s.category !== selectedCategory) return false;
+      return true;
+    });
+  }, [stories, scopeFilter, selectedCategory]);
+
+  // Pick lead story (prefer a story with an image or official/breaking status)
+  const { leadStory, gridStories } = useMemo(() => {
+    if (filteredStories.length === 0) {
+      return { leadStory: null, gridStories: [] };
+    }
+    const leadIdx = filteredStories.findIndex(
+      (s) => Boolean(s.image_url) || s.is_breaking || s.is_developing
+    );
+    const chosenIdx = leadIdx >= 0 ? leadIdx : 0;
+    const lead = filteredStories[chosenIdx];
+    const rest = filteredStories.filter((_, idx) => idx !== chosenIdx);
+    return { leadStory: lead, gridStories: rest };
+  }, [filteredStories]);
+
+  const activePlaces = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const s of stories) {
+      if (!s.location_name || s.location_name.startsWith("Maldives (")) continue;
+      counts.set(s.location_name, (counts.get(s.location_name) ?? 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  }, [stories]);
+
+  if (loading && stories.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center py-28 text-center">
+        <RefreshCw className="h-6 w-6 animate-spin text-accent" />
+        <p className="mt-3 text-sm text-ink-2">Loading live newsroom desk…</p>
+      </div>
+    );
   }
 
   return (
-    <div className="rise space-y-12">
-      <section>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{greeting}.</h1>
-        <p className="mt-2 max-w-xl text-[17px] text-ink-2">
-          {m.total === 0
-            ? "Nothing collected yet."
-            : `${m.total} stories tracked${m.breaking ? `, ${m.breaking} breaking` : ""}${
-                m.developing ? `, ${m.developing} still developing` : ""
-              }.`}
-        </p>
-        {m.live === 0 && (
-          <button
-            onClick={() => void triggerLiveCollection()}
-            disabled={collecting}
-            className="mt-5 rounded-full bg-ink px-5 py-2.5 text-[13px] font-medium text-canvas hover:opacity-85 disabled:opacity-50"
-          >
-            {collecting ? "Fetching…" : "Fetch live news"}
-          </button>
-        )}
-      </section>
-
-      <section className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
-        <Stat value={m.breaking} label="Breaking" tone={m.breaking ? "text-alert" : undefined} />
-        <Stat value={m.developing} label="Developing" />
-        <Stat value={m.official} label="Officially confirmed" />
-        <Stat value={m.unverified} label="Unverified" />
-      </section>
-
-      {attention.length > 0 && (
-        <section>
-          <h2 className="mb-4 text-xs font-medium text-ink-3">Needs your attention</h2>
-          <div className="divide-y divide-line">
-            {attention.map((s) => (
-              <button
-                key={s.id}
-                onClick={() => openStoryInvestigation(s.id)}
-                className="group block w-full py-5 text-left first:pt-0"
-              >
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <PriorityBadge priority={s.priority} />
-                  <VerificationBadge status={s.verification_status} compact />
-                  <OriginBadge origin={s.origin} />
-                  <span className="text-xs text-ink-3">
-                    {s.source_count} {s.source_count === 1 ? "source" : "sources"} · {formatMvtShort(s.last_updated_at)}
-                  </span>
-                </div>
-                <h3 className="mt-2 text-xl font-medium leading-snug tracking-tight group-hover:text-accent">
-                  {s.headline}
-                </h3>
-                <p className="mt-1.5 line-clamp-2 text-ink-2">{s.summary}</p>
-                <p className="mt-2 text-xs text-ink-3">
-                  {s.location_name || "Maldives"} · {s.category}
-                </p>
-              </button>
-            ))}
+    <div className="rise space-y-8">
+      {/* Editorial Masthead */}
+      <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-ink-3">
+            <span>{mvtDateLabel}</span>
+            <span>·</span>
+            <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              {metrics.healthySources || metrics.enabledSources} live feeds active
+            </span>
           </div>
-        </section>
-      )}
+          <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-ink sm:text-[34px]">
+            {greeting}.
+          </h1>
+          <p className="mt-1 text-[15px] text-ink-2">
+            {stories.length > 0
+              ? `Tracking ${stories.length} live stories across Maldivian and regional sources.`
+              : collecting
+              ? "Collecting live stories from Maldivian and international feeds…"
+              : "No stories collected yet. Click Refresh to pull live feeds."}
+          </p>
+        </div>
 
-      <section>
-        <div className="mb-4 flex items-baseline justify-between">
-          <h2 className="text-xs font-medium text-ink-3">Latest</h2>
-          <Link href="/feed" className="inline-flex items-center gap-1 text-[13px] text-accent hover:underline">
-            Full feed <ArrowUpRight className="h-3.5 w-3.5" />
+        <div className="flex items-center gap-2">
+          <Link
+            href="/briefings"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-ink shadow-2xs hover:bg-raised"
+          >
+            Morning Briefing <ArrowRight className="h-3.5 w-3.5 text-ink-3" />
           </Link>
         </div>
-        <div className="divide-y divide-line">
-          {articles.slice(0, 8).map((a) => (
+      </section>
+
+      {/* 4 Visual Metric Cards with Icon Badges */}
+      <section className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+        <Link
+          href="/feed"
+          className="group flex items-center gap-3.5 rounded-2xl border border-line bg-surface p-4 shadow-2xs transition hover:border-ink-3/50 hover:shadow-sm"
+        >
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-300">
+            <Newspaper className="h-5 w-5" />
+          </span>
+          <div>
+            <div className="text-2xl font-semibold tracking-tight text-ink">
+              {metrics.total}
+            </div>
+            <div className="text-xs text-ink-3">Live stories</div>
+          </div>
+        </Link>
+
+        <Link
+          href="/developing"
+          className="group flex items-center gap-3.5 rounded-2xl border border-line bg-surface p-4 shadow-2xs transition hover:border-ink-3/50 hover:shadow-sm"
+        >
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-300">
+            <GitBranch className="h-5 w-5" />
+          </span>
+          <div>
+            <div className="text-2xl font-semibold tracking-tight text-ink">
+              {metrics.developing}
+            </div>
+            <div className="text-xs text-ink-3">Developing clusters</div>
+          </div>
+        </Link>
+
+        <Link
+          href="/feed"
+          className="group flex items-center gap-3.5 rounded-2xl border border-line bg-surface p-4 shadow-2xs transition hover:border-ink-3/50 hover:shadow-sm"
+        >
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300">
+            <ShieldCheck className="h-5 w-5" />
+          </span>
+          <div>
+            <div className="text-2xl font-semibold tracking-tight text-ink">
+              {metrics.official}
+            </div>
+            <div className="text-xs text-ink-3">Official confirmed</div>
+          </div>
+        </Link>
+
+        <Link
+          href="/incidents"
+          className="group flex items-center gap-3.5 rounded-2xl border border-line bg-surface p-4 shadow-2xs transition hover:border-ink-3/50 hover:shadow-sm"
+        >
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-300">
+            <Flame className="h-5 w-5" />
+          </span>
+          <div>
+            <div className="text-2xl font-semibold tracking-tight text-ink">
+              {metrics.incidents}
+            </div>
+            <div className="text-xs text-ink-3">Active incidents</div>
+          </div>
+        </Link>
+      </section>
+
+      {/* Scope & Visual Category Filter Bar */}
+      <section className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            onClick={() => setSelectedCategory("All")}
+            className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+              selectedCategory === "All"
+                ? "border-ink bg-ink text-canvas"
+                : "border-line bg-surface text-ink-2 hover:bg-raised hover:text-ink"
+            }`}
+          >
+            All ({stories.length})
+          </button>
+          {categoryCounts.slice(0, 7).map(([cat, count]) => {
+            const theme = getCategoryTheme(cat);
+            const Icon = theme.icon;
+            const active = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                  active
+                    ? "border-ink bg-ink text-canvas"
+                    : "border-line bg-surface text-ink-2 hover:bg-raised hover:text-ink"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                <span>{cat}</span>
+                <span className={active ? "opacity-75" : "text-ink-3"}>{count}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="inline-flex rounded-full border border-line bg-surface p-0.5 text-xs">
+          {(
+            [
+              ["all", "All"],
+              ["national", "Maldives"],
+              ["international", "World"],
+            ] as const
+          ).map(([val, label]) => (
             <button
-              key={a.id}
-              onClick={() => openStoryInvestigation(a.story_id)}
-              className="group flex w-full items-start gap-4 py-3.5 text-left first:pt-0"
+              key={val}
+              onClick={() => setScopeFilter(val)}
+              className={`rounded-full px-3 py-1 font-medium transition ${
+                scopeFilter === val
+                  ? "bg-raised text-ink shadow-2xs"
+                  : "text-ink-3 hover:text-ink"
+              }`}
             >
-              <span className="w-11 shrink-0 pt-0.5 text-xs tabular-nums text-ink-3">
-                {formatMvtShort(a.published_at)}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-medium leading-snug group-hover:text-accent">{a.ai_headline}</span>
-                <span className="mt-1 flex flex-wrap items-center gap-x-2.5 text-xs text-ink-3">
-                  <span>{a.source_name}</span>
-                  <VerificationBadge status={a.verification_status} compact />
-                  <OriginBadge origin={a.origin} />
-                </span>
-              </span>
+              {label}
             </button>
           ))}
-          {articles.length === 0 && <p className="py-6 text-ink-3">No stories yet.</p>}
         </div>
       </section>
 
-      <section className="grid gap-10 sm:grid-cols-2">
-        <div>
-          <h2 className="mb-4 text-xs font-medium text-ink-3">Activity today (MVT)</h2>
-          <div className="flex h-20 items-end gap-[3px]">
-            {hours.b.map((n, h) => (
-              <div
-                key={h}
-                title={`${String(h).padStart(2, "0")}:00 · ${n}`}
-                style={{ height: `${Math.max(4, (n / hours.max) * 100)}%` }}
-                className={`flex-1 rounded-full ${n ? "bg-accent/70" : "bg-raised"}`}
-              />
-            ))}
-          </div>
-          <div className="mt-1.5 flex justify-between text-xs text-ink-3">
-            <span>00</span>
-            <span>12</span>
-            <span>24</span>
-          </div>
+      {/* Empty State */}
+      {filteredStories.length === 0 ? (
+        <div className="rounded-2xl border border-line bg-surface p-12 text-center">
+          <Globe2 className="mx-auto h-8 w-8 text-ink-3" />
+          <h2 className="mt-3 text-lg font-semibold text-ink">
+            {collecting ? "Fetching live news…" : "No matching stories yet"}
+          </h2>
+          <p className="mt-1 text-sm text-ink-2">
+            {collecting
+              ? "Pulling latest articles from Maldivian and Indian Ocean publishers."
+              : "Try another category or refresh to collect the latest live articles."}
+          </p>
+          {!collecting && (
+            <button
+              onClick={() => void triggerLiveCollection()}
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-medium text-canvas hover:opacity-90"
+            >
+              <RefreshCw className="h-3.5 w-3.5" /> Collect Live News
+            </button>
+          )}
         </div>
+      ) : (
+        <>
+          {/* Lead Hero Story Card */}
+          {leadStory && (
+            <section>
+              <StoryCard
+                story={leadStory}
+                variant="hero"
+                isBookmarked={savedIds.has(leadStory.id)}
+                onInvestigate={openStoryInvestigation}
+                onBookmark={(id) => void toggleBookmark(id)}
+              />
+            </section>
+          )}
 
-        <div>
-          <h2 className="mb-4 text-xs font-medium text-ink-3">Active places</h2>
-          {places.length === 0 ? (
-            <p className="text-ink-3">No located stories yet.</p>
+          {/* Visual 3-Column Bento Story Grid */}
+          {gridStories.length > 0 && (
+            <section className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-semibold text-ink">
+                  Latest Coverage
+                </h2>
+                <Link
+                  href="/feed"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
+                >
+                  View all {articles.length} articles <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {gridStories.slice(0, 9).map((story) => (
+                  <StoryCard
+                    key={story.id}
+                    story={story}
+                    variant="card"
+                    isBookmarked={savedIds.has(story.id)}
+                    onInvestigate={openStoryInvestigation}
+                    onBookmark={(id) => void toggleBookmark(id)}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+        </>
+      )}
+
+      {/* Bottom Visual Context Cards: Active Places + Live Sources */}
+      <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {/* Active Places Card */}
+        <div className="rounded-2xl border border-line bg-surface p-5 shadow-2xs">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-50 text-cyan-600 dark:bg-cyan-950/60 dark:text-cyan-300">
+                <MapPin className="h-4 w-4" />
+              </span>
+              <div>
+                <h3 className="text-sm font-semibold text-ink">Active Places</h3>
+                <p className="text-xs text-ink-3">Locations mentioned in live stories</p>
+              </div>
+            </div>
+          </div>
+
+          {activePlaces.length === 0 ? (
+            <p className="mt-4 text-xs text-ink-3">
+              No specific islands or regional hubs tagged yet.
+            </p>
           ) : (
-            <div className="flex flex-wrap gap-2">
-              {places.map(([name, count]) => (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {activePlaces.map(([name, count]) => (
                 <Link
                   key={name}
                   href={`/feed?location=${encodeURIComponent(name)}`}
-                  className="rounded-full bg-raised px-3 py-1.5 text-[13px] text-ink-2 hover:text-ink"
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-3 py-1.5 text-xs font-medium text-ink transition hover:border-accent/50 hover:text-accent"
                 >
-                  {name.split(" (")[0]} <span className="text-ink-3">{count}</span>
+                  <span>{name.split(" (")[0]}</span>
+                  <span className="rounded-full bg-raised px-1.5 py-0.5 text-[10px] text-ink-3">
+                    {count}
+                  </span>
                 </Link>
               ))}
             </div>
           )}
         </div>
-      </section>
 
-      <p className="text-xs text-ink-3">
-        {sources.filter((s) => s.enabled).length} sources enabled ·{" "}
-        <Link href="/sources" className="hover:underline">
-          manage
-        </Link>
-      </p>
+        {/* Source Status Card */}
+        <div className="rounded-2xl border border-line bg-surface p-5 shadow-2xs">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <Rss className="h-4 w-4" />
+              </span>
+              <div>
+                <h3 className="text-sm font-semibold text-ink">Active News Sources</h3>
+                <p className="text-xs text-ink-3">Live publisher & broadcast feeds</p>
+              </div>
+            </div>
+            <Link
+              href="/sources"
+              className="text-xs font-medium text-accent hover:underline"
+            >
+              Manage →
+            </Link>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {sources
+              .filter((s) => s.enabled)
+              .slice(0, 6)
+              .map((src) => (
+                <div
+                  key={src.id}
+                  className="flex items-center justify-between rounded-xl border border-line bg-canvas px-3 py-2 text-xs"
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span
+                      className={`h-2 w-2 shrink-0 rounded-full ${
+                        src.health_status === "healthy"
+                          ? "bg-emerald-500"
+                          : src.health_status === "error"
+                          ? "bg-rose-500"
+                          : "bg-slate-400"
+                      }`}
+                    />
+                    <span className="truncate font-medium text-ink">{src.name}</span>
+                  </div>
+                  <span className="shrink-0 text-[11px] text-ink-3">
+                    {src.last_success_at ? formatRelativeAgo(src.last_success_at) : "ready"}
+                  </span>
+                </div>
+              ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

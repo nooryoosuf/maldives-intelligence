@@ -61,7 +61,8 @@ const IntelligenceContext = createContext<IntelligenceContextValue | null>(null)
 export function IntelligenceProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [collecting, setCollecting] = useState(false);
-  const [originFilter, setOriginFilter] = useState<"all" | "live" | "demo">("all");
+  const [originFilter, setOriginFilter] = useState<"all" | "live" | "demo">("live");
+  const [autoCollectedOnce, setAutoCollectedOnce] = useState(false);
   const [stories, setStories] = useState<Story[]>([]);
   const [articles, setArticles] = useState<Article[]>([]);
   const [incidents, setIncidents] = useState<Incident[]>([]);
@@ -111,22 +112,22 @@ export function IntelligenceProvider({ children }: { children: React.ReactNode }
       setCollecting(true);
       setNotice({
         message: sourceId
-          ? "Fetching live feed & running Maldives intelligence analysis..."
-          : "Polling live Maldivian & regional RSS/JSON feeds...",
+          ? "Fetching live feed..."
+          : "Collecting latest news from active sources...",
         tone: "info",
       });
       try {
         const res = await fetch("/api/collect", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sourceId, maxItemsPerSource: 6 }),
+          body: JSON.stringify({ sourceId, maxItemsPerSource: 8 }),
         });
         const data = await res.json();
         await refreshAll();
         if (data.ok && data.summary) {
           const s = data.summary;
           setNotice({
-            message: `Collected from ${s.sourcesSucceeded}/${s.sourcesChecked} feeds: +${s.newArticlesSaved} new live articles (${s.newStoriesCreated} stories, ${s.developingStoriesUpdated} clustered updates).`,
+            message: `Updated from ${s.sourcesSucceeded}/${s.sourcesChecked} feeds · +${s.newArticlesSaved} new stories`,
             tone: "success",
           });
         } else {
@@ -146,6 +147,14 @@ export function IntelligenceProvider({ children }: { children: React.ReactNode }
     },
     [collecting, refreshAll]
   );
+
+  // Auto-collect live news on first load if the store is empty
+  useEffect(() => {
+    if (!loading && !collecting && !autoCollectedOnce && stories.length === 0) {
+      setAutoCollectedOnce(true);
+      void triggerLiveCollection();
+    }
+  }, [loading, collecting, autoCollectedOnce, stories.length, triggerLiveCollection]);
 
   const toggleBookmark = useCallback(
     async (storyId: string, collectionName?: string) => {

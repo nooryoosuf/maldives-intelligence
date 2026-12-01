@@ -6,6 +6,7 @@ export interface RawFeedItem {
   url: string;
   title: string;
   content: string;
+  imageUrl: string | null;
   author: string | null;
   publishedAt: string;
 }
@@ -104,6 +105,37 @@ async function fetchWithRetry(
   throw lastError instanceof Error ? lastError : new Error(String(lastError));
 }
 
+function extractImageUrl(entry: Record<string, unknown>, rawHtml?: string): string | null {
+  const pickUrl = (node: unknown): string | null => {
+    if (!node) return null;
+    if (Array.isArray(node)) {
+      for (const n of node) {
+        const found = pickUrl(n);
+        if (found) return found;
+      }
+      return null;
+    }
+    if (typeof node === "object") {
+      const o = node as Record<string, unknown>;
+      const url = typeof o["@_url"] === "string" ? o["@_url"].trim() : null;
+      if (url && /^https?:\/\//i.test(url)) return url;
+    }
+    return null;
+  };
+
+  const fromMedia =
+    pickUrl(entry["media:content"]) ||
+    pickUrl(entry["media:thumbnail"]) ||
+    pickUrl(entry.enclosure);
+  if (fromMedia) return fromMedia;
+
+  if (rawHtml) {
+    const m = rawHtml.match(/<img[^>]+src=["'](https?:\/\/[^"']+)["']/i);
+    if (m?.[1]) return m[1];
+  }
+  return null;
+}
+
 export function parseRssOrAtomXml(xmlText: string, fallbackBaseUrl: string): RawFeedItem[] {
   const parsed = xmlParser.parse(xmlText) as Record<string, unknown>;
   const items: RawFeedItem[] = [];
@@ -123,6 +155,13 @@ export function parseRssOrAtomXml(xmlText: string, fallbackBaseUrl: string): Raw
       if (url && url.startsWith("/")) {
         url = new URL(url, fallbackBaseUrl).toString();
       }
+      const rawHtml =
+        typeof e["content:encoded"] === "string"
+          ? e["content:encoded"]
+          : typeof e.description === "string"
+          ? e.description
+          : "";
+      const imageUrl = extractImageUrl(e, rawHtml);
       const description =
         extractText(e["content:encoded"]) ||
         extractText(e.description) ||
@@ -139,6 +178,7 @@ export function parseRssOrAtomXml(xmlText: string, fallbackBaseUrl: string): Raw
           url,
           title,
           content: description.slice(0, 2400),
+          imageUrl,
           author,
           publishedAt: pubDate,
         });
@@ -171,12 +211,14 @@ export function parseRssOrAtomXml(xmlText: string, fallbackBaseUrl: string): Raw
         extractText(e.published) || extractText(e.updated)
       );
       const externalId = extractText(e.id) || url || title;
+      const imageUrl = extractImageUrl(e, typeof e.content === "string" ? e.content : "");
       if (title && url) {
         items.push({
           externalId,
           url,
           title,
           content: content.slice(0, 2400),
+          imageUrl,
           author: author || null,
           publishedAt,
         });
@@ -224,6 +266,7 @@ export async function fetchSourceItems(
       url: `https://x.com/i/web/status/${t.id}`,
       title: t.text.slice(0, 140),
       content: t.text,
+      imageUrl: null,
       author: t.author_id ?? null,
       publishedAt: safeIsoDate(t.created_at ?? ""),
     }));
@@ -260,6 +303,7 @@ export async function fetchSourceItems(
             url: `https://www.reddit.com${d.permalink}`,
             title: stripHtml(d.title),
             content: stripHtml(d.selftext ?? "").slice(0, 2000),
+            imageUrl: null,
             author: d.author ?? null,
             publishedAt: d.created_utc
               ? new Date(d.created_utc * 1000).toISOString()

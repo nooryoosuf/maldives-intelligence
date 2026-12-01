@@ -113,6 +113,7 @@ export interface Article {
   translated_content: string | null;
   ai_headline: string;
   ai_summary: string;
+  image_url?: string | null;
   main_subject: string;
   language: "en" | "dv";
   scope: StoryScope;
@@ -152,6 +153,7 @@ export interface Story {
   slug: string;
   headline: string;
   summary: string;
+  image_url?: string | null;
   main_subject: string;
   scope: StoryScope;
   category: StoryCategory;

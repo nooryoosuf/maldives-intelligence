@@ -145,6 +145,7 @@ export function buildOrUpdateStoryCluster(params: {
       slug: `${slugBase || "story"}-${newArticle.id.slice(-5)}`,
       headline: newArticle.ai_headline,
       summary: newArticle.ai_summary,
+      image_url: newArticle.image_url ?? null,
       main_subject: newArticle.main_subject,
       scope: newArticle.scope,
       category: newArticle.category,
@@ -257,6 +258,7 @@ export function buildOrUpdateStoryCluster(params: {
         ? newArticle.ai_headline
         : existingStory.headline,
     summary: newArticle.ai_summary || existingStory.summary,
+    image_url: existingStory.image_url || newArticle.image_url || null,
     verification_status: verification,
     priority: nextPriority,
     is_breaking: existingStory.is_breaking || nextPriority === "CRITICAL",

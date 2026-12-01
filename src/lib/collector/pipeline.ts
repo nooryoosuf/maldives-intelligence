@@ -143,6 +143,7 @@ export async function runCollectionPipeline(opts?: {
           translated_content: analysis.translatedContent,
           ai_headline: analysis.aiHeadline,
           ai_summary: analysis.aiSummary,
+          image_url: rawItem.imageUrl,
           main_subject: analysis.mainSubject,
           language: analysis.language,
           scope: analysis.scope,

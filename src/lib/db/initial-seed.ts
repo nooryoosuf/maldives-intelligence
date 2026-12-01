@@ -1576,14 +1576,14 @@ export interface LocalStoreSnapshot {
 export function buildInitialSnapshot(): LocalStoreSnapshot {
   return {
     locations: MALDIVES_LOCATIONS,
-    sources: INITIAL_SOURCES,
+    sources: INITIAL_SOURCES.map((s) => ({ ...s, stories_contributed: 0 })),
     collected_posts: [],
-    stories: DEMO_STORIES,
-    articles: DEMO_ARTICLES,
-    incidents: DEMO_INCIDENTS,
-    topics: INITIAL_TOPICS,
-    saved_stories: INITIAL_SAVED_STORIES,
-    briefings: INITIAL_BRIEFINGS,
+    stories: [],
+    articles: [],
+    incidents: [],
+    topics: INITIAL_TOPICS.map((t) => ({ ...t, matched_story_count: 0 })),
+    saved_stories: [],
+    briefings: [],
     telegram_subscribers: [],
     notification_preferences: DEFAULT_NOTIFICATION_PREFS,
     processing_logs: [
@@ -1593,8 +1593,8 @@ export function buildInitialSnapshot(): LocalStoreSnapshot {
         level: "info",
         source_name: null,
         message:
-          "Maldives Intelligence initialized with 29 gazetteer locations, 21 monitoring topics, and 10 configured news/social sources. Baseline items are labeled DEMO until live RSS collection runs.",
-        created_at: minsAgo(5),
+          "Maldives Intelligence initialized in live-only mode (0 demo records). Ready to collect from configured RSS feeds.",
+        created_at: new Date().toISOString(),
       },
     ],
   };
