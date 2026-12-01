@@ -78,29 +78,75 @@ export function IntelligenceProvider({ children }: { children: React.ReactNode }
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null);
   const [notice, setNotice] = useState<CollectionNotice | null>(null);
 
+  const isStaticPages = process.env.NEXT_PUBLIC_STATIC_PAGES === "true";
+  const basePath = isStaticPages ? "/maldives-intelligence" : "";
+
   const refreshAll = useCallback(async () => {
     try {
-      const res = await fetch(`/api/intelligence?origin=${originFilter}`, {
-        cache: "no-store",
-      });
-      if (!res.ok) return;
-      const data = await res.json();
-      setStories(data.stories ?? []);
-      setArticles(data.articles ?? []);
-      setIncidents(data.incidents ?? []);
-      setSources(data.sources ?? []);
-      setTopics(data.topics ?? []);
-      setSavedStories(data.savedStories ?? []);
-      setBriefings(data.briefings ?? []);
-      setLogs(data.logs ?? []);
-      setLocations(data.locations ?? []);
-      setPreferences(data.preferences ?? null);
-      setSubscribers(data.subscribers ?? []);
-      setSystemStatus(data.systemStatus ?? null);
+      let data: Record<string, unknown> | null = null;
+      if (!isStaticPages) {
+        const res = await fetch(`/api/intelligence?origin=${originFilter}`, {
+          cache: "no-store",
+        });
+        if (res.ok) {
+          data = await res.json();
+        }
+      }
+      if (!data) {
+        const snapRes = await fetch(`${basePath}/snapshot.json`, {
+          cache: "no-store",
+        });
+        if (!snapRes.ok) return;
+        data = await snapRes.json();
+      }
+      const d = data as {
+        stories?: Story[];
+        articles?: Article[];
+        incidents?: Incident[];
+        sources?: Source[];
+        topics?: MonitoringTopic[];
+        savedStories?: SavedStory[];
+        briefings?: Briefing[];
+        logs?: ProcessingLog[];
+        locations?: MaldivesLocation[];
+        preferences?: NotificationPreferences | null;
+        subscribers?: TelegramSubscriber[];
+        systemStatus?: SystemConnectionStatus | null;
+      };
+
+      // In static Pages mode, merge locally saved bookmarks from localStorage
+      let mergedSaved = d.savedStories ?? [];
+      if (isStaticPages && typeof window !== "undefined") {
+        try {
+          const localRaw = localStorage.getItem("mv_intel_saved");
+          if (localRaw) mergedSaved = JSON.parse(localRaw) as SavedStory[];
+        } catch {
+          /* ignore */
+        }
+      }
+      const savedSet = new Set(mergedSaved.map((s) => s.story_id));
+
+      setStories(d.stories ?? []);
+      setArticles(
+        (d.articles ?? []).map((a) => ({
+          ...a,
+          is_bookmarked: a.is_bookmarked || savedSet.has(a.story_id),
+        }))
+      );
+      setIncidents(d.incidents ?? []);
+      setSources(d.sources ?? []);
+      setTopics(d.topics ?? []);
+      setSavedStories(mergedSaved);
+      setBriefings(d.briefings ?? []);
+      setLogs(d.logs ?? []);
+      setLocations(d.locations ?? []);
+      setPreferences(d.preferences ?? null);
+      setSubscribers(d.subscribers ?? []);
+      setSystemStatus(d.systemStatus ?? null);
     } finally {
       setLoading(false);
     }
-  }, [originFilter]);
+  }, [originFilter, isStaticPages, basePath]);
 
   useEffect(() => {
     void refreshAll();
@@ -109,6 +155,15 @@ export function IntelligenceProvider({ children }: { children: React.ReactNode }
   const triggerLiveCollection = useCallback(
     async (sourceId?: string) => {
       if (collecting) return;
+      if (isStaticPages) {
+        setNotice({
+          message:
+            "GitHub Pages auto-refreshes live feeds every 30 min via GitHub Actions. Reloading latest snapshot…",
+          tone: "info",
+        });
+        await refreshAll();
+        return;
+      }
       setCollecting(true);
       setNotice({
         message: sourceId
@@ -148,16 +203,43 @@ export function IntelligenceProvider({ children }: { children: React.ReactNode }
     [collecting, refreshAll]
   );
 
-  // Auto-collect live news on first load if the store is empty
+  // Auto-collect live news on first load if the store is empty (server mode only)
   useEffect(() => {
-    if (!loading && !collecting && !autoCollectedOnce && stories.length === 0) {
+    if (!isStaticPages && !loading && !collecting && !autoCollectedOnce && stories.length === 0) {
       setAutoCollectedOnce(true);
       void triggerLiveCollection();
     }
-  }, [loading, collecting, autoCollectedOnce, stories.length, triggerLiveCollection]);
+  }, [isStaticPages, loading, collecting, autoCollectedOnce, stories.length, triggerLiveCollection]);
 
   const toggleBookmark = useCallback(
     async (storyId: string, collectionName?: string) => {
+      if (isStaticPages && typeof window !== "undefined") {
+        const exists = savedStories.some((s) => s.story_id === storyId);
+        const next: SavedStory[] = exists
+          ? savedStories.filter((s) => s.story_id !== storyId)
+          : [
+              {
+                id: `saved-${Date.now()}`,
+                story_id: storyId,
+                collection_name: collectionName || "General Desk",
+                tags: [],
+                saved_at: new Date().toISOString(),
+                notes: [],
+              },
+              ...savedStories,
+            ];
+        try {
+          localStorage.setItem("mv_intel_saved", JSON.stringify(next));
+        } catch {
+          /* ignore */
+        }
+        setSavedStories(next);
+        const setIds = new Set(next.map((s) => s.story_id));
+        setArticles((prev) =>
+          prev.map((a) => ({ ...a, is_bookmarked: setIds.has(a.story_id) }))
+        );
+        return;
+      }
       await fetch("/api/saved", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -169,7 +251,7 @@ export function IntelligenceProvider({ children }: { children: React.ReactNode }
       });
       await refreshAll();
     },
-    [refreshAll]
+    [refreshAll, isStaticPages, savedStories]
   );
 
   const dismissStory = useCallback(

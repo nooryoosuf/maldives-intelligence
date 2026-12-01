@@ -29,6 +29,8 @@ export function StoryInvestigationDrawer() {
   const {
     activeStoryId,
     closeStoryInvestigation,
+    stories,
+    articles,
     savedStories,
     toggleBookmark,
     refreshAll,
@@ -48,6 +50,17 @@ export function StoryInvestigationDrawer() {
       setTgFeedback(null);
       return;
     }
+    const isStaticPages = process.env.NEXT_PUBLIC_STATIC_PAGES === "true";
+    if (isStaticPages) {
+      const st = stories.find((s) => s.id === activeStoryId);
+      if (st) {
+        setBundle({
+          story: st,
+          articles: articles.filter((a) => a.story_id === activeStoryId),
+        });
+      }
+      return;
+    }
     let cancelled = false;
     setLoading(true);
     fetch(`/api/stories/${encodeURIComponent(activeStoryId)}`, {
@@ -63,7 +76,7 @@ export function StoryInvestigationDrawer() {
     return () => {
       cancelled = true;
     };
-  }, [activeStoryId]);
+  }, [activeStoryId, stories, articles]);
 
   if (!activeStoryId) return null;
 
