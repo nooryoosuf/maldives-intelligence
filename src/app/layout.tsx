@@ -6,7 +6,7 @@ import { IntelligenceProvider } from "@/context/IntelligenceContext";
 import { AppShell } from "@/components/shell/AppShell";
 
 const dvHeadlineFont = localFont({
-  src: "./fonts/A_Waheed.otf",
+  src: "./fonts/MV_Waheed.ttf",
   variable: "--font-dv-heading",
   display: "swap",
 });
