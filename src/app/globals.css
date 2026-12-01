@@ -93,23 +93,45 @@
     background: var(--line);
     border-radius: 4px;
   }
-  [dir="rtl"],
-  html[lang="dv"] body {
-    font-family: var(--font-dv-body), "AK Rasmee", "MV Boli", var(--font-sans);
-    letter-spacing: 0;
-    line-height: 1.85;
-  }
+}
 
-  html[lang="dv"] h1,
-  html[lang="dv"] h2,
-  html[lang="dv"] h3,
-  html[lang="dv"] h4,
-  .dv-headline {
-    font-family: var(--font-dv-heading), "A_Waheed", "MV Boli", var(--font-sans);
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.45;
-  }
+/* Unlayered Dhivehi font rules so they always override Tailwind @layer utilities */
+html[lang="dv"],
+html[lang="dv"] body,
+html[lang="dv"] button,
+html[lang="dv"] input,
+html[lang="dv"] select,
+html[lang="dv"] textarea,
+html[lang="dv"] p,
+html[lang="dv"] span,
+html[lang="dv"] a,
+html[lang="dv"] div {
+  font-family: var(--font-dv-body), "AK Rasmee", "MV Boli", sans-serif !important;
+  letter-spacing: 0 !important;
+}
+
+html[lang="dv"] body {
+  line-height: 1.85;
+}
+
+html[lang="dv"] h1,
+html[lang="dv"] h1 *,
+html[lang="dv"] h2,
+html[lang="dv"] h2 *,
+html[lang="dv"] h3,
+html[lang="dv"] h3 *,
+html[lang="dv"] h4,
+html[lang="dv"] h4 *,
+html[lang="dv"] .dv-headline,
+html[lang="dv"] .dv-headline * {
+  font-family: var(--font-dv-heading), "A_Waheed", "MV Boli", sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.45 !important;
+}
+
+[dir="rtl"] {
+  font-family: var(--font-dv-body), "AK Rasmee", "MV Boli", sans-serif;
 }
 
 @keyframes rise {

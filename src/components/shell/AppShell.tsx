@@ -124,7 +124,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Compass className="h-4 w-4" />
             </span>
             <div className="leading-tight">
-              <div className="text-[14px] font-semibold tracking-tight text-ink">
+              <div className="dv-headline text-[15px] font-semibold tracking-tight text-ink">
                 {t.brandTitle}
               </div>
               <div className="text-[11px] text-ink-3">{t.brandSub}</div>
